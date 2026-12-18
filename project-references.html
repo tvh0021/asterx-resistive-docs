@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References | AsterX resistive mode</title>
+<meta name="description" content="The papers cited on this site, with authors, year and identifiers, generated from one bibliography file.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="project-references">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details open><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references" aria-current="page">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Project</p><h1>References <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The papers cited on this site, with authors, year and identifiers, generated from one bibliography file.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#list">Papers</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">Every paper cited on this site is listed here once, with its authors, year, journal and arXiv or DOI identifier.</p>
+
+<ul class="glance">
+<li>A citation in the text, such as <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, shows the authors and year and links to its entry below.</li>
+<li>The list is generated from one bibliography file, so each paper has exactly one entry.</li>
+<li>The papers cover the AsterX, CarpetX and GRaM-X codes and the resistive MHD methods the mode follows.</li>
+</ul>
+
+<figure class="figure" id="fig-project-references-chain"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" class="fig" role="img" aria-labelledby="project-references-chain-t project-references-chain-d">
+  <title id="project-references-chain-t">How a citation reaches the references list</title>
+  <desc id="project-references-chain-d">Three boxes left to right show a citation in a page (such as Kalinani et al. 2025) naming a key in the bibliography file (kalinani2025), which selects an entry on the references page listing authors, year, title, journal, arXiv and DOI. A dashed return arrow goes from the entry box back to the citation box to show that the citation links there, while a branch arrow under the key box leads to a box stating that an unknown key stops the site build.</desc>
+
+  
+  <polyline points="620,90 620,42 100,42 100,84" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 100,90 L 96.5,83 L 103.5,83 Z"/>
+  <text x="360" y="32" class="f-label" text-anchor="middle">the citation links here</text>
+
+  
+  <rect x="18" y="90" width="164" height="78" rx="5" class="f-box"/>
+  <text x="100" y="118" class="f-head" text-anchor="middle">Citation in a page</text>
+  <text x="100" y="144" class="f-label" text-anchor="middle">Kalinani et al. 2025</text>
+
+  
+  <line x1="182" y1="129" x2="272" y2="129" class="f-line"/>
+  <path class="f-fill-ink" d="M 278,129 L 271,125.5 L 271,132.5 Z"/>
+  <text x="230" y="120" class="f-small" text-anchor="middle">names key</text>
+
+  
+  <rect x="278" y="90" width="164" height="78" rx="5" class="f-box"/>
+  <text x="360" y="112" class="f-head" text-anchor="middle">Key in the</text>
+  <text x="360" y="126" class="f-head" text-anchor="middle">bibliography file</text>
+  <text x="360" y="150" class="f-code" text-anchor="middle">kalinani2025</text>
+
+  
+  <line x1="442" y1="129" x2="532" y2="129" class="f-line"/>
+  <path class="f-fill-ink" d="M 538,129 L 531,125.5 L 531,132.5 Z"/>
+  <text x="490" y="120" class="f-small" text-anchor="middle">selects entry</text>
+
+  
+  <rect x="538" y="90" width="164" height="78" rx="5" class="f-box"/>
+  <text x="620" y="114" class="f-head" text-anchor="middle">Entry on this page</text>
+  <text x="620" y="137" class="f-small" text-anchor="middle">authors, year, title,</text>
+  <text x="620" y="152" class="f-small" text-anchor="middle">journal, arXiv, DOI</text>
+
+  
+  <line x1="360" y1="168" x2="360" y2="218" class="f-line"/>
+  <path class="f-fill-ink" d="M 360,224 L 356.5,217 L 363.5,217 Z"/>
+  <text x="370" y="200" class="f-small" text-anchor="start">if missing</text>
+
+  <rect x="228" y="224" width="264" height="44" rx="5" class="f-box"/>
+  <text x="360" y="251" class="f-label" text-anchor="middle">unknown key: the site build stops</text>
+</svg></div><figcaption>How a citation reaches this list. A mark in a page names a key, the key selects one entry in the bibliography file, and the entry appears here.</figcaption></figure>
+
+<h2 id="list">Papers<a class="hlink" href="#list" aria-label="Link to this heading">#</a></h2>
+
+<div class="generated" data-generated="references"><ul class="bib"><li id="ref-azizi2025"><span class="bib-short">Azizi et al. 2025</span> S. Azizi, S. Shankar, P. Mösta, R. Haas, E. Schnetter (2025). <em>A resistive MHD module in the GPU-accelerated GRMHD code GRaM-X</em> <a href="https://arxiv.org/abs/2510.18968">arXiv:2510.18968</a></li><li id="ref-beaudoin2026"><span class="bib-short">Beaudoin et al. 2026</span> M. Beaudoin, M. Ujevic, R. Jaeger, A. Neuweiler, H. Gieg, K. Kiuchi, T. Dietrich (2026). <em>Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications</em> <a href="https://arxiv.org/abs/2607.11670">arXiv:2607.11670</a></li><li id="ref-berta2024"><span class="bib-short">Berta et al. 2024</span> V. Berta, A. Mignone, M. Bugli, G. Mattia (2024). <em>A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions</em>. Journal of Computational Physics 499, 112701 <a href="https://doi.org/10.1016/j.jcp.2023.112701">doi:10.1016/j.jcp.2023.112701</a> <a href="https://arxiv.org/abs/2310.11831">arXiv:2310.11831</a></li><li id="ref-bucciantini2013"><span class="bib-short">Bucciantini and Del Zanna 2013</span> N. Bucciantini, L. Del Zanna (2013). <em>A fully covariant mean-field dynamo closure for numerical 3+1 resistive GRMHD</em>. Monthly Notices of the Royal Astronomical Society 428, 71 <a href="https://doi.org/10.1093/mnras/sts005">doi:10.1093/mnras/sts005</a> <a href="https://arxiv.org/abs/1205.2951">arXiv:1205.2951</a></li><li id="ref-cheong2022"><span class="bib-short">Cheong et al. 2022</span> P. C.-K. Cheong, D. Y. T. Pong, A. K. L. Yip, T. G. F. Li (2022). <em>An extension of Gmunu: General-relativistic resistive magnetohydrodynamics based on staggered-meshed constrained transport with elliptic cleaning</em>. The Astrophysical Journal Supplement Series 261, 22 <a href="https://doi.org/10.3847/1538-4365/ac6cec">doi:10.3847/1538-4365/ac6cec</a> <a href="https://arxiv.org/abs/2110.03732">arXiv:2110.03732</a></li><li id="ref-dionysopoulou2013"><span class="bib-short">Dionysopoulou et al. 2013</span> K. Dionysopoulou, D. Alic, C. Palenzuela, L. Rezzolla, B. Giacomazzo (2013). <em>General-relativistic resistive magnetohydrodynamics in three dimensions: Formulation and tests</em>. Physical Review D 88, 044020 <a href="https://doi.org/10.1103/physrevd.88.044020">doi:10.1103/physrevd.88.044020</a> <a href="https://arxiv.org/abs/1208.3487">arXiv:1208.3487</a></li><li id="ref-izquierdo2023"><span class="bib-short">Izquierdo et al. 2023</span> M. R. Izquierdo, L. Pareschi, B. Miñano, J. Massó, C. Palenzuela (2023). <em>Global high-order numerical schemes for the time evolution of the general relativistic radiation magneto-hydrodynamics equations</em>. Classical and Quantum Gravity 40, 145014 <a href="https://doi.org/10.1088/1361-6382/acd97f">doi:10.1088/1361-6382/acd97f</a> <a href="https://arxiv.org/abs/2211.00027">arXiv:2211.00027</a></li><li id="ref-ji2025"><span class="bib-short">Ji et al. 2025</span> L. Ji, R. Haas, Y. Zlochower, S. R. Brandt, E. Schnetter, A. Wen (2025). <em>GPU-accelerated Subcycling Time Integration with the Einstein Toolkit</em> <a href="https://arxiv.org/abs/2503.09629">arXiv:2503.09629</a></li><li id="ref-kalinani2025"><span class="bib-short">Kalinani et al. 2025</span> J. V. Kalinani, L. Ji, L. Ennoggi, F. G. Lopez Armengol, L. Timotheo Sanches, B.-J. Tsao, S. R. Brandt, M. Campanelli, R. Ciolfi, B. Giacomazzo, R. Haas, E. Schnetter, Y. Zlochower (2025). <em>AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes</em>. Classical and Quantum Gravity 42, 025016 <a href="https://doi.org/10.1088/1361-6382/ad9c11">doi:10.1088/1361-6382/ad9c11</a> <a href="https://arxiv.org/abs/2406.11669">arXiv:2406.11669</a></li><li id="ref-mignone2024"><span class="bib-short">Mignone et al. 2024</span> A. Mignone, V. Berta, M. Rossazza, M. Bugli, G. Mattia, L. Del Zanna, L. Pareschi (2024). <em>A fourth-order accurate finite volume scheme for resistive relativistic MHD</em> <a href="https://arxiv.org/abs/2407.08519">arXiv:2407.08519</a></li><li id="ref-palenzuela2009"><span class="bib-short">Palenzuela et al. 2009</span> C. Palenzuela, L. Lehner, O. Reula, L. Rezzolla (2009). <em>Beyond ideal MHD: towards a more realistic modeling of relativistic astrophysical plasmas</em>. Monthly Notices of the Royal Astronomical Society 394, 1727 <a href="https://doi.org/10.1111/j.1365-2966.2009.14454.x">doi:10.1111/j.1365-2966.2009.14454.x</a> <a href="https://arxiv.org/abs/0810.1838">arXiv:0810.1838</a></li><li id="ref-palenzuela2013"><span class="bib-short">Palenzuela 2013</span> C. Palenzuela (2013). <em>Modeling magnetized neutron stars using resistive MHD</em>. Monthly Notices of the Royal Astronomical Society 431, 1853 <a href="https://doi.org/10.1093/mnras/stt311">doi:10.1093/mnras/stt311</a> <a href="https://arxiv.org/abs/1212.0130">arXiv:1212.0130</a></li><li id="ref-pareschi2005"><span class="bib-short">Pareschi and Russo 2005</span> L. Pareschi, G. Russo (2005). <em>Implicit-explicit Runge-Kutta schemes and applications to hyperbolic systems with relaxation</em>. Journal of Scientific Computing 25, 129 <a href="https://arxiv.org/abs/1009.2757">arXiv:1009.2757</a></li><li id="ref-ripperda2019"><span class="bib-short">Ripperda et al. 2019</span> B. Ripperda, F. Bacchini, O. Porth, E. R. Most, H. Olivares, A. Nathanail, L. Rezzolla, J. Teunissen, R. Keppens (2019). <em>General relativistic resistive magnetohydrodynamics with robust primitive variable recovery for accretion disk simulations</em>. The Astrophysical Journal Supplement Series 244, 10 <a href="https://doi.org/10.3847/1538-4365/ab3922">doi:10.3847/1538-4365/ab3922</a> <a href="https://arxiv.org/abs/1907.07197">arXiv:1907.07197</a></li><li id="ref-shankar2023"><span class="bib-short">Shankar et al. 2023</span> S. Shankar, P. Mösta, S. R. Brandt, R. Haas, E. Schnetter, Y. de Graaf (2023). <em>GRaM-X: A new GPU-accelerated dynamical spacetime GRMHD code for Exascale computing with the Einstein Toolkit</em>. Classical and Quantum Gravity 40, 205009 <a href="https://doi.org/10.1088/1361-6382/acf2d9">doi:10.1088/1361-6382/acf2d9</a> <a href="https://arxiv.org/abs/2210.17509">arXiv:2210.17509</a></li></ul></div>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="project-versions.html"><span>Previous</span>Versions</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

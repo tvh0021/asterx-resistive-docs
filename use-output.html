@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output and diagnostics | AsterX resistive mode</title>
+<meta name="description" content="Name the resistive variables in a CarpetX output list, read the diagnostic fields and the counters line, and use the optional projected output.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="use-output">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details open><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output" aria-current="page">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Using it</p><h1>Output and diagnostics <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Name the resistive variables in a CarpetX output list, read the diagnostic fields and the counters line, and use the optional projected output.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#fields">Variables you can write</a></li><li class="toc-2"><a href="#diagnostic-field">The diagnostic field and the Joule heating</a></li><li class="toc-2"><a href="#counters">Read the counters line</a></li><li class="toc-2"><a href="#projection">Projected output</a></li><li class="toc-2"><a href="#messages">Messages</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">A resistive run writes its electric field, its diagnostics and its failure bookkeeping through the usual CarpetX output lists. Name the groups you want, such as <code>AsterX::Evec</code>, and read the counters line in the log to see how the implicit stages went.</p>
+<ul class="glance">
+<li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a> is the physical electric field. <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a> is the densitized field the scheme evolves.</li>
+<li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag" title="Diagnostic electric field from the conduction current (cell-centred); a copy of Evec at step 0, with zero sigma, or when frozen."><code>Ediag</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-QJoule" title="Joule heating rate (cell-centred, diagnostic) from the conduction current; zero on the copy path."><code>QJoule</code></a> are diagnostics computed after each step. On some steps they are plain copies.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a> prints once per implicit stage and once more at the end of each step.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_output_projection" title="Writes projected velocity, E and primitive diagnostics; under IMEX42L the stored values are copied rather than projected."><code>resistive_<wbr>output_<wbr>projection</code></a> writes projected copies with <code>_proj</code> names. Nothing reads them back into the evolution.</li>
+<li>An ideal run that lists <code>AsterX::Evec</code> writes no file for it and prints no message.</li>
+</ul>
+<figure class="figure" id="fig-use-output-analysis"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 458" class="fig" role="img" aria-labelledby="use-output-analysis-t use-output-analysis-d">
+  <title id="use-output-analysis-t">Post-step analysis, projection branching, and isolation from the evolved state</title>
+  <desc id="use-output-analysis-d">After each step, AsterX_Resistive_Diagnostics computes Ediag and QJoule and checks the stage count. When resistive_output_projection is yes, AsterX_Resistive_OutputProjection and AsterX_Resistive_ProjectionReport run inside an optional dashed group, copying stored fields at iteration 0, zero conductivity, frozen evolution, IMEX42L, or stage 0, or when density is at or below atmosphere or recovery did not close, and otherwise projecting the cell. Arrows from the outputs toward the evolved state are crossed out to show nothing is fed back.</desc>
+
+  
+  <text x="18" y="20" class="f-head" text-anchor="start">Analysis, after each step</text>
+
+  
+  <rect x="18" y="48" width="204" height="72" rx="5" class="f-box"/>
+  <text x="120" y="67" class="f-code" text-anchor="middle">AsterX_Resistive_</text>
+  <text x="120" y="82" class="f-code" text-anchor="middle">Diagnostics</text>
+  <text x="120" y="99" class="f-small" text-anchor="middle"><tspan class="f-code">Ediag</tspan>, <tspan class="f-code">QJoule</tspan>,</text>
+  <text x="120" y="113" class="f-small" text-anchor="middle">stage-count check</text>
+
+  
+  <rect x="248" y="28" width="454" height="98" rx="7" class="f-box-ghost"/>
+  <text x="475" y="44" class="f-small" text-anchor="middle">only with <tspan class="f-code">resistive_output_projection = yes</tspan></text>
+
+  
+  <line x1="222" y1="86" x2="256" y2="86" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 262,86 L 255,82.5 L 255,89.5 Z"/>
+
+  
+  <rect x="262" y="54" width="188" height="62" rx="5" class="f-box"/>
+  <text x="356" y="81" class="f-code" text-anchor="middle">AsterX_Resistive_</text>
+  <text x="356" y="98" class="f-code" text-anchor="middle">OutputProjection</text>
+
+  
+  <line x1="450" y1="86" x2="474" y2="86" class="f-line"/>
+  <path class="f-fill-ink" d="M 480,86 L 473,82.5 L 473,89.5 Z"/>
+
+  
+  <rect x="480" y="52" width="210" height="68" rx="5" class="f-box"/>
+  <text x="585" y="70" class="f-code" text-anchor="middle">AsterX_Resistive_</text>
+  <text x="585" y="85" class="f-code" text-anchor="middle">ProjectionReport</text>
+  <text x="585" y="101" class="f-small" text-anchor="middle">fallback count, one-time</text>
+  <text x="585" y="114" class="f-small" text-anchor="middle">weak-stiffness warning</text>
+
+  
+  <polyline points="356,116 356,142 220,142 220,152" class="f-line"/>
+  <path class="f-fill-ink" d="M 220,158 L 216.5,151 L 223.5,151 Z"/>
+  <text x="288" y="138" class="f-small" text-anchor="middle">per cell</text>
+
+  
+  <polygon points="220,158 406,204 220,250 34,204" class="f-box"/>
+  <text x="220" y="190" class="f-small" text-anchor="middle">iteration 0, zero</text>
+  <text x="220" y="207" class="f-small" text-anchor="middle">conductivity, frozen evolution,</text>
+  <text x="220" y="224" class="f-small" text-anchor="middle"><tspan class="f-code">IMEX42L</tspan>, or stage index 0?</text>
+
+  
+  <line x1="406" y1="204" x2="468" y2="204" class="f-line"/>
+  <path class="f-fill-ink" d="M 474,204 L 467,200.5 L 467,207.5 Z"/>
+  <text x="440" y="196" class="f-small" text-anchor="middle">yes</text>
+
+  
+  <rect x="474" y="174" width="216" height="60" rx="6" class="f-box"/>
+  <rect x="478" y="178" width="208" height="52" rx="4" class="f-box"/>
+  <text x="582" y="200" class="f-label" text-anchor="middle">Copy stored fields</text>
+  <text x="582" y="219" class="f-small" text-anchor="middle">always the case with <tspan class="f-code">IMEX42L</tspan></text>
+
+  
+  <line x1="220" y1="250" x2="220" y2="274" class="f-line"/>
+  <path class="f-fill-ink" d="M 220,280 L 216.5,273 L 223.5,273 Z"/>
+  <text x="228" y="269" class="f-small" text-anchor="start">no</text>
+
+  
+  <polygon points="220,280 394,322 220,364 46,322" class="f-box"/>
+  <text x="220" y="310" class="f-small" text-anchor="middle">density above the</text>
+  <text x="220" y="326" class="f-small" text-anchor="middle">atmosphere cut and</text>
+  <text x="220" y="342" class="f-small" text-anchor="middle">recovery closed?</text>
+
+  
+  <polyline points="394,322 582,322 582,240" class="f-line"/>
+  <path class="f-fill-ink" d="M 582,234 L 578.5,241 L 585.5,241 Z"/>
+  <text x="434" y="315" class="f-small" text-anchor="middle">no</text>
+
+  
+  <line x1="220" y1="364" x2="220" y2="390" class="f-line"/>
+  <path class="f-fill-ink" d="M 220,396 L 216.5,389 L 223.5,389 Z"/>
+  <text x="228" y="385" class="f-small" text-anchor="start">yes</text>
+
+  <rect x="122" y="396" width="196" height="40" rx="5" class="f-box"/>
+  <text x="220" y="421" class="f-label" text-anchor="middle">Project this cell</text>
+
+  
+  <polyline points="24,120 24,448 406,448 406,416" class="f-line"/>
+  <line x1="318" y1="416" x2="508" y2="416" class="f-line"/>
+  <polyline points="632,234 632,354 406,354 406,416" class="f-line"/>
+  <path class="f-fill-ink" d="M 514,416 L 507,412.5 L 507,419.5 Z"/>
+
+  
+  <line x1="450" y1="408" x2="466" y2="424" class="f-line"/>
+  <line x1="450" y1="424" x2="466" y2="408" class="f-line"/>
+  <text x="458" y="398" class="f-small" text-anchor="middle">nothing is fed back</text>
+
+  
+  <rect x="514" y="394" width="176" height="44" rx="5" class="f-box"/>
+  <text x="602" y="421" class="f-label" text-anchor="middle">Evolved state</text>
+</svg></div><figcaption>What the analysis step does after each time step, and when the projected fields are copies.</figcaption></figure>
+<h2 id="fields">Variables you can write<a class="hlink" href="#fields" aria-label="Link to this heading">#</a></h2>
+<p>Each output method reads its own list in CarpetX, for example <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-out_tsv_vars" title="Variables to output in 1d TSV format"><code>CarpetX::<wbr>out_<wbr>tsv_<wbr>vars</code></a> or <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-out_silo_vars" title="Variables to output in Silo format"><code>CarpetX::<wbr>out_<wbr>silo_<wbr>vars</code></a>. Both default to empty and take group names. The table shows the groups the first-run check wrote as line output, and the file name each one produced.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Group in the output list</th><th>File stem</th><th>What it holds</th><th>Present when</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a></td><td><code>asterx-evec</code></td><td>The physical electric field, written by the recovery after each step</td><td>Resistive mode on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></td><td><code>asterx-devec</code></td><td>The densitized field $\sqrt{\gamma}\,E$</td><td>Resistive mode on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag" title="Diagnostic electric field from the conduction current (cell-centred); a copy of Evec at step 0, with zero sigma, or when frozen."><code>Ediag</code></a></td><td><code>asterx-ediag</code></td><td>The electric field that the conduction current implies through Ohm's law</td><td>Resistive mode on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-QJoule" title="Joule heating rate (cell-centred, diagnostic) from the conduction current; zero on the copy path."><code>QJoule</code></a></td><td><code>asterx-qjoule</code></td><td>Joule heating, weighted by the lapse</td><td>Resistive mode on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Jbar_cond" title="Conduction-current accumulator per component (cell-centred), summed over the stages of a step and reset at each step start."><code>Jbar_cond</code></a></td><td><code>asterx-jbar_cond</code></td><td>The conduction current summed over the stages of the step with the stage weights. Reset at the start of each step.</td><td>Resistive mode on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-vel_proj" title="Projected Eulerian three-velocity (cell-centred, diagnostic), written when resistive_output_projection is on."><code>vel_proj</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec_proj" title="Projected physical electric field E^i (cell-centred, diagnostic), written only when resistive_output_projection is on."><code>Evec_proj</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-prims_proj" title="Projected fluid primitives (cell-centred, diagnostic): density, internal energy, pressure and Lorentz factor."><code>prims_proj</code></a></td><td><code>asterx-vel_proj</code>, <code>asterx-evec_proj</code>, <code>asterx-prims_proj</code></td><td>Projected velocity, field, and density, internal energy, pressure and Lorentz factor</td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_output_projection" title="Writes projected velocity, E and primitive diagnostics; under IMEX42L the stored values are copied rather than projected."><code>resistive_<wbr>output_<wbr>projection</code></a> on</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a></td><td><code>asterx-qcons</code>, <code>asterx-psi_e</code></td><td>The evolved charge and the cleaning scalar</td><td>Evolved charge mode</td></tr>
+<tr><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag_fluxdiv" title="Diagnostic flux-divergence part of the E equation (cell-centred), allocated only when resistive_charge_diag_arrays is on."><code>Ediag_fluxdiv</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag_glm" title="Diagnostic GLM source part of the E equation (cell-centred), allocated only when resistive_charge_diag_arrays is on."><code>Ediag_glm</code></a></td><td><code>asterx-ediag_<wbr>fluxdiv</code>, <code>asterx-ediag_glm</code></td><td>The flux and cleaning parts of the electric-field update</td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_diag_arrays" title="Allocates the Ediag_fluxdiv and Ediag_glm arrays, which hold the flux and GLM parts of the E equation for diagnosis."><code>resistive_<wbr>charge_<wbr>diag_<wbr>arrays</code></a> on</td></tr>
+</tbody>
+</table></div>
+<p>Line output gives one file per direction, <code>&lt;stem&gt;.it&lt;NNNNNN&gt;.{x,y,z}.tsv</code>, and includes ghost cells. Two more per-cell groups help when a run has trouble: <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_c2p_outcome" title="Fixed-E recovery outcome per cell (cell-centred, diagnostic): 0 closed, 1 adjusted, 2 failed."><code>resistive_<wbr>c2p_<wbr>outcome</code></a> (0 closed, 1 adjusted, 2 failed) and <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_fail_streak" title="Consecutive steps in which a cell failed the implicit solve at stage index 0 or the repair recovery (cell-centred, checkpointed); the fail-streak action acts when it reaches the limit."><code>resistive_<wbr>fail_<wbr>streak</code></a>. These were not written in the check.</p>
+<p>These lines are part of the output block the first-run check ran on the converted shock tube. It exited cleanly and wrote the files above.</p>
+<pre class="parfile">
+AsterX::resistive_output_projection = yes
+CarpetX::out_tsv_vars = "AsterX::Evec AsterX::dEvec AsterX::Ediag AsterX::QJoule AsterX::Jbar_cond AsterX::vel_proj AsterX::Evec_proj AsterX::prims_proj"
+</pre>
+<aside class="caution"><p class="callout-title">Caution</p>An ideal run with <code>AsterX::Evec</code> in its output list finishes cleanly, writes no file for the group, and prints no message. The resistive groups have storage only when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a> is on.</aside>
+<h2 id="diagnostic-field">The diagnostic field and the Joule heating<a class="hlink" href="#diagnostic-field" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Diagnostics" title="Computes the diagnostic electric field and Joule heating from the conduction current, and checks the stage index."><code>AsterX_<wbr>Resistive_<wbr>Diagnostics</code></a> runs after each step. It copies <a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a> into <a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag" title="Diagnostic electric field from the conduction current (cell-centred); a copy of Evec at step 0, with zero sigma, or when frozen."><code>Ediag</code></a> and sets <a class="ref ref-var" href="ref-variables.html#var-AsterX-QJoule" title="Joule heating rate (cell-centred, diagnostic) from the conduction current; zero on the copy path."><code>QJoule</code></a> to zero at iteration 0, at zero conductivity, with frozen evolution, and when the stage index is 0. Otherwise it inverts Ohm's law with the step's <a class="ref ref-var" href="ref-variables.html#var-AsterX-Jbar_cond" title="Conduction-current accumulator per component (cell-centred), summed over the stages of a step and reset at each step start."><code>Jbar_cond</code></a> and the fluid state, and computes the Joule heating from the same current.</p>
+<p>The same routine checks that the step went through every stage. When the stage index after a step is not 3 for <code>IMEX32L</code> or 4 for <code>IMEX42L</code>, the run stops with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-STAGE-MISMATCH" title="Stops the run: the implicit stage index after a step does not equal the method&#x27;s stage count of 3 or 4."><code>RESISTIVE-STAGE-MISMATCH</code></a>.</p>
+<h2 id="counters">Read the counters line<a class="hlink" href="#counters" aria-label="Link to this heading">#</a></h2>
+<p>Each <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a> line has the fields <code>it</code>, <code>stage</code>, <code>flagged</code>, <code>adjusted</code>, <code>cap_hits</code> and <code>after_repair</code>. The stage lines print when each implicit stage closes, with the index of that stage. The end-of-step repair then prints one more line, with <code>stage</code> equal to the number of stages, covering the recovery that closes the step. With <code>IMEX32L</code> that gives four lines per step, <code>stage=0</code> to <code>stage=3</code>. The shock tube printed 320 lines for 80 iterations, all zeros.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>flagged</code></td><td>Cells whose stage solve failed, since the previous line</td></tr>
+<tr><td><code>adjusted</code></td><td>Cells whose recovery adjusted the values, since the previous line</td></tr>
+<tr><td><code>cap_hits</code></td><td>Stage solves that reached <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_imp_max_iter" title="Maximum iterations of the implicit stage solve; a solve that reaches the limit counts as a cap hit in the counters."><code>resistive_<wbr>imp_<wbr>max_<wbr>iter</code></a>, since the previous line</td></tr>
+<tr><td><code>after_repair</code></td><td>Always 0. The repair resets every flagged cell before the line prints, so this is not a failure count.</td></tr>
+</tbody>
+</table></div>
+<p>Other log lines: <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR" title="Reports cells reset by the end-of-step repair, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR</code></a> when the end-of-step repair resets cells to atmosphere, with the suffix <code>-REGRID</code> or <code>-RESTRICT</code> after a regrid or a restriction; <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP" title="Reports the cells changed by the magnetization cap at the end of the step, with the summed changes in D, tau and S for recovered cells and for reset cells; printed every step while a ceiling is set."><code>RESISTIVE-CAP</code></a> at the end of every step while a magnetization ceiling is set (<a class="ref ref-page" href="use-failures.html#cap">Magnetization ceilings</a>); <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a> at startup and after each regrid; <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-PROJ" title="Reports how many cells the output projection fell back on; printed only when that count is above zero."><code>RESISTIVE-PROJ</code></a> when the projection falls back in some cells. What to do about failures is on <a class="ref ref-page" href="use-failures.html">When a run stops</a>.</p>
+<h2 id="projection">Projected output<a class="hlink" href="#projection" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_output_projection" title="Writes projected velocity, E and primitive diagnostics; under IMEX42L the stored values are copied rather than projected."><code>resistive_<wbr>output_<wbr>projection</code></a> is off by default and fixed for the run. When it is on, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_OutputProjection" title="Projects the output state off the stiff manifold for the diagnostic output; runs only when output projection is on."><code>AsterX_<wbr>Resistive_<wbr>OutputProjection</code></a> recomputes the velocity, the field and the fluid quantities for cells above the atmosphere cut whose recovery closed. It uses the step's conduction current and the implicit-solver settings. Other cells keep their stored values.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Case</th><th>What the <code>_proj</code> groups hold</th></tr></thead>
+<tbody>
+<tr><td>Iteration 0, zero conductivity, frozen evolution, stage index 0, or <code>IMEX42L</code></td><td>Copies of the stored fields in every cell</td></tr>
+<tr><td>Cell at or below the atmosphere cut, or recovery not closed</td><td>Copies of the stored fields</td></tr>
+<tr><td>Any other cell</td><td>The projected values. Cells where the projection falls back are counted in <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_proj_nfail" title="Count of cells where the output projection fell back (integer scalar, diagnostic); reported in the projection message."><code>resistive_<wbr>proj_<wbr>nfail</code></a> and reported by <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-PROJ" title="Reports how many cells the output projection fell back on; printed only when that count is above zero."><code>RESISTIVE-PROJ</code></a>.</td></tr>
+</tbody>
+</table></div>
+<p>With <code>IMEX42L</code> the option therefore only copies. On the first step that projects, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-PROJ-WEAKLY-STIFF" title="Warns once if the first IMEX32L step with the output projection active is weakly stiff (minimum alpha sigma dt below 1); the run continues."><code>RESISTIVE-WARN-PROJ-WEAKLY-STIFF</code></a> prints once if the smallest $\alpha\sigma\Delta t$ on the grid is below 1. The projection still runs. The shock tube at conductivity 1e6 did not print it. The accuracy of the projected fields has not been checked.</p>
+<h2 id="messages">Messages<a class="hlink" href="#messages" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a>: per-stage and end-of-step counts.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR" title="Reports cells reset by the end-of-step repair, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR</code></a>, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR-REGRID" title="Reports cells reset by the repair after a regrid, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR-REGRID</code></a>, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR-RESTRICT" title="Reports cells reset by the repair after restriction, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR-RESTRICT</code></a>: cells reset to atmosphere.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP" title="Reports the cells changed by the magnetization cap at the end of the step, with the summed changes in D, tau and S for recovered cells and for reset cells; printed every step while a ceiling is set."><code>RESISTIVE-CAP</code></a>, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP-REGRID" title="Reports the cells changed by the magnetization cap in the repair after a regrid; printed only when a count is not zero."><code>RESISTIVE-CAP-REGRID</code></a>, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP-RESTRICT" title="Reports the cells changed by the magnetization cap in the repair after a restriction; printed only when a count is not zero."><code>RESISTIVE-CAP-RESTRICT</code></a>: cells changed by the magnetization cap.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-PROJ" title="Reports how many cells the output projection fell back on; printed only when that count is above zero."><code>RESISTIVE-PROJ</code></a>: projection fallbacks.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-PROJ-WEAKLY-STIFF" title="Warns once if the first IMEX32L step with the output projection active is weakly stiff (minimum alpha sigma dt below 1); the run continues."><code>RESISTIVE-WARN-PROJ-WEAKLY-STIFF</code></a>: weak stiffness on the first projected step.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-STAGE-MISMATCH" title="Stops the run: the implicit stage index after a step does not equal the method&#x27;s stage count of 3 or 4."><code>RESISTIVE-STAGE-MISMATCH</code></a>: a step did not pass through every stage. The run stops.</li>
+</ul>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_output_projection" title="Writes projected velocity, E and primitive diagnostics; under IMEX42L the stored values are copied rather than projected."><code>resistive_<wbr>output_<wbr>projection</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_diag_arrays" title="Allocates the Ediag_fluxdiv and Ediag_glm arrays, which hold the flux and GLM parts of the E equation for diagnosis."><code>resistive_<wbr>charge_<wbr>diag_<wbr>arrays</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-out_tsv_vars" title="Variables to output in 1d TSV format"><code>CarpetX::<wbr>out_<wbr>tsv_<wbr>vars</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Ediag" title="Diagnostic electric field from the conduction current (cell-centred); a copy of Evec at step 0, with zero sigma, or when frozen."><code>Ediag</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-QJoule" title="Joule heating rate (cell-centred, diagnostic) from the conduction current; zero on the copy path."><code>QJoule</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Diagnostics" title="Computes the diagnostic electric field and Joule heating from the conduction current, and checks the stage index."><code>AsterX_<wbr>Resistive_<wbr>Diagnostics</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_OutputProjection" title="Projects the output state off the stiff manifold for the diagnostic output; runs only when output projection is on."><code>AsterX_<wbr>Resistive_<wbr>OutputProjection</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ProjectionReport" title="Reduces the projection fallback count across processes, and warns once if the step is weakly stiff."><code>AsterX_<wbr>Resistive_<wbr>ProjectionReport</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_AdvanceStage" title="Prints the stage counters, stops if flagged cells remain under abort, resets the counters, and advances the stage index."><code>AsterX_<wbr>Resistive_<wbr>AdvanceStage</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairReport" title="Reduces and prints the repair totals and counters, and stops the run when the fail streak reaches its limit."><code>AsterX_<wbr>Resistive_<wbr>RepairReport</code></a></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_diagnostics-cxx.html" title="Diagnostics: electric field and Joule heating from the conduction current, the stage-index check, and the output projection and its report."><code>resistive_<wbr>diagnostics.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_projection-hxx.html" title="Output projection: its result types and the pointwise solve that corrects the stored velocity, electric field and primitives of an IMEX32L step for output."><code>resistive_<wbr>projection.hxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="use-initial-e.html"><span>Previous</span>Initial electric field</a><a class="pager-next" rel="next" href="use-fourth-order.html"><span>Next</span>Fourth-order option</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

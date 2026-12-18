@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn it on | AsterX resistive mode</title>
+<meta name="description" content="The parameter-file lines that start a resistive run, the start-up checks that refuse unsupported settings, and the conductivity default that runs without a message.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="start-enable">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details open><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable" aria-current="page">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Get started</p><h1>Turn it on <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The parameter-file lines that start a resistive run, the start-up checks that refuse unsupported settings, and the conductivity default that runs without a message.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#three-lines">The three lines</a></li><li class="toc-2"><a href="#smallest">The smallest change and the silent default</a></li><li class="toc-2"><a href="#refusals">What the checks refuse</a></li><li class="toc-2"><a href="#started">A run that started, and a run that was refused</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">A resistive run needs two settings: the switch <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a> and an IMEX integrator in <a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a>. Set the conductivity too, because a missing conductivity line runs at zero conductivity and prints nothing. Start-up checks refuse the settings the mode does not support, and each refusal names the setting.</p>
+
+<ul class="glance">
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a> turns the mode on. Its default is <code>no</code>.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a> must be <code>IMEX32L</code> or <code>IMEX42L</code>. The default, RK2, is refused.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>AsterX::<wbr>conductivity_<wbr>sigma</code></a> sets the conductivity. Its default is 0.0, and a run without the line prints no message.</li>
+<li>A refusal stops the run with exit status 1 and a tag such as <code>RESISTIVE-REFUSE-INTEGRATOR</code>. With an unchanged parameter file it comes before the first step; a setting changed during a run, or a regrid, can bring one later.</li>
+</ul>
+<p class="checked-on">Checked on 18 December 2026 at AsterX <code>d3d27309</code> and CarpetX <code>803889437</code>, on macOS on Apple silicon.</p>
+
+<figure class="figure" id="fig-start-enable-checks"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" class="fig" role="img" aria-labelledby="start-enable-checks-t start-enable-checks-d">
+  <title id="start-enable-checks-t">When resistive start-up and runtime checks run</title>
+  <desc id="start-enable-checks-d">A timeline from parameter file read to evolution. When use_resistive is no, a dashed branch skips all resistive checks straight to initial data. When yes, the equation-of-state check and parameter check run before initial data, followed by end-of-initialisation mesh checks, every-step runtime checks, and runtime checks after regrid or restart; any check refusal stops the run with an ERROR block and a RESISTIVE-REFUSE tag at exit status 1. Two dashed notes record the parameter-file range error on negative or non-finite conductivity and the warning above 1e8.</desc>
+
+  
+  <polyline points="142,44 142,20 685,20 685,38" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 685,46 L 681.5,37 L 688.5,37 Z"/>
+  <text x="150" y="37" class="f-small">no</text>
+  <text x="413" y="14" text-anchor="middle" class="f-small">no resistive check runs, no resistive storage</text>
+
+  
+  <rect x="6" y="46" width="72" height="56" rx="4" class="f-box"/>
+  <text x="42" y="70" text-anchor="middle" class="f-label">Parameter</text>
+  <text x="42" y="86" text-anchor="middle" class="f-label">file read</text>
+
+  <line x1="78" y1="74" x2="82" y2="74" class="f-line"/>
+  <path class="f-fill-ink" d="M 88,74 L 81,70.5 L 81,77.5 Z"/>
+
+  
+  <polygon points="142,44 196,74 142,104 88,74" class="f-box"/>
+  <text x="142" y="70" text-anchor="middle" class="f-code">use_resistive</text>
+  <text x="142" y="86" text-anchor="middle" class="f-code">= yes?</text>
+
+  
+  <line x1="196" y1="74" x2="208" y2="74" class="f-line"/>
+  <path class="f-fill-ink" d="M 216,74 L 207,70.5 L 207,77.5 Z"/>
+  <text x="206" y="66" text-anchor="middle" class="f-small">yes</text>
+
+  
+  <rect x="216" y="46" width="198" height="56" rx="4" class="f-box-implicit"/>
+  <text x="315" y="63" text-anchor="middle" class="f-label f-on-implicit">EOS check</text>
+  <text x="315" y="79" text-anchor="middle" class="f-code f-on-implicit">AsterX_CheckResistiveEOS</text>
+  <text x="315" y="94" text-anchor="middle" class="f-small f-on-implicit">before <tspan class="f-code f-on-implicit">EOSX</tspan> setup</text>
+
+  <line x1="414" y1="74" x2="420" y2="74" class="f-line"/>
+  <path class="f-fill-ink" d="M 426,74 L 419,70.5 L 419,77.5 Z"/>
+
+  
+  <rect x="426" y="46" width="220" height="56" rx="4" class="f-box-implicit"/>
+  <text x="536" y="68" text-anchor="middle" class="f-label f-on-implicit">Parameter check</text>
+  <text x="536" y="87" text-anchor="middle" class="f-code f-on-implicit">AsterX_CheckResistiveParams</text>
+
+  <line x1="646" y1="74" x2="650" y2="74" class="f-line"/>
+  <path class="f-fill-ink" d="M 656,74 L 649,70.5 L 649,77.5 Z"/>
+
+  
+  <rect x="656" y="46" width="58" height="56" rx="4" class="f-box"/>
+  <text x="685" y="70" text-anchor="middle" class="f-label">Initial</text>
+  <text x="685" y="86" text-anchor="middle" class="f-label">data</text>
+
+  
+  <line x1="42" y1="102" x2="42" y2="116" class="f-line f-line-dash"/>
+  <rect x="6" y="116" width="290" height="56" rx="4" class="f-box-ghost"/>
+  <text x="16" y="133" class="f-small">negative or non-finite <tspan class="f-code">conductivity_sigma</tspan>:</text>
+  <text x="16" y="149" class="f-small">Cactus range error, exit status 1,</text>
+  <text x="16" y="164" class="f-small">no resistive tag</text>
+
+  
+  <line x1="564" y1="102" x2="564" y2="116" class="f-line f-line-dash"/>
+  <rect x="460" y="116" width="212" height="56" rx="4" class="f-box-ghost"/>
+  <text x="470" y="133" class="f-code">conductivity_sigma</text>
+  <text x="470" y="149" class="f-small">above <tspan class="f-code">1e8</tspan>: warning on</text>
+  <text x="470" y="164" class="f-small">standard error, run goes on</text>
+
+  
+  <polyline points="315,102 315,184 280,184 280,366" class="f-line-implicit"/>
+  <polyline points="442,102 442,184 315,184" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 280,374 L 276.5,365 L 283.5,365 Z"/>
+
+  
+  <polyline points="685,102 685,204 286,204" class="f-line"/>
+  <polyline points="274,204 137,204 137,224" class="f-line"/>
+  <path class="f-fill-ink" d="M 137,232 L 133.5,223 L 140.5,223 Z"/>
+
+  
+  <rect x="6" y="232" width="262" height="68" rx="4" class="f-box-implicit"/>
+  <text x="137" y="250" text-anchor="middle" class="f-label f-on-implicit">End of initialisation</text>
+  <text x="137" y="268" text-anchor="middle" class="f-small f-on-implicit"><tspan class="f-code f-on-implicit">RESISTIVE-CFL</tspan> printed</text>
+  <text x="137" y="287" text-anchor="middle" class="f-code f-on-implicit">AsterX_Resistive_CheckMeshBounds</text>
+
+  
+  <line x1="268" y1="266" x2="275" y2="266" class="f-line"/>
+  <line x1="285" y1="266" x2="286" y2="266" class="f-line"/>
+  <path class="f-fill-ink" d="M 292,266 L 285,262.5 L 285,269.5 Z"/>
+
+  <rect x="292" y="232" width="274" height="68" rx="4" class="f-box-implicit"/>
+  <text x="429" y="255" text-anchor="middle" class="f-label f-on-implicit">Every step: runtime check</text>
+  <text x="429" y="278" text-anchor="middle" class="f-code f-on-implicit">AsterX_CheckResistiveRuntimeParams</text>
+
+  <line x1="566" y1="266" x2="570" y2="266" class="f-line"/>
+  <path class="f-fill-ink" d="M 576,266 L 569,262.5 L 569,269.5 Z"/>
+
+  <rect x="576" y="232" width="138" height="68" rx="4" class="f-box-implicit"/>
+  <text x="645" y="251" text-anchor="middle" class="f-small f-on-implicit">After each regrid</text>
+  <text x="645" y="267" text-anchor="middle" class="f-small f-on-implicit">and after a restart:</text>
+  <text x="645" y="285" text-anchor="middle" class="f-label f-on-implicit">runtime check again</text>
+
+  
+  <line x1="429" y1="300" x2="429" y2="366" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 429,374 L 425.5,365 L 432.5,365 Z"/>
+
+  <polyline points="645,300 645,350 536,350 536,366" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 536,374 L 532.5,365 L 539.5,365 Z"/>
+
+  <text x="288" y="344" class="f-small f-on-implicit">refusal</text>
+  <text x="437" y="344" class="f-small f-on-implicit">refusal</text>
+  <text x="590" y="344" text-anchor="middle" class="f-small f-on-implicit">refusal</text>
+
+  
+  <rect x="196" y="374" width="380" height="58" rx="5" class="f-box"/>
+  <text x="386" y="394" text-anchor="middle" class="f-head">Run stops</text>
+  <text x="386" y="416" text-anchor="middle" class="f-label"><tspan class="f-code">ERROR</tspan> block with a <tspan class="f-code">RESISTIVE-REFUSE</tspan> tag, exit status 1</text>
+</svg></div><figcaption>When the checks run. With the switch off, none of them runs. A refusal at start-up stops the run before the first step. The conductivity default passes every check, so a missing conductivity line is never reported.</figcaption></figure>
+
+<h2 id="three-lines">The three lines<a class="hlink" href="#three-lines" aria-label="Link to this heading">#</a></h2>
+
+<pre class="parfile">
+AsterX::use_resistive = yes
+ODESolvers::method = "IMEX32L"
+AsterX::conductivity_sigma = 1e6
+</pre>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Line</th><th>What it does</th><th>If you leave it out</th></tr>
+</thead>
+<tbody>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a></td><td>Turns resistive mode on. It cannot be changed during a run. With <code>no</code>, nothing resistive is stored, scheduled or checked.</td><td>The run is ideal.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a></td><td>Chooses the integrator. Resistive mode solves the conduction term in the implicit stages, so it accepts only <code>IMEX32L</code> and <code>IMEX42L</code>.</td><td>The default <code>RK2</code> is refused, and the run stops at start-up.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>AsterX::<wbr>conductivity_<wbr>sigma</code></a></td><td>Sets the one constant conductivity. The value must be zero or positive.</td><td>The run uses zero conductivity and prints nothing.</td></tr>
+</tbody>
+</table></div>
+
+<p>The examples on this site use <code>IMEX32L</code> because the first-run check used it. The code also accepts <code>IMEX42L</code>, which the check did not run. Run later on the resistive file of <a class="ref ref-page" href="start-first-run.html">Run a first problem</a> at conductivity 1e6, it stopped at iteration 4 (see <a class="ref ref-page" href="project-limits.html">Known limits</a>), so use <code>IMEX32L</code> at high conductivity.</p>
+
+<h2 id="smallest">The smallest change and the silent default<a class="hlink" href="#smallest" aria-label="Link to this heading">#</a></h2>
+
+<p>On the Balsara 1 parameter file the code accepts a two-line change: the switch and the integrator. Without a conductivity line that run finished in 7 seconds with no warning of any kind, at zero conductivity. Its transverse magnetic field differs from the ideal run by up to 1.0, so it is a different physical problem. Set the conductivity on purpose.</p>
+
+<p>A value above 1e8 is accepted. The run prints <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-SIGMA-LARGE" title="Warns at startup when conductivity_sigma is above 1e8; the run continues."><code>RESISTIVE-WARN-SIGMA-LARGE</code></a> on standard error and goes on; a run at 1e9 finished normally. A negative or non-finite value never reaches the resistive check. Cactus rejects it with a range error when it reads the parameter file, so <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SIGMA-NONFINITE" title="Refuses the run when conductivity_sigma is not finite; set it to a finite non-negative value."><code>RESISTIVE-REFUSE-SIGMA-NONFINITE</code></a> cannot be triggered from a parameter file.</p>
+
+<h2 id="refusals">What the checks refuse<a class="hlink" href="#refusals" aria-label="Link to this heading">#</a></h2>
+
+<p>Three routines check the settings. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveEOS" title="Refuses a run whose evolution EOS is not IdealGas, before EOSX opens its table."><code>AsterX_<wbr>CheckResistiveEOS</code></a> runs before EOSX sets up the equation of state. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveParams" title="Checks resistive settings at parameter check, refusing unsupported combinations and warning on large conductivity."><code>AsterX_<wbr>CheckResistiveParams</code></a> runs at parameter check. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveRuntimeParams" title="Re-checks steerable resistive settings each evolution step, after each regrid and after recovery; refuses a steered change to use_deriv_shock_detector when use_ho_fv and shock_pv_fallback are on."><code>AsterX_<wbr>CheckResistiveRuntimeParams</code></a> repeats the parameter checks at every step, after each regrid and after a restart, because some of the settings can be changed during a run. All three run only when the switch is on. The "Run" column says whether the check was triggered on the test machine; rows marked "no" come from the source only.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Tag</th><th>The run stops when</th><th>Source</th><th>Run</th></tr>
+</thead>
+<tbody>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR" title="Refuses the run unless the ODESolvers method is IMEX32L or IMEX42L; set the method to one of them."><code>RESISTIVE-REFUSE-INTEGRATOR</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a> is not <code>IMEX32L</code> or <code>IMEX42L</code></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 67-71</td><td>yes: RK4, the default RK2, IMEX122</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-EOS" title="Refuses the run when evolution_eos is not IdealGas; set evolution_eos to IdealGas."><code>RESISTIVE-REFUSE-EOS</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-EOSX-evolution_eos" title="Equation of state employed during evolution"><code>EOSX::<wbr>evolution_<wbr>eos</code></a> is not <code>IdealGas</code></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 144-150 and 158-159</td><td>yes: <code>Hybrid</code></td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GAMMA" title="Refuses the run when the IdealGas gl_gamma is outside (1, 2]; set gl_gamma to a value in that range."><code>RESISTIVE-REFUSE-GAMMA</code></a></td><td>With <code>IdealGas</code>, <a class="ref ref-param" href="ref-parameters.html#param-EOSX-gl_gamma" title="Adiabatic index for ideal gas EOS"><code>EOSX::gl_gamma</code></a> is outside (1, 2]</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 79-81</td><td>yes: 2.5 and 1.0</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>AsterX::use_uct</code></a> is yes without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>AsterX::use_ho_fv</code></a></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 89-90</td><td>yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>AsterX::use_ho_fv</code></a> is yes without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>AsterX::use_uct</code></a></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 91-92</td><td>yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTERP-FAILED-C2P" title="Refuses the run when interpolate_failed_c2p is yes; set it to no."><code>RESISTIVE-REFUSE-INTERP-FAILED-C2P</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-interpolate_failed_c2p" title="Interpolate those grid points where c2p failed."><code>AsterX::<wbr>interpolate_<wbr>failed_<wbr>c2p</code></a> is yes</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 82-83</td><td>yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-ENTROPY" title="Refuses the run when c2p_prime or c2p_second is an entropy option or use_entropy_fix is on; use non-entropy choices and turn the fix off."><code>RESISTIVE-REFUSE-ENTROPY</code></a></td><td>Either con2prim slot is <code>Entropy</code>, or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_entropy_fix" title="Shall we use inversion based on entropy as a backup?"><code>AsterX::<wbr>use_<wbr>entropy_<wbr>fix</code></a> is yes</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 84-88</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-LOWORDER-FLUX" title="Refuses the run when loworder_flux is yes; set it to no."><code>RESISTIVE-REFUSE-LOWORDER-FLUX</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-loworder_flux" title="Fall back to Lax-Friedrichs flux on flagged points?"><code>AsterX::<wbr>loworder_<wbr>flux</code></a> is yes</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 93-94</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a></td><td>Reconstruction is <code>eppm</code> with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>AsterX::use_ho_fv</code></a></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 95-97</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>AsterX::use_ho_fv</code></a> is yes with fewer than three ghost zones</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 98-108</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SUBCYCLE-AMR" title="Refuses subcycling with more than one AMR level; set CarpetX::use_subcycling to no (the message calls it Driver::use_subcycling) or CarpetX::max_num_levels to 1."><code>RESISTIVE-REFUSE-SUBCYCLE-AMR</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-use_subcycling" title="Use subcycling in time"><code>CarpetX::<wbr>use_<wbr>subcycling</code></a> is yes with more than one refinement level</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 62-66</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SPEEDSWITCH" title="Refuses the run when resistive_speed_switch_p or resistive_speed_switch_pi0 is zero or negative; set it to a positive value."><code>RESISTIVE-REFUSE-SPEEDSWITCH</code></a></td><td>A speed-switch exponent or scale is zero or negative</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 109-116</td><td>no</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-CAP-HOFV" title="Refuses the run when a cap ceiling is set with use_ho_fv; turn the cap off or run at second order."><code>RESISTIVE-REFUSE-CAP-HOFV</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_sigma_max" title="Ceiling on b^2/rho that the end-of-step repair applies; the default 1e100 turns it off."><code>AsterX::<wbr>resistive_<wbr>sigma_<wbr>max</code></a> or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_inv_beta_max" title="Ceiling on b^2/(2 p) that the end-of-step repair applies; the default 1e100 turns it off."><code>AsterX::<wbr>resistive_<wbr>inv_<wbr>beta_<wbr>max</code></a> is below 1e100 with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>AsterX::use_ho_fv</code></a></td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 119-124</td><td>yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-CAP-REPAIR-MODE" title="Refuses a cap ceiling with a resistive_repair_mode other than final or all; both values the setting accepts pass this check."><code>RESISTIVE-REFUSE-CAP-REPAIR-MODE</code></a></td><td>Never. It tests <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_repair_mode" title="When repair runs: final repairs at the end of the step, and after a regrid or restriction, every cell flagged in any stage, failed, or reset to atmosphere; all also repairs after every PostStep, for tests."><code>AsterX::<wbr>resistive_<wbr>repair_<wbr>mode</code></a> for a value outside its two allowed ones, which Cactus rejects first.</td><td><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 127-131</td><td>no</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note"><p class="callout-title">Note</p>
+<p>Two values of <a class="ref ref-param" href="ref-parameters.html#param-EOSX-gl_gamma" title="Adiabatic index for ideal gas EOS"><code>EOSX::gl_gamma</code></a> behave differently from the table. A value of 1.0 is refused with the tag, but the start-up unit test of the con2prim solvers prints <code>nan</code> and <code>inf</code> values first. A value of 0.9 stops earlier, on an assertion in the equation-of-state code, with exit status 134 and no resistive tag.</p>
+</aside>
+
+<p>A run that passed these checks at start-up can still be refused later, in three ways. The parameter checks repeat at every step, after each regrid and after a restart, so a setting steered into a refused value, or changed in the parameter file of a restart, stops the run at that point with the tag from the table. <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a> exists only for that case: it stops a fourth-order run with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> on whose shock detector is switched during the run. <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GLM-BOUND" title="Refuses the run when evolved-charge alpha (K + kappa_E) dt exceeds 2.50 (IMEX32L) or 2.75 (IMEX42L); lower the time step or kappa_E."><code>RESISTIVE-REFUSE-GLM-BOUND</code></a>, the damping bound of the evolved charge, is tested at the end of initialisation and again after every regrid (<a class="ref ref-page" href="methods-checks.html">Parameter checks, mesh bounds and counters</a>).</p>
+
+<p>The full list of messages is on <a class="ref ref-page" href="ref-messages.html">Messages</a>.</p>
+
+<h2 id="started">A run that started, and a run that was refused<a class="hlink" href="#started" aria-label="Link to this heading">#</a></h2>
+
+<p>When the checks pass, the log of a resistive run has these lines near the start:</p>
+
+<pre class="output">
+INFO (AsterX): RESISTIVE-CFL max=0.27000000000000002 level=0
+INFO (ODESolvers): ODE integrator is IMEX32L
+</pre>
+
+<p>An ideal run prints no resistive line, and its integrator line names its own method. A refusal looks like the block below, on standard output and on standard error. The host name and path differ on your machine. Open MPI then reports that <code>MPI_ABORT</code> was called, and <code>mpirun</code> exits with status 1. No step is run.</p>
+
+<pre class="output">
+ERROR from host &lt;host&gt; process 0
+  in thorn AsterX, file .../AsterX/AsterX/src/resistive/resistive_params.cxx:69:
+  -&gt; RESISTIVE-REFUSE-INTEGRATOR: ODESolvers::method = "RK4"; use_resistive needs IMEX32L or IMEX42L
+</pre>
+
+<p>Change the setting the message names and run again. Next: <a class="ref ref-page" href="start-convert.html">Convert an ideal parfile</a>.</p>
+
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>Not run in the first-run check: the rows marked "no" above, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a>, a warning or stop from the mesh checks of the evolved charge mode, <code>IMEX42L</code>, and a parameter file holding only the resistive lines without the rest of the Balsara 1 settings.</p>
+</aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>AsterX::<wbr>conductivity_<wbr>sigma</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveEOS" title="Refuses a run whose evolution EOS is not IdealGas, before EOSX opens its table."><code>AsterX_<wbr>CheckResistiveEOS</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveParams" title="Checks resistive settings at parameter check, refusing unsupported combinations and warning on large conductivity."><code>AsterX_<wbr>CheckResistiveParams</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CheckResistiveRuntimeParams" title="Re-checks steerable resistive settings each evolution step, after each regrid and after recovery; refuses a steered change to use_deriv_shock_detector when use_ho_fv and shock_pv_fallback are on."><code>AsterX_<wbr>CheckResistiveRuntimeParams</code></a></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-schedule-ccl" title="Schedules AsterX; resistive entries add the E and charge steps, the implicit solve and the end-of-step repair, and order stock groups."><code>schedule.ccl</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="start-build.html"><span>Previous</span>Get the code and build</a><a class="pager-next" rel="next" href="start-convert.html"><span>Next</span>Convert an ideal parfile</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

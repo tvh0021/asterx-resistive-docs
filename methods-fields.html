@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic fields in 3+1 | AsterX resistive mode</title>
+<meta name="description" content="The Eulerian observer defines the fields in Maxwell&#x27;s equations, and the fluid observer defines the Ohmic response.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-fields">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields" aria-current="page">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Electromagnetic fields in 3+1 <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The Eulerian observer defines the fields in Maxwell&#x27;s equations, and the fluid observer defines the Ohmic response.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#projections">Fields and current</a></li><li class="toc-2"><a href="#field-storage">Fields on the grid</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">The normal observer measures $E^i$, $B^i$ and $q$ on the spatial slice, while the fluid responds to the electric field in its own rest frame.</p>
+<ul class="glance">
+<li>$n^\mu$ and $u^\mu$ label the Eulerian and fluid observers.</li>
+<li>The projections of $\mathcal J^\mu$ give Eulerian charge $q$ and spatial current $J^i$.</li>
+<li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a> holds $\tilde E^i$. <a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a> holds $E^i$.</li>
+</ul>
+<figure class="figure" id="fig-methods-fields-observers"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" class="fig" role="img" aria-labelledby="methods-fields-observers-t methods-fields-observers-d">
+  <title id="methods-fields-observers-t">Eulerian and fluid-frame projections at a spacetime event</title>
+  <desc id="methods-fields-observers-d">At an event on a horizontal spatial slice, the upward normal vector of the Eulerian observer and the tilted timelike four-velocity of the fluid project the electromagnetic tensor and four-current differently. The normal observer measures the electric and magnetic fields, Eulerian charge density and spatial current used in Maxwell's equations, while the fluid frame defines the comoving fields and proper charge density, with the comoving electric field driving the scalar Ohm law.</desc>
+
+  
+  <line x1="32" y1="274" x2="528" y2="274" class="f-line"/>
+  <text x="472" y="294" class="f-small" text-anchor="middle">spatial slice</text>
+
+  
+  <polyline points="212,262 200,262 200,274" class="f-line"/>
+
+  
+  <circle cx="212" cy="274" r="4.5" class="f-fill-ink"/>
+  <text x="212" y="295" class="f-small" text-anchor="middle">event</text>
+  <text x="212" y="314" class="f-math" text-anchor="middle">F<tspan baseline-shift="super" font-size="10">μν</tspan>, *F<tspan baseline-shift="super" font-size="10">μν</tspan>, 𝒥<tspan baseline-shift="super" font-size="10">μ</tspan></text>
+
+  
+  <line x1="212" y1="270" x2="212" y2="62" class="f-line"/>
+  <path class="f-fill-ink" d="M 212,56 L 208.5,63 L 215.5,63 Z"/>
+  <text x="212" y="26" class="f-small" text-anchor="middle">Eulerian observer</text>
+  <text x="212" y="45" class="f-math" text-anchor="middle">n<tspan baseline-shift="super" font-size="10">μ</tspan></text>
+
+  
+  <line x1="214" y1="270" x2="334" y2="73" class="f-line"/>
+  <path class="f-fill-ink" d="M 337,68 L 330.3,72.2 L 336.3,75.8 Z"/>
+  <text x="346" y="38" class="f-small" text-anchor="middle">fluid observer</text>
+  <text x="346" y="57" class="f-math" text-anchor="middle">u<tspan baseline-shift="super" font-size="10">μ</tspan></text>
+
+  
+  <text x="108" y="88" class="f-head" text-anchor="middle">Maxwell equations</text>
+
+  <text x="108" y="116" class="f-math" text-anchor="middle">E<tspan baseline-shift="super" font-size="10">i</tspan></text>
+  <text x="108" y="142" class="f-math" text-anchor="middle">B<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <rect x="44" y="153" width="128" height="42" rx="4" class="f-box"/>
+  <text x="108" y="170" class="f-math" text-anchor="middle">q</text>
+  <text x="108" y="187" class="f-small" text-anchor="middle">Eulerian charge</text>
+
+  <text x="108" y="218" class="f-math" text-anchor="middle">J<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <text x="398" y="88" class="f-head" text-anchor="middle">Fluid frame</text>
+
+  <text x="378" y="122" class="f-math" text-anchor="middle">e<tspan baseline-shift="super" font-size="10">μ</tspan></text>
+  <line x1="392" y1="118" x2="426" y2="118" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 432,118 L 425,114.5 L 425,121.5 Z"/>
+
+  <rect x="432" y="98" width="102" height="40" rx="4" class="f-box-implicit"/>
+  <text x="483" y="115" class="f-label f-on-implicit" text-anchor="middle">scalar</text>
+  <text x="483" y="131" class="f-label f-on-implicit" text-anchor="middle">Ohm law</text>
+
+  <text x="378" y="156" class="f-math" text-anchor="middle">b<tspan baseline-shift="super" font-size="10">μ</tspan></text>
+
+  
+  <rect x="314" y="167" width="128" height="42" rx="4" class="f-box"/>
+  <text x="378" y="184" class="f-math" text-anchor="middle">q<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+  <text x="378" y="201" class="f-small" text-anchor="middle">proper charge</text>
+</svg></div><figcaption>Both observers project the same electromagnetic tensor and four-current. Their charge densities can differ when the fluid moves relative to the slice.</figcaption></figure>
+<h2 id="projections">Fields and current<a class="hlink" href="#projections" aria-label="Link to this heading">#</a></h2>
+<section class="bridge" data-from="kalinani2025"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, Eq. (7), writes $F^{\mu\nu}=\tilde U^\mu E^\nu-\tilde U^\nu E^\mu-\eta^{\mu\nu\lambda\delta}\tilde U_\lambda B_\delta$ for an observer $\tilde U^\mu$.</li>
+<li>Set $\tilde U^\mu=n^\mu$ and contract the tensor and its dual with $n_\nu$. The dual is the first equality of Eq. (8), ${}^*F^{\mu\nu}=\tfrac12\eta^{\mu\nu\lambda\delta}F_{\lambda\delta}$. The expanded form printed after it has the opposite sign on its electric term, which drops out of these projections. Keep the electric projection independent when applying the Maxwell equations in Eq. (9).</li>
+<li>Use the spatial components of these projections for the cell fields in <a class="ref ref-eq" href="methods-fields.html#eq-field-densities">Eq. (2)</a>.</li>
+</ol>
+</section>
+<p>With the current split of <a class="ref ref-cite" href="project-references.html#ref-azizi2025" title="A resistive MHD module in the GPU-accelerated GRMHD code GRaM-X">Azizi et al. 2025</a>, Eq. (11), and the field projections of <a class="ref ref-cite" href="project-references.html#ref-ripperda2019" title="General relativistic resistive magnetohydrodynamics with robust primitive variable recovery for accretion disk simulations">Ripperda et al. 2019</a>, Eq. (26), we obtain</p>
+$$E^\mu=F^{\mu\nu}n_\nu,\qquad B^\mu={}^*F^{\mu\nu}n_\nu,\qquad
+\mathcal J^\mu=q n^\mu+J^\mu,\qquad q=-n_\mu\mathcal J^\mu .$$
+<p>Each of $E^\mu$, $B^\mu$ and $J^\mu$ is orthogonal to $n^\mu$. In the fluid frame, $e^\mu=F^{\mu\nu}u_\nu$, $b^\mu={}^*F^{\mu\nu}u_\nu$ and $q_0=-u_\mu\mathcal J^\mu$ (<a class="ref ref-cite" href="project-references.html#ref-cheong2022" title="An extension of Gmunu: General-relativistic resistive magnetohydrodynamics based on staggered-meshed constrained transport with elliptic cleaning">Cheong et al. 2022</a>; <a class="ref ref-cite" href="project-references.html#ref-palenzuela2013" title="Modeling magnetized neutron stars using resistive MHD">Palenzuela 2013</a>). The ideal reduction in <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, Eq. (11), sets $e^\mu$ to zero. At finite conductivity we retain it in <a class="ref ref-page" href="methods-ohm.html">Ohm&#x27;s law and the conductivity model</a>.</p>
+<h2 id="field-storage">Fields on the grid<a class="hlink" href="#field-storage" aria-label="Link to this heading">#</a></h2>
+<section class="bridge" data-from="azizi2025"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-azizi2025" title="A resistive MHD module in the GPU-accelerated GRMHD code GRaM-X">Azizi et al. 2025</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-azizi2025" title="A resistive MHD module in the GPU-accelerated GRMHD code GRaM-X">Azizi et al. 2025</a>, Eq. (28), defines $\mathcal E^i=\sqrt{\gamma}E^i$ and $\mathcal B^i=\sqrt{\gamma}B^i$.</li>
+<li>Use the AsterX tilde for both densities. Advance the electric density at cell centres and reconstruct the magnetic density on faces from $A_i$. Interpolate the latter to the cell centre for the local current.</li>
+<li>Divide both point values by the same cell volume factor in <a class="ref ref-eq" href="methods-fields.html#eq-field-densities">Eq. (2)</a> before evaluating <a class="ref ref-eq" href="methods-ohm.html#eq-ohm-current">Eq. (3)</a>.</li>
+</ol>
+</section>
+<div class="eq" id="eq-field-densities"><div class="eq-body">$$
+E^i=\frac{\tilde E^i}{\sqrt{\gamma}},\qquad B^i=\frac{\tilde B^i}{\sqrt{\gamma}} .
+$$</div><span class="eqno">(2)</span></div>
+<p>For fourth-order finite volumes, the local solve reads point values of the electric density from <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a>. The edge quantity <a class="ref ref-sym" href="ref-notation.html#sym-emf" title="edge electromotive force: This covector drives the vector potential on edges.">$\mathcal{E}_i$</a> in <a class="ref ref-page" href="methods-vector-potential.html">Magnetic field from the vector potential</a> has a different role.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dB" title="Densitized magnetic field components: sqrt(det(gamma_ij))*B^k"><code>dB</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_InitElectricField" title="Sets the initial E: minus v cross B for ideal, zero for zero, and leaves Evec as written by the initial data for test_specific."><code>AsterX_<wbr>InitElectricField</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-cons_state" title="Returns the densitized conserved state of a primitive state and its fields, with zero charge and cleaning scalar"><code>cons_state</code></a> <span class="where-line">resistive_grid.hxx lines 71&ndash;77</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_init-cxx.html" title="Initial electric field from initial_E_type, the zeroing of point values, counters and step flags, and the fourth-order cell-average and point-value passes for the resistive fields."><code>resistive_<wbr>init.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_grid-hxx.html" title="Grid helpers: the cell metric, the graded atmosphere used by repairs, and the stage counters."><code>resistive_<wbr>grid.hxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-conventions.html"><span>Previous</span>Conventions, units and notation</a><a class="pager-next" rel="next" href="methods-ohm.html"><span>Next</span>Ohm&#x27;s law and the conductivity model</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

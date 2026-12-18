@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourth-order option | AsterX resistive mode</title>
+<meta name="description" content="Run resistive mode with AsterX&#x27;s fourth-order finite-volume option, and meet the settings it requires.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="use-fourth-order">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details open><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order" aria-current="page">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Using it</p><h1>Fourth-order option <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Run resistive mode with AsterX&#x27;s fourth-order finite-volume option, and meet the settings it requires.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#turn-on">Turn it on</a></li><li class="toc-2"><a href="#edge-emf">The edge field and the reconstruction</a></li><li class="toc-2"><a href="#what-changes">What else changes in a step</a></li><li class="toc-2"><a href="#messages">Messages</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">AsterX's fourth-order finite-volume option, <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>, also works in a resistive run. Resistive mode then keeps point values of the electric field, uses a fourth-order charge stencil, and replaces the magnetic edge term with an upwind constrained-transport edge field. The startup checks refuse a run that lacks the settings this needs.</p>
+<ul class="glance">
+<li>Set <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> to yes together. Either one alone is refused in a resistive run.</li>
+<li>The grid needs at least three ghost zones. The CarpetX default gives one.</li>
+<li>The ReconX reconstruction <code>eppm</code> is refused with this option.</li>
+<li>The checks behind this site did not run the fourth-order option, and this page reports no convergence order. The acceptance suite's fourth-order tests and their results are in the release notes of v1.0.1.</li>
+</ul>
+<figure class="figure" id="fig-use-fourth-order-path"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" class="fig" role="img" aria-labelledby="use-fourth-order-path-t use-fourth-order-path-d">
+  <title id="use-fourth-order-path-t">Second-order versus fourth-order resistive step paths</title>
+  <desc id="use-fourth-order-path-d">Two vertical columns of five boxes compare a second-order resistive step on the left with the fourth-order option use_ho_fv = yes on the right. After reconstruction set by ReconX, the four highlighted boxes on the right replace the edge field with upwind constrained transport in AsterX_Resistive_CalcEdgeEMF, switch to a fourth-order charge face stencil dropping to second order on masked faces, add a point-value solve before recovery at fixed E, and follow end-of-step repair with high-order correction in AsterX_Resistive_RepairApplyHO. A vertical bar beside the right column notes the requirement of 3 or more ghost zones.</desc>
+
+  
+  <text x="138" y="24" class="f-head" text-anchor="middle">Second order</text>
+  <text x="452" y="20" class="f-head" text-anchor="middle">Fourth order</text>
+  <text x="452" y="36" class="f-code" text-anchor="middle">use_ho_fv = yes</text>
+
+  
+  <rect x="20" y="50" width="236" height="50" rx="5" class="f-box"/>
+  <text x="138" y="80" class="f-label" text-anchor="middle">Reconstruction</text>
+
+  <rect x="292" y="50" width="320" height="50" rx="5" class="f-box"/>
+  <text x="452" y="71" class="f-label" text-anchor="middle">Reconstruction set by</text>
+  <text x="452" y="89" class="f-code" text-anchor="middle">ReconX</text>
+
+  
+  <line x1="138" y1="100" x2="138" y2="112" class="f-line"/>
+  <path class="f-fill-ink" d="M 138,118 L 134.5,111 L 141.5,111 Z"/>
+
+  <line x1="452" y1="100" x2="452" y2="112" class="f-line"/>
+  <path class="f-fill-ink" d="M 452,118 L 448.5,111 L 455.5,111 Z"/>
+
+  
+  <rect x="20" y="118" width="236" height="64" rx="5" class="f-box"/>
+  <text x="138" y="146" class="f-label" text-anchor="middle">Edge field from flux</text>
+  <text x="138" y="164" class="f-label" text-anchor="middle">constrained transport</text>
+
+  <rect x="292" y="118" width="320" height="64" rx="5" class="f-box"/>
+  <rect x="294" y="120" width="5" height="60" rx="2" class="f-fill-ink"/>
+  <text x="455" y="138" class="f-label" text-anchor="middle">Upwind constrained-transport</text>
+  <text x="455" y="155" class="f-label" text-anchor="middle">edge field</text>
+  <text x="455" y="172" class="f-code" text-anchor="middle">AsterX_Resistive_CalcEdgeEMF</text>
+
+  
+  <line x1="138" y1="182" x2="138" y2="194" class="f-line"/>
+  <path class="f-fill-ink" d="M 138,200 L 134.5,193 L 141.5,193 Z"/>
+
+  <line x1="452" y1="182" x2="452" y2="194" class="f-line"/>
+  <path class="f-fill-ink" d="M 452,200 L 448.5,193 L 455.5,193 Z"/>
+
+  
+  <rect x="20" y="200" width="236" height="62" rx="5" class="f-box"/>
+  <text x="138" y="227" class="f-label" text-anchor="middle">Second-order charge</text>
+  <text x="138" y="245" class="f-label" text-anchor="middle">face divergence</text>
+
+  <rect x="292" y="200" width="320" height="62" rx="5" class="f-box"/>
+  <rect x="294" y="202" width="5" height="58" rx="2" class="f-fill-ink"/>
+  <text x="455" y="227" class="f-label" text-anchor="middle">Fourth-order charge face stencil,</text>
+  <text x="455" y="245" class="f-small" text-anchor="middle">second order on masked faces</text>
+
+  
+  <line x1="138" y1="262" x2="138" y2="274" class="f-line"/>
+  <path class="f-fill-ink" d="M 138,280 L 134.5,273 L 141.5,273 Z"/>
+
+  <line x1="452" y1="262" x2="452" y2="274" class="f-line"/>
+  <path class="f-fill-ink" d="M 452,280 L 448.5,273 L 455.5,273 Z"/>
+
+  
+  <rect x="20" y="280" width="236" height="58" rx="5" class="f-box"/>
+  <text x="138" y="314" class="f-label" text-anchor="middle">Recovery at fixed <tspan class="f-math">E</tspan></text>
+
+  <rect x="292" y="280" width="320" height="58" rx="5" class="f-box"/>
+  <rect x="294" y="282" width="5" height="54" rx="2" class="f-fill-ink"/>
+  <text x="455" y="305" class="f-label" text-anchor="middle">Point-value solve, then</text>
+  <text x="455" y="323" class="f-label" text-anchor="middle">recovery at fixed <tspan class="f-math">E</tspan></text>
+
+  
+  <line x1="138" y1="338" x2="138" y2="350" class="f-line"/>
+  <path class="f-fill-ink" d="M 138,356 L 134.5,349 L 141.5,349 Z"/>
+
+  <line x1="452" y1="338" x2="452" y2="350" class="f-line"/>
+  <path class="f-fill-ink" d="M 452,356 L 448.5,349 L 455.5,349 Z"/>
+
+  
+  <rect x="20" y="356" width="236" height="68" rx="5" class="f-box"/>
+  <text x="138" y="395" class="f-label" text-anchor="middle">End-of-step repair</text>
+
+  <rect x="292" y="356" width="320" height="68" rx="5" class="f-box"/>
+  <rect x="294" y="358" width="5" height="64" rx="2" class="f-fill-ink"/>
+  <text x="455" y="376" class="f-label" text-anchor="middle">End-of-step repair, then</text>
+  <text x="455" y="393" class="f-label" text-anchor="middle">high-order correction</text>
+  <text x="455" y="412" class="f-code" text-anchor="middle">AsterX_Resistive_RepairApplyHO</text>
+
+  
+  <polyline points="622,50 630,50 630,424 622,424" class="f-line"/>
+  <line x1="630" y1="237" x2="638" y2="237" class="f-line"/>
+  <text x="644" y="226" class="f-small" text-anchor="start">3 or more</text>
+  <text x="644" y="241" class="f-small" text-anchor="start">ghost zones</text>
+</svg></div><figcaption>Which parts of a resistive step change when the option is on.</figcaption></figure>
+<h2 id="turn-on">Turn it on<a class="hlink" href="#turn-on" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>Needed value</th><th>What happens otherwise</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></td><td>no</td><td>yes. Fixed for the run.</td><td>Second-order run.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a></td><td>no</td><td>yes</td><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a>. At second order the reverse case, yes without the option, gives <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a>.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-ghost_size" title="Number of ghost zones"><code>CarpetX::<wbr>ghost_<wbr>size</code></a></td><td>-1, meaning the per-direction sizes, which default to 1</td><td>3 or more. With -1, the smallest per-direction size counts.</td><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a></td></tr>
+<tr><td>ReconX <code>reconstruction_<wbr>method</code></td><td>Godunov</td><td>Anything except <code>eppm</code></td><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a></td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-local_spatial_order" title="Order of spatial finite differencing"><code>local_<wbr>spatial_<wbr>order</code></a></td><td>2</td><td>4 to match the option</td><td>An info line at startup. The resistive terms use fourth-order shift derivatives either way.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a></td><td>no</td><td>no</td><td>With the option on, an alert says positivity is not guaranteed.</td></tr>
+</tbody>
+</table></div>
+<aside class="not-run"><p class="callout-title">Not run</p>
+<pre class="parfile">
+AsterX::use_resistive = yes
+ODESolvers::method = "IMEX32L"
+AsterX::conductivity_sigma = 1e6
+AsterX::use_ho_fv = yes
+AsterX::use_uct = yes
+AsterX::local_spatial_order = 4
+CarpetX::ghost_size = 3
+</pre>
+<p>This block passes the startup checks as far as the code shows, but it has not been run. Pick a reconstruction other than <code>eppm</code> in ReconX.</p>
+</aside>
+<h2 id="edge-emf">The edge field and the reconstruction<a class="hlink" href="#edge-emf" aria-label="Link to this heading">#</a></h2>
+<p>A second-order resistive run takes the magnetic edge field from flux constrained transport. The flux code passes the upwind switch as off in every resistive run, so the flux step always computes those values first. With the option on, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF" title="Computes the upwind constrained-transport edge EMF for the induction equation with the fourth-order option, overwriting Ex, Ey and Ez."><code>AsterX_<wbr>Resistive_<wbr>CalcEdgeEMF</code></a> then overwrites them with the upwind constrained-transport form in the general metric (<a class="ref ref-cite" href="project-references.html#ref-cheong2022" title="An extension of Gmunu: General-relativistic resistive magnetohydrodynamics based on staggered-meshed constrained transport with elliptic cleaning">Cheong et al. 2022</a>).</p>
+<p>The edge field reconstructs with the ReconX setting <code>reconstruction_<wbr>method</code> on the high-order path and <code>loworder_method</code> on the low-order path. It accepts eight names: Godunov, minmod, monocentral, ppm, eppm, wenoz, wenozp and mp5. Any other name stops the run with an error. No reconstruction has been compared for accuracy.</p>
+<h2 id="what-changes">What else changes in a step<a class="hlink" href="#what-changes" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li>At startup, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetCellAverage_Initial" title="Sets the initial cell averages of E from its point values with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetCellAverage_<wbr>Initial</code></a> builds cell averages from the point values.</li>
+<li>After each stage, the point-value solve <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PVSolve" title="Runs the point-value solve with the fourth-order option: deconvolves cell averages to point values for the fluid variables and E, and for the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>PVSolve</code></a> runs before the recovery at fixed electric field. <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a> keeps two time levels, and so do <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons_pv" title="Point values of the densitized charge (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>Qcons_pv</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E_pv" title="Point values of the densitized GLM scalar (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>psi_E_pv</code></a>.</li>
+<li>The charge face values use a fourth-order stencil that drops to second order on masked faces. <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a> adds faces to the mask. See <a class="ref ref-page" href="use-charge.html">Charge mode</a>.</li>
+<li>The stage solve skips cells at zero conductivity. After each solve, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RefillImpTmpGhosts" title="Refills periodic ghosts of the implicit E scratch when an outer face has no symmetry or boundary condition."><code>AsterX_<wbr>Resistive_<wbr>RefillImpTmpGhosts</code></a> refills scratch ghosts and <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Write" title="Applies the cell-average operator to the stage increment, writing E and the stage current with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStep_<wbr>Write</code></a> writes the increment as a cell average.</li>
+<li>The end-of-step repair runs <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairApplyHO" title="Applies the cell-average operator to the repair change, carrying repaired point values to the cell averages with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>RepairApplyHO</code></a> after resetting cells.</li>
+</ul>
+<p>The ghost-fill helper assumes a single grid patch. No cost figure is available for the extra ghost zones, stencils and solves.</p>
+<h2 id="messages">Messages<a class="hlink" href="#messages" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a>, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a>: the option and upwind transport must be on together.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a>: fewer than three ghost zones.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a>: <code>eppm</code> reconstruction with the option.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a>: with the option and its shock fallback on, the shock-detector setting changed during the run.</li>
+</ul>
+<p>The scheme is on <a class="ref ref-page" href="methods-fourth-order.html">Fourth-order finite-volume option</a> and <a class="ref ref-page" href="methods-edge-emf.html">Edge EMF and constrained transport</a>.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-ghost_size" title="Number of ghost zones"><code>CarpetX::<wbr>ghost_<wbr>size</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-local_spatial_order" title="Order of spatial finite differencing"><code>local_<wbr>spatial_<wbr>order</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF" title="Computes the upwind constrained-transport edge EMF for the induction equation with the fourth-order option, overwriting Ex, Ey and Ez."><code>AsterX_<wbr>Resistive_<wbr>CalcEdgeEMF</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PVSolve" title="Runs the point-value solve with the fourth-order option: deconvolves cell averages to point values for the fluid variables and E, and for the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>PVSolve</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-check_refusals" title="Stops the run on unsupported resistive settings, and warns at startup about a very large conductivity"><code>check_refusals</code></a> <span class="where-line">resistive_params.cxx lines 59&ndash;140</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-recon_of" title="Maps a reconstruction method name to its code, stopping the run on an unknown name"><code>recon_of</code></a> <span class="where-line">resistive_edge_emf.cxx lines 29&ndash;36</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_edge_emf-cxx.html" title="Upwind constrained-transport edge EMF of the induction equation under the high-order scheme; overwrites the edge values Ex, Ey and Ez."><code>resistive_<wbr>edge_<wbr>emf.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="use-output.html"><span>Previous</span>Output and diagnostics</a><a class="pager-next" rel="next" href="use-amr.html"><span>Next</span>Mesh refinement</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

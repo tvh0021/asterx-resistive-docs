@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it is built | AsterX resistive mode</title>
+<meta name="description" content="The formulation specifies the fields and currents, and the numerical methods show how AsterX advances them.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview" aria-current="page">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>How it is built <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The formulation specifies the fields and currents, and the numerical methods show how AsterX advances them.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#formulation">Formulation</a></li><li class="toc-2"><a href="#numerical-methods">Numerical implementation</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">AsterX evolves the electric field independently at finite conductivity and retains the magnetic vector potential of ideal AsterX.</p>
+<ul class="glance">
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a> adds a cell-centred electric field to the evolution.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a> sets the strength of the conduction current.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a> selects Gauss's law or a charge evolution equation.</li>
+<li>A local implicit solve advances the conduction term.</li>
+</ul>
+<figure class="figure" id="fig-methods-overview-coupling"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" class="fig" role="img" aria-labelledby="methods-overview-coupling-t methods-overview-coupling-d">
+  <title id="methods-overview-coupling-t">Coupling between electric field, Ohm current and magnetic induction</title>
+  <desc id="methods-overview-coupling-d">Two horizontal paths show how AsterX couples the electric and magnetic fields. Above, fluid velocity, magnetic field and charge enter the Ohm current, which feeds the electric field through Ampere's law while implicit conduction returns the electric field to the current; charge comes either from Gauss's law or an optional conservation equation. Below, the electric field feeds the edge electromotive force, vector potential and curl to update the magnetic field.</desc>
+
+  
+  <rect x="30" y="22" width="144" height="44" rx="4" class="f-box-ghost"/>
+  <text x="102" y="41" class="f-label" text-anchor="middle">Charge evolution</text>
+  <text x="102" y="57" class="f-small" text-anchor="middle">optional</text>
+
+  <line x1="174" y1="44" x2="256" y2="44" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 262,44 L 255,40.5 L 255,47.5 Z"/>
+  <text x="218" y="36" class="f-small" text-anchor="middle">conservation</text>
+
+  <rect x="262" y="22" width="120" height="44" rx="4" class="f-box"/>
+  <text x="322" y="49" class="f-label" text-anchor="middle">Charge</text>
+
+  
+  <polyline points="602,114 602,44 388,44" class="f-line"/>
+  <path class="f-fill-ink" d="M 382,44 L 389,40.5 L 389,47.5 Z"/>
+  <text x="495" y="36" class="f-small" text-anchor="middle">Gauss's law</text>
+
+  
+  <line x1="322" y1="66" x2="322" y2="108" class="f-line"/>
+  <path class="f-fill-ink" d="M 322,114 L 318.5,107 L 325.5,107 Z"/>
+
+  
+  <rect x="30" y="98" width="144" height="34" rx="4" class="f-box"/>
+  <text x="102" y="120" class="f-label" text-anchor="middle">Fluid velocity</text>
+
+  <rect x="30" y="144" width="144" height="34" rx="4" class="f-box"/>
+  <text x="102" y="166" class="f-label" text-anchor="middle">Magnetic field</text>
+
+  <polyline points="174,115 216,115 216,130 256,130" class="f-line"/>
+  <path class="f-fill-ink" d="M 262,130 L 255,126.5 L 255,133.5 Z"/>
+
+  <polyline points="174,161 216,161 216,146 256,146" class="f-line"/>
+  <path class="f-fill-ink" d="M 262,146 L 255,142.5 L 255,149.5 Z"/>
+
+  <rect x="262" y="114" width="120" height="48" rx="4" class="f-box"/>
+  <text x="322" y="143" class="f-label" text-anchor="middle">Ohm current</text>
+
+  
+  <line x1="382" y1="128" x2="526" y2="128" class="f-line"/>
+  <path class="f-fill-ink" d="M 532,128 L 525,124.5 L 525,131.5 Z"/>
+  <text x="457" y="119" class="f-small" text-anchor="middle">Ampère</text>
+
+  
+  <line x1="532" y1="148" x2="388" y2="148" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 382,148 L 389,144.5 L 389,151.5 Z"/>
+  <text x="457" y="166" class="f-small f-on-implicit" text-anchor="middle">implicit conduction</text>
+
+  <rect x="532" y="114" width="140" height="48" rx="4" class="f-box-implicit"/>
+  <text x="602" y="143" class="f-label f-on-implicit" text-anchor="middle">Electric field</text>
+
+  
+  <polyline points="602,162 602,208 102,208 102,246" class="f-line"/>
+  <path class="f-fill-ink" d="M 102,252 L 98.5,245 L 105.5,245 Z"/>
+
+  
+  <rect x="30" y="252" width="144" height="48" rx="4" class="f-box-explicit"/>
+  <text x="102" y="281" class="f-label f-on-explicit" text-anchor="middle">Edge EMF</text>
+
+  <line x1="174" y1="276" x2="256" y2="276" class="f-line-explicit"/>
+  <path class="f-fill-explicit" d="M 262,276 L 255,272.5 L 255,279.5 Z"/>
+
+  <rect x="262" y="252" width="140" height="48" rx="4" class="f-box-explicit"/>
+  <text x="332" y="281" class="f-label f-on-explicit" text-anchor="middle">Vector potential</text>
+
+  <line x1="402" y1="276" x2="526" y2="276" class="f-line-explicit"/>
+  <path class="f-fill-explicit" d="M 532,276 L 525,272.5 L 525,279.5 Z"/>
+  <text x="467" y="267" class="f-small" text-anchor="middle">curl</text>
+
+  <rect x="532" y="252" width="140" height="48" rx="4" class="f-box-explicit"/>
+  <text x="602" y="281" class="f-label f-on-explicit" text-anchor="middle">Magnetic field</text>
+</svg></div><figcaption>The electric field enters both the local current and the update of the magnetic field. Charge can come from the same electric field or from a separate conservation law.</figcaption></figure>
+<h2 id="formulation">Formulation<a class="hlink" href="#formulation" aria-label="Link to this heading">#</a></h2>
+<p>The Valencia formulation in GRaM-X and AsterX combines matter and electromagnetic contributions to the momentum and energy (<a class="ref ref-cite" href="project-references.html#ref-shankar2023" title="GRaM-X: A new GPU-accelerated dynamical spacetime GRMHD code for Exascale computing with the Einstein Toolkit">Shankar et al. 2023</a>; <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>). As in resistive GRaM-X <a class="ref ref-cite" href="project-references.html#ref-azizi2025" title="A resistive MHD module in the GPU-accelerated GRMHD code GRaM-X">Azizi et al. 2025</a>, Ampère's law supplies the electric evolution. AsterX obtains the magnetic field by taking a curl on the grid.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Question</th><th>Read</th></tr></thead>
+<tbody>
+<tr><td>Who measures each field?</td><td><a class="ref ref-page" href="methods-conventions.html">Conventions, units and notation</a> and <a class="ref ref-page" href="methods-fields.html">Electromagnetic fields in 3+1</a></td></tr>
+<tr><td>How does the fluid enter Maxwell's equations?</td><td><a class="ref ref-page" href="methods-ohm.html">Ohm&#x27;s law and the conductivity model</a> and <a class="ref ref-page" href="methods-maxwell.html">Ampère and Faraday for the evolved fields</a></td></tr>
+<tr><td>How does AsterX enforce the two divergence constraints?</td><td><a class="ref ref-page" href="methods-charge.html">Charge density: derived and evolved</a> and <a class="ref ref-page" href="methods-vector-potential.html">Magnetic field from the vector potential</a></td></tr>
+<tr><td>Which quantities advance in time?</td><td><a class="ref ref-page" href="methods-stress-energy.html">Stress-energy and conserved variables</a> and <a class="ref ref-page" href="methods-system.html">The full evolved system</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="numerical-methods">Numerical implementation<a class="hlink" href="#numerical-methods" aria-label="Link to this heading">#</a></h2>
+<p>For a first pass, follow <a class="ref ref-page" href="methods-step.html">One time step</a>. For a particular operation, use the corresponding row below.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Operation</th><th>Method</th></tr></thead>
+<tbody>
+<tr><td>Place and initialise the fields</td><td><a class="ref ref-page" href="methods-grid.html">Grid placement</a>, <a class="ref ref-page" href="methods-initial-e.html">Initial electric field</a>, <a class="ref ref-page" href="methods-boundaries.html">Boundary conditions</a></td></tr>
+<tr><td>Advance a stage</td><td><a class="ref ref-page" href="methods-imex.html">Stiffness and the IMEX split</a>, <a class="ref ref-page" href="methods-implicit-stage.html">The implicit stage</a>, <a class="ref ref-page" href="methods-recovery.html">Primitive recovery at fixed E</a></td></tr>
+<tr><td>Compute fluxes and currents</td><td><a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a>, <a class="ref ref-page" href="methods-edge-emf.html">Edge EMF and constrained transport</a>, <a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a></td></tr>
+<tr><td>Change spatial order or resolution</td><td><a class="ref ref-page" href="methods-fourth-order.html">Fourth-order finite-volume option</a>, <a class="ref ref-page" href="methods-amr.html">Mesh refinement</a></td></tr>
+<tr><td>Check the evolution</td><td><a class="ref ref-page" href="methods-checks.html">Parameter checks, mesh bounds and counters</a>, <a class="ref ref-page" href="methods-repair.html">Atmosphere and end-of-step repair</a>, <a class="ref ref-page" href="methods-diagnostics.html">Diagnostics</a></td></tr>
+</tbody>
+</table></div>
+<p>This section covers the equations and numerical algorithms. It omits validation results. Parallelism and GPU implementation will follow when that work merges.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Solve" title="Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStep_<wbr>Solve</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-ohm_bracket" title="Returns the conduction bracket E + v x B - (E.v) v that Ohm&#x27;s law multiplies by W sigma"><code>ohm_bracket</code></a> <span class="where-line">resistive_ohm.hxx lines 12&ndash;15</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_ohm-hxx.html" title="Ohm&#x27;s-law helpers: the bracket term, conduction current, comoving electric field, and the conductivity."><code>resistive_ohm.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="start-first-run.html"><span>Previous</span>Run a first problem</a><a class="pager-next" rel="next" href="methods-conventions.html"><span>Next</span>Conventions, units and notation</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

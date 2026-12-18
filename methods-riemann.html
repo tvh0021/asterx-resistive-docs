@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstruction, Riemann solver and wave speeds | AsterX resistive mode</title>
+<meta name="description" content="Face states, the two-speed HLL flux on the light-cone fan, the optional speed switch and the positivity blend of the face flux in a resistive run.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-riemann">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp" open><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann" aria-current="page">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Reconstruction, Riemann solver and wave speeds <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Face states, the two-speed HLL flux on the light-cone fan, the optional speed switch and the positivity blend of the face flux in a resistive run.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#riemann-states">Face states</a></li><li class="toc-3"><a href="#riemann-fallback">Fall-back on a face</a></li><li class="toc-2"><a href="#riemann-flux">Two-speed flux</a></li><li class="toc-2"><a href="#riemann-speeds">Light-cone bounds</a></li><li class="toc-2"><a href="#riemann-switch">Speed switch</a></li><li class="toc-2"><a href="#riemann-limiter">Positivity blend</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">Every face flux in a resistive run is a two-speed HLL flux whose bounds are the coordinate light speeds of the face metric. The face states come from the reconstruction of the stock AsterX code. The electric field and, in the evolved charge mode, the charge and the cleaning scalar are reconstructed alongside the fluid. Two optional steps act on the flux. The speed switch narrows the fan toward the fluid speeds in stiff cells, and the positivity blend mixes in a first-order flux where the high-order update would leave an inadmissible cell.</p>
+
+<ul class="glance">
+<li>Face states: <code>reconstruction_<wbr>method</code> (ReconX, default Godunov, which is first order), with a lower-order fall-back <code>loworder_method</code> (ReconX) on flagged faces.</li>
+<li>Flux: HLL on every component, with the bounds <a class="ref ref-sym" href="ref-notation.html#sym-ap" title="right fan speed: This is the nonnegative upper wave bound.">$a_+^{(k)}$</a> and <a class="ref ref-sym" href="ref-notation.html#sym-am" title="left fan speed magnitude: This is the nonnegative magnitude of the left-going bound.">$a_-^{(k)}$</a> taken from the light speeds <a class="ref ref-eq" href="methods-riemann.html#eq-lightcone-speeds">Eq. (30)</a>.</li>
+<li>Speed switch: off by default; when on, the fluid, magnetic and charge fluxes use bounds blended toward the ideal-MHD fast speeds. The electric flux keeps the light cone at the default of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_E_flux_speeds" title="Wave speeds of the E flux: light-cone speeds by default; the other value is for tests only."><code>resistive_<wbr>E_<wbr>flux_<wbr>speeds</code></a>, whose other value is test-only, and the cleaning flux always keeps it.</li>
+<li>Positivity blend: off by default (<a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a>); one weight per face blends all components with a first-order light-cone HLL flux.</li>
+</ul>
+
+<figure class="figure" id="fig-methods-riemann-fan"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" class="fig" role="img" aria-labelledby="methods-riemann-fan-t methods-riemann-fan-d">
+  <title id="methods-riemann-fan-t">Wave fan on a cell face with the speed switch on</title>
+  <desc id="methods-riemann-fan-d">Two side-by-side space-time panels show the wave fan on one face from time 0 to dt. Grey rays mark the shifted light-cone speeds minus 1.2 and plus 0.8, dashed blue rays mark the ideal-MHD fast speeds minus 0.3 and plus 0.5, and solid lines mark the bounds a_minus and a_plus actually used. At small stiffness ratio Pi over Pi_0 equals 0.1 the solid rays sit on the light cone; at large stiffness ratio 10 they close onto the fast-speed fan, while electric and cleaning fluxes keep the light-cone rays in both panels.</desc>
+
+  
+  <text x="190" y="24" class="f-head" text-anchor="middle">Small stiffness: <tspan class="f-math">Π / Π<tspan baseline-shift="sub" font-size="10">0</tspan> = 0.1</tspan></text>
+  <text x="190" y="42" class="f-small" text-anchor="middle"><tspan class="f-math">θ<tspan baseline-shift="sub" font-size="10">Π</tspan> = 0.990</tspan> (<tspan class="f-math">ν = 2</tspan>)</text>
+
+  
+  <line x1="22" y1="254" x2="342" y2="254" class="f-line"/>
+  <path class="f-fill-ink" d="M 348,254 L 341,250.5 L 341,257.5 Z"/>
+  <text x="346" y="270" class="f-math" text-anchor="end">x</text>
+
+  <line x1="206" y1="262" x2="206" y2="82" class="f-line"/>
+  <path class="f-fill-ink" d="M 206,76 L 202.5,83 L 209.5,83 Z"/>
+  <text x="215" y="84" class="f-math" text-anchor="start">t</text>
+  <text x="206" y="276" class="f-small" text-anchor="middle">x = 0</text>
+
+  
+  <line x1="26" y1="114" x2="332" y2="114" class="f-grid"/>
+  <text x="214" y="108" class="f-small" text-anchor="start">t = Δt</text>
+
+  
+  <line x1="206" y1="254" x2="38" y2="114" class="f-box"/>
+  <line x1="206" y1="254" x2="318" y2="114" class="f-box"/>
+
+  
+  <line x1="206" y1="254" x2="164" y2="114" class="f-line-explicit f-line-dash"/>
+  <line x1="206" y1="254" x2="276" y2="114" class="f-line-explicit f-line-dash"/>
+
+  
+  <line x1="206" y1="254" x2="39.3" y2="114" class="f-line"/>
+  <line x1="206" y1="254" x2="317.6" y2="114" class="f-line"/>
+
+  
+  <text x="38" y="106" class="f-math" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">−</tspan></text>
+  <text x="72" y="176" class="f-small" text-anchor="end">−1.191</text>
+  <text x="318" y="106" class="f-math" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">+</tspan></text>
+  <text x="292" y="176" class="f-small" text-anchor="start">+0.797</text>
+
+  
+  <line x1="360" y1="16" x2="360" y2="286" class="f-grid"/>
+
+  
+  <text x="530" y="24" class="f-head" text-anchor="middle">Large stiffness: <tspan class="f-math">Π / Π<tspan baseline-shift="sub" font-size="10">0</tspan> = 10</tspan></text>
+  <text x="530" y="42" class="f-small" text-anchor="middle"><tspan class="f-math">θ<tspan baseline-shift="sub" font-size="10">Π</tspan> = 0.0099</tspan> (<tspan class="f-math">ν = 2</tspan>)</text>
+
+  
+  <line x1="372" y1="254" x2="692" y2="254" class="f-line"/>
+  <path class="f-fill-ink" d="M 698,254 L 691,250.5 L 691,257.5 Z"/>
+  <text x="696" y="270" class="f-math" text-anchor="end">x</text>
+
+  <line x1="552" y1="262" x2="552" y2="82" class="f-line"/>
+  <path class="f-fill-ink" d="M 552,76 L 548.5,83 L 555.5,83 Z"/>
+  <text x="561" y="84" class="f-math" text-anchor="start">t</text>
+  <text x="552" y="276" class="f-small" text-anchor="middle">x = 0</text>
+
+  
+  <line x1="376" y1="114" x2="682" y2="114" class="f-grid"/>
+  <text x="560" y="108" class="f-small" text-anchor="start">t = Δt</text>
+
+  
+  <line x1="552" y1="254" x2="384" y2="114" class="f-box"/>
+  <line x1="552" y1="254" x2="664" y2="114" class="f-box"/>
+  <text x="384" y="106" class="f-small" text-anchor="middle">λ<tspan baseline-shift="sub" font-size="9">−</tspan> = −1.2</text>
+  <text x="664" y="106" class="f-small" text-anchor="middle">λ<tspan baseline-shift="sub" font-size="9">+</tspan> = +0.8</text>
+
+  
+  <line x1="552" y1="254" x2="510" y2="114" class="f-line-explicit f-line-dash"/>
+  <line x1="552" y1="254" x2="622" y2="114" class="f-line-explicit f-line-dash"/>
+
+  
+  <line x1="552" y1="254" x2="508.7" y2="114" class="f-line"/>
+  <line x1="552" y1="254" x2="622.4" y2="114" class="f-line"/>
+
+  
+  <text x="502" y="106" class="f-math" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">−</tspan></text>
+  <text x="496" y="176" class="f-small" text-anchor="end">−0.309</text>
+  <text x="622" y="106" class="f-math" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">+</tspan></text>
+  <text x="606" y="176" class="f-small" text-anchor="start">+0.503</text>
+
+  
+  <line x1="28" y1="298" x2="56" y2="298" class="f-box"/>
+  <text x="64" y="302" class="f-small" text-anchor="start">light cone (−1.2, +0.8)</text>
+
+  <line x1="234" y1="298" x2="262" y2="298" class="f-line-explicit f-line-dash"/>
+  <text x="270" y="302" class="f-small f-on-explicit" text-anchor="start">ideal-MHD fast (−0.3, +0.5)</text>
+
+  <line x1="476" y1="298" x2="504" y2="298" class="f-line"/>
+  <text x="512" y="302" class="f-small" text-anchor="start">bounds used (<tspan class="f-math">a<tspan baseline-shift="sub" font-size="10">−</tspan><tspan dx="1.5">,</tspan> a<tspan baseline-shift="sub" font-size="10">+</tspan></tspan>)</text>
+
+  <rect x="20" y="314" width="680" height="32" rx="5" class="f-box"/>
+  <text x="360" y="334" class="f-label" text-anchor="middle">Electric field (default) and <tspan class="f-math">ψ<tspan baseline-shift="sub" font-size="10">E</tspan></tspan> fluxes: grey light-cone rays in both panels</text>
+</svg></div><figcaption>The wave fan on one face with the speed switch on. Grey: light-cone bounds. Dashed: the ideal-MHD fast speeds of the two face states. Solid: the bounds used for the fluid, magnetic and charge fluxes. With a small stiffness number the solid bounds sit on the light cone; with a large one they close onto the fluid fan. At the default setting the electric-field flux stays on the light cone, and the cleaning flux always does.</figcaption></figure>
+
+<h2 id="riemann-states">Face states<a class="hlink" href="#riemann-states" aria-label="Link to this heading">#</a></h2>
+<p>The face loop of <a class="ref ref-file" href="ref-files.html#file-AsterX-src-fluxes_body-inc" title="Flux stencil body shared by the ideal and resistive flux routines in fluxes.cxx; holds the code common to both."><code>fluxes_body.inc</code></a> runs once per direction. On the face in direction $k$ it reconstructs, from the two neighbouring cells, the density, the entropy, the electron fraction, the pressure (or the temperature when the ReconX setting <code>reconstruct_<wbr>with_<wbr>temperature</code> is yes), the velocity field named by <a class="ref ref-param" href="ref-parameters.html#param-AsterX-recon_type" title="Vector field used in reconstruction"><code>recon_type</code></a> (default <code>v_vec</code>, the Eulerian velocity <a class="ref ref-sym" href="ref-notation.html#sym-v" title="Eulerian velocity: The normal observer measures this three-velocity.">$v^i$</a>) and the two transverse components of <a class="ref ref-sym" href="ref-notation.html#sym-B" title="magnetic field: The Eulerian observer measures this magnetic field.">$B^i$</a>. The resistive tail in <a class="ref ref-file" href="ref-files.html#file-AsterX-src-fluxes-cxx" title="Drives the hydro flux calculation; ideal and resistive flux routines share one body, and the resistive case adds the field fluxes."><code>fluxes.cxx</code></a> adds the three components of <a class="ref ref-sym" href="ref-notation.html#sym-E" title="electric field: The Eulerian observer measures this electric field.">$E^i$</a> and, in the evolved charge mode, the undensitized charge <a class="ref ref-sym" href="ref-notation.html#sym-q" title="Eulerian charge density: The observer normal to the slice measures this charge per proper volume.">$q$</a> and cleaning scalar <a class="ref ref-sym" href="ref-notation.html#sym-psiE" title="electric cleaning scalar: This scalar couples to the error in the electric Gauss constraint.">$\psi_E$</a>. These last five use the same method as the face, primary or fall-back, and are densitized with the face volume factor <a class="ref ref-sym" href="ref-notation.html#sym-sqrt-gamma" title="volume factor: Multiplication by this factor converts a spatial scalar or tensor to a density of weight one.">$\sqrt{\gamma}$</a>.</p>
+<p>The normal magnetic component is not reconstructed. Both states take the staggered density <a class="ref ref-sym" href="ref-notation.html#sym-Btilde" title="densitized magnetic field: The curl gives this field on faces before interpolation to cell centres.">$\tilde B^i$</a> on that face divided by the face volume factor. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_Bstag_fallback" title="In HO FV scheme, use low order Bstag when shocks are detected?"><code>shock_<wbr>Bstag_<wbr>fallback</code></a> both yes and a flag on either neighbouring cell, the face average of the staggered field replaces it.</p>
+<p>The face metric is the four-vertex average of the lapse, shift and spatial metric of <a class="ref ref-eq" href="methods-grid.html#eq-vertex-average">Eq. (15)</a>, and the face inverse metric and volume factor are formed from it. The flux, the light speeds and the stiffness number below all use this face metric.</p>
+
+<h3 id="riemann-fallback">Fall-back on a face<a class="hlink" href="#riemann-fallback" aria-label="Link to this heading">#</a></h3>
+<p>The available methods are Godunov, minmod, monocentral, ppm, eppm, wenoz, wenozp and mp5; the fall-back takes Godunov, minmod, monocentral or ppm. A face switches to the fall-back in three cases.</p>
+<ol>
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_recon_fallback" title="Use low order reconstruction method when shocks are detected?"><code>shock_<wbr>recon_<wbr>fallback</code></a> is yes and the flag <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> differs between the two cells.</li>
+<li>A reconstructed density lies at or below $\rho_{\rm atm}$ of <a class="ref ref-eq" href="methods-repair.html#eq-atmosphere">Eq. (51)</a> times <code>recon_thresh</code> (ReconX, default 0) on either side, or a reconstructed entropy, electron fraction, or pressure (temperature) is not positive. If the fall-back still fails this test, both states take the cell values, with the density raised to $\rho_{\rm atm}$ and the electron fraction clipped to the EOS range.</li>
+<li>A reconstructed velocity reaches $v_{\rm lim}=v_{W,\rm lim}/\sqrt{1+v_{W,\rm lim}^2}$, with $v_{W,\rm lim}$ from <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-vw_lim" title="Upper limit for the value of velocity * lorentz_factor "><code>Con2PrimFactory::<wbr>vw_<wbr>lim</code></a>. The velocity alone is reconstructed with the fall-back, and a state still above the limit is rescaled onto it.</li>
+</ol>
+<p>A resistive run refuses eppm together with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> (<a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a>) and refuses <a class="ref ref-param" href="ref-parameters.html#param-AsterX-loworder_flux" title="Fall back to Lax-Friedrichs flux on flagged points?"><code>loworder_flux</code></a> (<a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-LOWORDER-FLUX" title="Refuses the run when loworder_flux is yes; set it to no."><code>RESISTIVE-REFUSE-LOWORDER-FLUX</code></a>), so the fall-back changes the states and never the flux formula.</p>
+
+<h2 id="riemann-flux">Two-speed flux<a class="hlink" href="#riemann-flux" aria-label="Link to this heading">#</a></h2>
+<p>Each side evaluates the physical flux of the balance law <a class="ref ref-eq" href="methods-system.html#eq-balance-system">Eq. (14)</a> at its own state on the face metric. With the transport velocity <a class="ref ref-sym" href="ref-notation.html#sym-vtilde" title="transport velocity: Multiply the Eulerian velocity by the lapse and subtract the shift.">$\tilde v^i$</a> $=\alpha v^k-\beta^k$, the fluid, charge and cleaning components are</p>
+<div class="eq" id="eq-riemann-physical"><div class="eq-body">$$
+\begin{aligned}
+F_D^k&=\tilde D\,\tilde v^k, &
+F_\tau^k&=\alpha\left(\sqrt{\gamma}\,\gamma^{kj}S_j-\tilde D\,v^k\right)-\beta^k\tilde\tau, &
+F_{S,i}^k&=\alpha\sqrt{\gamma}\,\gamma^{kj}M_{ji}-\beta^k\tilde S_i,\\
+F_q^k&=\sqrt{\gamma}\,q\,\tilde v^k, &
+F_{\Psi_E}^k&=\alpha\tilde E^k-\beta^k\Psi_E, &&
+\end{aligned}
+$$</div><span class="eqno">(28)</span></div>
+<p>with <a class="ref ref-sym" href="ref-notation.html#sym-S" title="momentum density: This includes the Poynting momentum.">$S_i$</a> and <a class="ref ref-sym" href="ref-notation.html#sym-M" title="spatial stress: This is the spatial projection of the total stress-energy tensor.">$M_{ij}$</a> the total momentum and stress of <a class="ref ref-eq" href="methods-stress-energy.html#eq-total-stress">Eq. (12)</a>. The magnetic and electric components are <a class="ref ref-eq" href="methods-maxwell.html#eq-faraday-flux">Eq. (5)</a> and <a class="ref ref-eq" href="methods-maxwell.html#eq-ampere">Eq. (4)</a>, with $\Psi_E=\sqrt{\gamma}\,\psi_E$ from the reconstructed $\psi_E$; in the derived mode $q=\psi_E=0$. The normal magnetic flux is set to zero. The face flux of every component $X$ is</p>
+<div class="eq" id="eq-riemann-hll"><div class="eq-body">$$
+\begin{gathered}
+\hat F^k_X=\begin{cases}
+F^k_{X,L}, & a_-=0,\\[2pt]
+F^k_{X,R}, & a_+=0&lt;a_-,\\[2pt]
+\dfrac{a_+F^k_{X,L}+a_-F^k_{X,R}-a_+a_-\left(X_R-X_L\right)}{a_++a_-}, & \text{otherwise,}
+\end{cases}\\[6pt]
+a_+=\max\left(0,\lambda_+^{(k)}\right),\quad a_-=\max\left(0,-\lambda_-^{(k)}\right),
+\end{gathered}
+$$</div><span class="eqno">(29)</span></div>
+<p>where $X_{L,R}$ are the densitized conserved states built from the two face states. The one-sided cases are the limits of the quotient. The case $a_-=0$ is tested first, so a face with $a_+=a_-=0$ takes $F^k_{X,L}$. The passive scalars use the same formula with $X=\tilde D\,Y$ and $F^k_X=F^k_D\,Y$ for the reconstructed $Y\in\{Y_e,\kappa_s\}$ on each side.</p>
+
+<h2 id="riemann-speeds">Light-cone bounds<a class="hlink" href="#riemann-speeds" aria-label="Link to this heading">#</a></h2>
+<p>The bounds are the two coordinate light speeds of the face, with $\gamma^{kk}$ the face inverse metric and no sum over $k$:</p>
+<div class="eq" id="eq-lightcone-speeds"><div class="eq-body">$$
+\lambda_\pm^{(k)}=-\beta^k\pm\alpha\sqrt{\gamma^{kk}} .
+$$</div><span class="eqno">(30)</span></div>
+<p>They depend on the metric alone, so both states share them. The face speed grids <a class="ref ref-var" href="ref-variables.html#var-AsterX-a_xface" title="max and min characteristic speeds on x-face"><code>amax_xface</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-a_xface" title="max and min characteristic speeds on x-face"><code>amin_xface</code></a> (and their $y$ and $z$ counterparts) store the bounds used for the fluid flux, $a_+$ and $a_-$, which equal the light-cone bounds unless the speed switch is on. The upwind edge field of <a class="ref ref-page" href="methods-edge-emf.html">Edge EMF and constrained transport</a> reads them.</p>
+
+<section class="bridge" data-from="beaudoin2026"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a> to this code</p>
+<ol>
+<li>The paper's subsection "Riemann solver and characteristic speeds" uses a single-speed local Lax-Friedrichs flux, with one speed $\lambda=\max(\lambda_+,\lambda_-)$ over both states.</li>
+<li>The code keeps the two bounds apart and weights each side by its own bound, which is the HLL form <a class="ref ref-eq" href="methods-riemann.html#eq-riemann-hll">Eq. (29)</a>. With a symmetric fan, $a_+=a_-$, the two forms coincide.</li>
+<li>The paper writes $\lambda^i_\pm=\alpha\tilde\lambda^i_\pm-\beta^i$, where $\tilde\lambda^i_\pm$ is its speed estimate in the Eulerian frame. In the limit $\tilde\lambda^i_\pm=\pm\sqrt{\gamma^{ii}}$ these are <a class="ref ref-eq" href="methods-riemann.html#eq-lightcone-speeds">Eq. (30)</a>.</li>
+</ol>
+</section>
+
+<h2 id="riemann-switch">Speed switch<a class="hlink" href="#riemann-switch" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_use_speed_switch" title="Blends the light-cone speed bounds of the fluid, B and charge fluxes toward the ideal wave speeds where the conduction is stiff, using the exponent and scale settings; the E flux keeps the light-cone speeds."><code>resistive_<wbr>use_<wbr>speed_<wbr>switch</code></a> (default no) turns the switch on. The stiffness number of the face uses the constant conductivity <a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a>, the cell width, the larger of the two reconstructed Lorentz factors and the face inverse metric:</p>
+<div class="eq" id="eq-riemann-switch"><div class="eq-body">$$
+\Pi^{(k)}=\frac{\sigma\,\Delta x^k}{\max(W_L,W_R)\sqrt{\gamma^{kk}}},\qquad
+\theta_\Pi=\frac{1}{1+\left(\Pi^{(k)}/\Pi_0\right)^{\nu}},\qquad
+\tilde\lambda_\pm^{(k)}=\theta_\Pi\,\lambda_\pm^{(k)}+\left(1-\theta_\Pi\right)\lambda^{\rm f}_{\max/\min},
+$$</div><span class="eqno">(31)</span></div>
+<p>with $\Pi_0$ from <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_pi0" title="Scale Pi_0 of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>pi0</code></a> (default 1.0) and $\nu$ from <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_p" title="Exponent p of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>p</code></a> (default 2.0); a value of zero or less for either is refused at startup with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SPEEDSWITCH" title="Refuses the run when resistive_speed_switch_p or resistive_speed_switch_pi0 is zero or negative; set it to a positive value."><code>RESISTIVE-REFUSE-SPEEDSWITCH</code></a>, whether or not the switch is on. $\lambda^{\rm f}_{\max}$ and $\lambda^{\rm f}_{\min}$ are the largest and smallest of the ideal-MHD fast-speed estimates of the stock AsterX code for the two face states, computed from the reconstructed sound speed, enthalpy and $b^2$; $\tilde\lambda_+$ takes the maximum and $\tilde\lambda_-$ the minimum.</p>
+<p>The density, energy, momentum, magnetic and charge components and the passive scalars use the HLL flux with the blended bounds. The electric-field flux keeps the light-cone bounds at the default of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_E_flux_speeds" title="Wave speeds of the E flux: light-cone speeds by default; the other value is for tests only."><code>resistive_<wbr>E_<wbr>flux_<wbr>speeds</code></a> (its other value is test-only and is listed in the settings reference), and the cleaning flux keeps them in every case. The switch is a run choice described on <a class="ref ref-page" href="use-conductivity.html">Conductivity and the time step</a>.</p>
+
+<h2 id="riemann-limiter">Positivity blend<a class="hlink" href="#riemann-limiter" aria-label="Link to this heading">#</a></h2>
+<p>With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a> yes, every face whose two cells are not both at or below $\rho_{\rm atm}(1+\delta_{\rm atm})$ is blended with a first-order flux. The first-order flux $\hat F^k_{\rm lo}$ is <a class="ref ref-eq" href="methods-riemann.html#eq-riemann-hll">Eq. (29)</a> on the light-cone bounds with the cell-centred primitive states of the two cells and their cell electric fields. With $\hat F^k_{\rm hi}$ the flux of the preceding sections, every component, the passive scalars included, becomes</p>
+<div class="eq" id="eq-riemann-blend"><div class="eq-body">$$
+\hat F^k=\left(1-\theta_{\rm pp}\right)\hat F^k_{\rm lo}+\theta_{\rm pp}\,\hat F^k_{\rm hi},\qquad
+\theta_{\rm pp}=\min_{s=L,R}\min\left(\theta_{D,s},\,\theta_{{\rm adm},s}\right).
+$$</div><span class="eqno">(32)</span></div>
+<p>Both weights test a one-face update of each neighbouring cell with the factor $6\Delta t/\Delta x^k$, with sign $-$ for the left cell and $+$ for the right cell.</p>
+<ul>
+<li>Density: with $\tilde D_{\rm hi}$ and $\tilde D_{\rm lo}$ the updated densities and $\tilde D_{\min}=\sqrt{\gamma}\,\rho_{\rm atm}$ on the cell metric, $\theta_D=\max\left(0,(\tilde D_{\rm lo}-\tilde D_{\min})/(\tilde D_{\rm lo}-\tilde D_{\rm hi})\right)$ when $\tilde D_{\rm hi}\lt\tilde D_{\min}$, and 1 otherwise.</li>
+<li>Admissibility: the updated cell state is tested with <a class="ref ref-eq" href="methods-recovery.html#eq-fixede-admissible">Eq. (26)</a> at the updated electric field and the cell magnetic field. $\theta_{\rm adm}=1$ when the high-order flux passes, zero when the first-order flux also fails, and otherwise the last passing value of eight bisection steps on $[0,1]$.</li>
+</ul>
+<p>The face value of $\psi_E$ that the evolved mode stores for the right-hand side is blended with the same weight. The blend does not change the stored bounds.</p>
+
+<aside class="limit"><p class="callout-title">Known limit</p><p>The fluid fast speeds enter only through the speed switch. With the switch off, which is the default, the fan of every component is the light cone of the face metric, independent of the fluid state.</p></aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-recon_type" title="Vector field used in reconstruction"><code>recon_type</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_recon_fallback" title="Use low order reconstruction method when shocks are detected?"><code>shock_<wbr>recon_<wbr>fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_Bstag_fallback" title="In HO FV scheme, use low order Bstag when shocks are detected?"><code>shock_<wbr>Bstag_<wbr>fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-loworder_flux" title="Fall back to Lax-Friedrichs flux on flagged points?"><code>loworder_flux</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_use_speed_switch" title="Blends the light-cone speed bounds of the fluid, B and charge fluxes toward the ideal wave speeds where the conduction is stiff, using the exponent and scale settings; the E flux keeps the light-cone speeds."><code>resistive_<wbr>use_<wbr>speed_<wbr>switch</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_pi0" title="Scale Pi_0 of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>pi0</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_p" title="Exponent p of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>p</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_E_flux_speeds" title="Wave speeds of the E flux: light-cone speeds by default; the other value is for tests only."><code>resistive_<wbr>E_<wbr>flux_<wbr>speeds</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-a_xface" title="max and min characteristic speeds on x-face"><code>amax_xface</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-a_xface" title="max and min characteristic speeds on x-face"><code>amin_xface</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Fluxes" title="Computes the light-cone HLLE fluxes of the fluid, B and E, and of the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>Fluxes</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-physical_flux" title="Returns the physical flux through a face normal to one direction, for fluid, field, charge and cleaning"><code>physical_flux</code></a> <span class="where-line">resistive_flux.hxx lines 35&ndash;58</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-hll_component" title="Returns one component of the HLL flux, the one-sided upwind flux when a wave speed is zero"><code>hll_component</code></a> <span class="where-line">resistive_flux.hxx lines 63&ndash;74</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-hll_flux" title="Returns the HLL numerical flux across a face for every evolved component"><code>hll_flux</code></a> <span class="where-line">resistive_flux.hxx lines 79&ndash;93</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-lightcone_speeds" title="Returns the two light-cone speeds normal to a face in one direction"><code>lightcone_speeds</code></a> <span class="where-line">resistive_flux.hxx lines 96&ndash;100</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-speed_switch_pi" title="Returns the stiffness measure of a face: conductivity times cell width, over the Lorentz factor times the square root of the inverse-metric component along the face normal"><code>speed_switch_pi</code></a> <span class="where-line">resistive_speed_switch.hxx lines 16&ndash;19</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-blend_theta" title="Returns a blend weight near 1 for small stiffness Pi and near 0 for large Pi"><code>blend_theta</code></a> <span class="where-line">resistive_speed_switch.hxx lines 22&ndash;25</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-fixedE_admissible" title="Checks that the fluid part of a state is admissible: D positive and U_f above the momentum bound"><code>fixedE_admissible</code></a> <span class="where-line">resistive_c2p.hxx lines 24&ndash;30</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_flux-hxx.html" title="Light-cone wave speeds and HLLE face fluxes of the fluid, B, E, charge and GLM scalar."><code>resistive_<wbr>flux.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_speed_switch-hxx.html" title="Speed-switch helpers: the stiffness measure of a face and the blend factor that mixes the light-cone and ideal speed bounds."><code>resistive_<wbr>speed_<wbr>switch.hxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-fluxes-cxx" title="Drives the hydro flux calculation; ideal and resistive flux routines share one body, and the resistive case adds the field fluxes."><code>fluxes.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-fluxes_body-inc" title="Flux stencil body shared by the ideal and resistive flux routines in fluxes.cxx; holds the code common to both."><code>fluxes_body.inc</code></a></li></ul></dd><dt>Messages</dt><dd><ul><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-LOWORDER-FLUX" title="Refuses the run when loworder_flux is yes; set it to no."><code>RESISTIVE-REFUSE-LOWORDER-FLUX</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SPEEDSWITCH" title="Refuses the run when resistive_speed_switch_p or resistive_speed_switch_pi0 is zero or negative; set it to a positive value."><code>RESISTIVE-REFUSE-SPEEDSWITCH</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-recovery.html"><span>Previous</span>Primitive recovery at fixed E</a><a class="pager-next" rel="next" href="methods-edge-emf.html"><span>Next</span>Edge EMF and constrained transport</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohm&#x27;s law and the conductivity model | AsterX resistive mode</title>
+<meta name="description" content="One scalar conductivity determines the conduction current in the fluid rest frame.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-ohm">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm" aria-current="page">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Ohm&#x27;s law and the conductivity model <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">One scalar conductivity determines the conduction current in the fluid rest frame.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#closure">Isotropic closure</a></li><li class="toc-2"><a href="#limits">Conductivity limits</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">The Eulerian current has two parts. Moving charge supplies the convection current, and the electric field in the fluid frame drives conduction.</p>
+<ul class="glance">
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a> sets a spatially constant $\sigma\geq 0$ and defaults to zero.</li>
+<li>The explicit update uses $qv^i$ in either charge mode.</li>
+<li>The implicit stage treats $\sigma W r^i$ in Ampère's law.</li>
+</ul>
+<figure class="figure" id="fig-methods-ohm-currents"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" class="fig" role="img" aria-labelledby="methods-ohm-currents-t methods-ohm-currents-d">
+  <title id="methods-ohm-currents-t">Convection and conduction parts of the Eulerian current and conductivity limits</title>
+  <desc id="methods-ohm-currents-d">The upper diagram splits the spatial current into two parallel branches: an explicit convection branch multiplying charge and velocity, and an implicit conduction branch passing the electric field, velocity and magnetic field through the Ohm bracket and multiplying by conductivity and the Lorentz factor before summing into total current. Below, two panels show zero conductivity removing conduction while keeping convection, and large conductivity at finite conduction current driving the Ohm bracket toward zero.</desc>
+
+  
+  <rect x="28" y="24" width="58" height="30" rx="4" class="f-box"/>
+  <text x="57" y="44" class="f-math" text-anchor="middle">q</text>
+
+  <rect x="28" y="70" width="58" height="30" rx="4" class="f-box"/>
+  <text x="57" y="90" class="f-math" text-anchor="middle">v<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <rect x="28" y="128" width="58" height="30" rx="4" class="f-box"/>
+  <text x="57" y="148" class="f-math" text-anchor="middle">E<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <rect x="28" y="172" width="58" height="30" rx="4" class="f-box"/>
+  <text x="57" y="192" class="f-math" text-anchor="middle">B<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <polyline points="86,39 144,39" class="f-line"/>
+  <path class="f-fill-ink" d="M 150,39 L 143,35.5 L 143,42.5 Z"/>
+
+  <polyline points="86,79 116,79 116,60 144,60" class="f-line"/>
+  <path class="f-fill-ink" d="M 150,60 L 143,56.5 L 143,63.5 Z"/>
+
+  
+  <rect x="150" y="28" width="150" height="46" rx="4" class="f-box-explicit"/>
+  <text x="225" y="47" class="f-label f-on-explicit" text-anchor="middle">convection</text>
+  <text x="225" y="65" class="f-math f-on-explicit" text-anchor="middle">qv<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <polyline points="86,91 116,91 116,131 144,131" class="f-line"/>
+  <path class="f-fill-ink" d="M 150,131 L 143,127.5 L 143,134.5 Z"/>
+
+  <line x1="86" y1="143" x2="144" y2="143" class="f-line"/>
+  <path class="f-fill-ink" d="M 150,143 L 143,139.5 L 143,146.5 Z"/>
+
+  <polyline points="86,187 116,187 116,156 144,156" class="f-line"/>
+  <path class="f-fill-ink" d="M 150,156 L 143,152.5 L 143,159.5 Z"/>
+
+  
+  <rect x="150" y="120" width="130" height="48" rx="4" class="f-box-implicit"/>
+  <text x="215" y="140" class="f-label f-on-implicit" text-anchor="middle">Ohm bracket</text>
+  <text x="215" y="159" class="f-math f-on-implicit" text-anchor="middle">r<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <line x1="280" y1="144" x2="342" y2="144" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 348,144 L 341,140.5 L 341,147.5 Z"/>
+  <text x="314" y="135" class="f-math f-on-implicit" text-anchor="middle">× σW</text>
+
+  
+  <rect x="348" y="120" width="132" height="48" rx="4" class="f-box-implicit"/>
+  <text x="414" y="140" class="f-label f-on-implicit" text-anchor="middle">conduction</text>
+  <text x="414" y="159" class="f-math f-on-implicit" text-anchor="middle">σW r<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <polyline points="300,51 522,51 522,78" class="f-line-explicit"/>
+  <path class="f-fill-explicit" d="M 522,84 L 518.5,77 L 525.5,77 Z"/>
+
+  <polyline points="480,144 522,144 522,118" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 522,112 L 518.5,119 L 525.5,119 Z"/>
+
+  <circle cx="522" cy="98" r="14" class="f-box"/>
+  <text x="522" y="103" class="f-label" text-anchor="middle">+</text>
+
+  <line x1="536" y1="98" x2="588" y2="98" class="f-line"/>
+  <path class="f-fill-ink" d="M 594,98 L 587,94.5 L 587,101.5 Z"/>
+
+  <rect x="594" y="78" width="96" height="40" rx="4" class="f-box"/>
+  <text x="642" y="103" class="f-math" text-anchor="middle">J<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <line x1="28" y1="216" x2="692" y2="216" class="f-grid"/>
+  <text x="28" y="236" class="f-head" text-anchor="start">Conductivity limits</text>
+
+  
+  <text x="28" y="260" class="f-math" text-anchor="start">σ = 0</text>
+  <text x="72" y="259" class="f-small" text-anchor="start">zero conduction</text>
+
+  <rect x="28" y="276" width="96" height="34" rx="4" class="f-box-explicit"/>
+  <text x="76" y="298" class="f-math f-on-explicit" text-anchor="middle">qv<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <rect x="28" y="324" width="96" height="34" rx="4" class="f-box-ghost"/>
+  <text x="76" y="346" class="f-math" text-anchor="middle">J<tspan baseline-shift="sub" font-size="10">cond</tspan><tspan baseline-shift="super" font-size="10">i</tspan> = 0</text>
+
+  <polyline points="124,293 184,293 184,299" class="f-line-explicit"/>
+  <path class="f-fill-explicit" d="M 184,305 L 180.5,298 L 187.5,298 Z"/>
+
+  <polyline points="124,341 184,341 184,335" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 184,329 L 180.5,336 L 187.5,336 Z"/>
+
+  <circle cx="184" cy="317" r="12" class="f-box"/>
+  <text x="184" y="322" class="f-label" text-anchor="middle">+</text>
+
+  <line x1="196" y1="317" x2="234" y2="317" class="f-line"/>
+  <path class="f-fill-ink" d="M 240,317 L 233,313.5 L 233,320.5 Z"/>
+
+  <rect x="240" y="298" width="96" height="38" rx="4" class="f-box"/>
+  <text x="288" y="322" class="f-math" text-anchor="middle">J<tspan baseline-shift="super" font-size="10">i</tspan> = qv<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <line x1="360" y1="244" x2="360" y2="384" class="f-grid"/>
+
+  
+  <text x="382" y="260" class="f-math" text-anchor="start">σ → ∞</text>
+  <text x="434" y="259" class="f-small" text-anchor="start">bounded J<tspan baseline-shift="sub" font-size="10">cond</tspan><tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <rect x="382" y="276" width="84" height="34" rx="4" class="f-box-explicit"/>
+  <text x="424" y="298" class="f-math f-on-explicit" text-anchor="middle">qv<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <rect x="382" y="324" width="84" height="34" rx="4" class="f-box-ghost"/>
+  <text x="424" y="346" class="f-math" text-anchor="middle">r<tspan baseline-shift="super" font-size="10">i</tspan> → 0</text>
+  <text x="424" y="378" class="f-small" text-anchor="middle">E<tspan baseline-shift="super" font-size="10">i</tspan> → −(v × B)<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <line x1="466" y1="341" x2="486" y2="341" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 492,341 L 485,337.5 L 485,344.5 Z"/>
+
+  <rect x="492" y="324" width="76" height="34" rx="4" class="f-box-implicit"/>
+  <text x="530" y="346" class="f-math f-on-implicit" text-anchor="middle">J<tspan baseline-shift="sub" font-size="10">cond</tspan><tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <polyline points="466,293 598,293 598,299" class="f-line-explicit"/>
+  <path class="f-fill-explicit" d="M 598,305 L 594.5,298 L 601.5,298 Z"/>
+
+  <polyline points="568,341 598,341 598,335" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 598,329 L 594.5,336 L 601.5,336 Z"/>
+
+  <circle cx="598" cy="317" r="12" class="f-box"/>
+  <text x="598" y="322" class="f-label" text-anchor="middle">+</text>
+
+  <line x1="610" y1="317" x2="636" y2="317" class="f-line"/>
+  <path class="f-fill-ink" d="M 642,317 L 635,313.5 L 635,320.5 Z"/>
+
+  <rect x="642" y="298" width="52" height="38" rx="4" class="f-box"/>
+  <text x="668" y="322" class="f-math" text-anchor="middle">J<tspan baseline-shift="super" font-size="10">i</tspan></text>
+</svg></div><figcaption>Zero conductivity removes conduction. A moving net charge can still carry current.</figcaption></figure>
+<h2 id="closure">Isotropic closure<a class="hlink" href="#closure" aria-label="Link to this heading">#</a></h2>
+<p>We assume a scalar conductivity in the fluid rest frame (<a class="ref ref-cite" href="project-references.html#ref-palenzuela2009" title="Beyond ideal MHD: towards a more realistic modeling of relativistic astrophysical plasmas">Palenzuela et al. 2009</a>; <a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a>). The closure contains no Hall or mean-field dynamo term (<a class="ref ref-cite" href="project-references.html#ref-bucciantini2013" title="A fully covariant mean-field dynamo closure for numerical 3+1 resistive GRMHD">Bucciantini and Del Zanna 2013</a>).</p>
+<section class="bridge" data-from="kalinani2025"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, Eq. (10), writes $\mathcal J^\mu=q u^\mu+\sigma F^{\mu\nu}u_\nu$.</li>
+<li>Call the paper's proper charge $q_0$. Use the field and current units in <a class="ref ref-page" href="methods-conventions.html">Conventions, units and notation</a> and project onto the normal and the slice. Express $q_0$ in terms of the normal projection $q=-n_\mu\mathcal J^\mu$.</li>
+<li>The spatial projection gives $J^i=qv^i+W\sigma[E^i+\epsilon^{ijk}v_jB_k-(v_kE^k)v^i]$ (<a class="ref ref-cite" href="project-references.html#ref-dionysopoulou2013" title="General-relativistic resistive magnetohydrodynamics in three dimensions: Formulation and tests">Dionysopoulou et al. 2013</a>, Eq. 22). The last term accounts for using Eulerian charge in the convection current.</li>
+<li>Evaluate the bracket at cell centres. Separate convection from conduction as in <a class="ref ref-eq" href="methods-ohm.html#eq-ohm-current">Eq. (3)</a> so that the implicit solve acts only on the second term.</li>
+</ol>
+</section>
+<div class="eq" id="eq-ohm-current"><div class="eq-body">$$
+\begin{aligned}
+r^i &amp;= E^i+\epsilon^{ijk}v_j B_k-(E_jv^j)v^i,\\
+J^i &amp;=\underbrace{qv^i}_{J_{\rm conv}^i}
+       +\underbrace{\sigma W r^i}_{J_{\rm cond}^i}.
+\end{aligned}
+$$</div><span class="eqno">(3)</span></div>
+<p><a class="ref ref-fn" href="ref-functions.html#fn-ohm_bracket" title="Returns the conduction bracket E + v x B - (E.v) v that Ohm&#x27;s law multiplies by W sigma"><code>ohm_bracket</code></a> uses the first cross product in <a class="ref ref-eq" href="methods-conventions.html#eq-spatial-products">Eq. (1)</a>. <a class="ref ref-fn" href="ref-functions.html#fn-conduction_current" title="Returns the conduction current, the Ohm bracket multiplied by W sigma"><code>conduction_<wbr>current</code></a> multiplies the result by $W\sigma$. The evolution applies the two contributions separately, with a common factor $-\alpha\sqrt{\gamma}$ in <a class="ref ref-eq" href="methods-maxwell.html#eq-ampere">Eq. (4)</a>.</p>
+<h2 id="limits">Conductivity limits<a class="hlink" href="#limits" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Regime</th><th>Consequence for the current</th></tr></thead>
+<tbody>
+<tr><td>$\sigma=0$</td><td>$J^i=qv^i$. Source-free Maxwell evolution also requires zero charge.</td></tr>
+<tr><td>Finite positive $\sigma$</td><td>In the local fluid rest frame, conduction is proportional to $e^\mu$. In the Eulerian frame, the velocity enters through $W$ and $r^i$.</td></tr>
+<tr><td>$\sigma\to\infty$ at bounded conduction current $J_{\rm cond}^i$ and fixed subluminal velocity</td><td>$r^i=J_{\rm cond}^i/(\sigma W)\to0$ and $E^i\to-(v\times B)^i$. The conduction current may remain finite. A bound on the total current alone is not enough, because convection and conduction can cancel.</td></tr>
+</tbody>
+</table></div>
+<p>These are limits of the closure (<a class="ref ref-cite" href="project-references.html#ref-palenzuela2009" title="Beyond ideal MHD: towards a more realistic modeling of relativistic astrophysical plasmas">Palenzuela et al. 2009</a>). A resistive run requires a finite setting. See <a class="ref ref-page" href="methods-imex.html">Stiffness and the IMEX split</a> for the stage length and <a class="ref ref-page" href="use-conductivity.html">Conductivity and the time step</a> for parameter choices.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-conductivity" title="Returns the scalar conductivity from its parameter, which is the identity in this version"><code>conductivity</code></a> <span class="where-line">resistive_ohm.hxx lines 34&ndash;37</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-ohm_bracket" title="Returns the conduction bracket E + v x B - (E.v) v that Ohm&#x27;s law multiplies by W sigma"><code>ohm_bracket</code></a> <span class="where-line">resistive_ohm.hxx lines 12&ndash;15</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-conduction_current" title="Returns the conduction current, the Ohm bracket multiplied by W sigma"><code>conduction_<wbr>current</code></a> <span class="where-line">resistive_ohm.hxx lines 18&ndash;22</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-explicit_source_E" title="Returns the explicit non-GLM source of the electric field: minus alpha v Qcons, less shift-derivative terms"><code>explicit_source_E</code></a> <span class="where-line">resistive_sources.hxx lines 22&ndash;28</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-implicit_rhs_E" title="Returns the stiff source of the densitized electric field: minus alpha sqrt(gamma) times the conduction current"><code>implicit_rhs_E</code></a> <span class="where-line">resistive_implicit.hxx lines 297&ndash;301</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_ohm-hxx.html" title="Ohm&#x27;s-law helpers: the bracket term, conduction current, comoving electric field, and the conductivity."><code>resistive_ohm.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_sources-hxx.html" title="Explicit source terms for E and the GLM scalar, the curved-space GLM face-metric helpers, and the HLL split of the E flux."><code>resistive_<wbr>sources.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-hxx.html" title="Stage solver declarations: Newton iteration with stiffness continuation, the closed-form E update and the cell-average operator A_d."><code>resistive_<wbr>implicit.hxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-fields.html"><span>Previous</span>Electromagnetic fields in 3+1</a><a class="pager-next" rel="next" href="methods-maxwell.html"><span>Next</span>Ampère and Faraday for the evolved fields</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

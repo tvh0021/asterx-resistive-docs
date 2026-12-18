@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge mode | AsterX resistive mode</title>
+<meta name="description" content="Choose a derived or an evolved charge density, set the damping of the evolved mode, and stay under the bound it checks.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="use-charge">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details open><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge" aria-current="page">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Using it</p><h1>Charge mode <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Choose a derived or an evolved charge density, set the damping of the evolved mode, and stay under the bound it checks.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#compare-modes">Compare the two modes</a></li><li class="toc-2"><a href="#evolved-settings">Settings for the evolved mode</a></li><li class="toc-2"><a href="#glm-bound">The bound an evolved run checks</a></li><li class="toc-2"><a href="#messages">Messages</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">The charge density enters the convection current in Ohm's law. In the default derived mode the code computes it from the electric field whenever it is needed. In the evolved mode it carries the charge as a variable of its own, adds a damped cleaning scalar, and checks a bound on the step.</p>
+<ul class="glance">
+<li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a> is <code>derived</code> by default and is fixed for the whole run, restarts included.</li>
+<li>The derived mode adds no stored charge and no bound check.</li>
+<li>The evolved mode stores <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a>, with their point values, right-hand sides and fluxes. <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a> damps the cleaning scalar.</li>
+<li>An evolved run stops at startup or after a regrid when its bound exceeds 2.50 with <code>IMEX32L</code> or 2.75 with <code>IMEX42L</code>.</li>
+</ul>
+<figure class="figure" id="fig-use-charge-modes"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" class="fig" role="img" aria-labelledby="use-charge-modes-t use-charge-modes-d">
+  <title id="use-charge-modes-t">Derived and evolved charge modes and the damping bound</title>
+  <desc id="use-charge-modes-d">Two side-by-side panels compare how the charge density enters Ohm's law from the densitized electric field dEvec. On the left, the highlighted default derived mode takes the face divergence of dEvec to feed the convection current without extra storage or bound checks. On the right, the evolved mode stores densitized charge Qcons and cleaning scalar psi_E with their fluxes, damps psi_E at rate alpha times K plus kappa_E, and checks a bound from 0 to 3 with warn and stop thresholds for IMEX32L and IMEX42L.</desc>
+
+  
+  <rect x="220" y="12" width="280" height="46" rx="5" class="f-box"/>
+  <text x="360" y="31" class="f-label" text-anchor="middle">Densitized electric field</text>
+  <text x="360" y="49" class="f-code" text-anchor="middle">dEvec</text>
+
+  
+  <rect x="18" y="84" width="320" height="214" rx="8" class="f-box"/>
+  <text x="34" y="106" class="f-head" text-anchor="start">Derived (default)</text>
+
+  
+  <polyline points="290,58 290,71 178,71 178,120" class="f-line"/>
+  <path class="f-fill-ink" d="M 178,126 L 174.5,119 L 181.5,119 Z"/>
+  <text x="186" y="114" class="f-small" text-anchor="start">reads</text>
+
+  <rect x="44" y="126" width="268" height="46" rx="5" class="f-box"/>
+  <text x="178" y="154" class="f-label" text-anchor="middle">Face divergence gives <tspan class="f-math">q</tspan></text>
+
+  <line x1="178" y1="172" x2="178" y2="212" class="f-line"/>
+  <path class="f-fill-ink" d="M 178,218 L 174.5,211 L 181.5,211 Z"/>
+  <text x="186" y="199" class="f-small" text-anchor="start">sets <tspan class="f-math">q</tspan></text>
+
+  <rect x="44" y="218" width="268" height="54" rx="5" class="f-box"/>
+  <text x="178" y="241" class="f-label" text-anchor="middle">Convection current <tspan class="f-math">qv</tspan></text>
+  <text x="178" y="259" class="f-small" text-anchor="middle">in Ohm's law</text>
+
+  
+  <text x="178" y="320" class="f-small" text-anchor="middle">nothing stored, no bound check</text>
+
+  
+  <rect x="362" y="84" width="340" height="214" rx="8" class="f-grid"/>
+  <text x="378" y="106" class="f-head" text-anchor="start">Evolved</text>
+
+  
+  <polyline points="430,58 430,71 452,71 452,118" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 452,124 L 448.5,117 L 455.5,117 Z"/>
+  <text x="460" y="113" class="f-small" text-anchor="start">init</text>
+
+  
+  <rect x="378" y="124" width="148" height="46" rx="5" class="f-box"/>
+  <text x="452" y="144" class="f-code" text-anchor="middle">Qcons</text>
+  <text x="452" y="160" class="f-small" text-anchor="middle">charge</text>
+
+  <rect x="576" y="130" width="108" height="34" rx="5" class="f-box"/>
+  <text x="630" y="151" class="f-label" text-anchor="middle">flux</text>
+
+  <line x1="576" y1="147" x2="532" y2="147" class="f-line"/>
+  <path class="f-fill-ink" d="M 526,147 L 533,143.5 L 533,150.5 Z"/>
+  <text x="551" y="139" class="f-small" text-anchor="middle">evolves</text>
+
+  
+  <polyline points="396,170 396,186 350,186 350,245 318,245" class="f-line"/>
+  <path class="f-fill-ink" d="M 312,245 L 319,241.5 L 319,248.5 Z"/>
+  <text x="404" y="185" class="f-small" text-anchor="start">gives <tspan class="f-math">q</tspan></text>
+
+  
+  <rect x="378" y="200" width="148" height="46" rx="5" class="f-box"/>
+  <text x="452" y="220" class="f-code" text-anchor="middle">psi_E</text>
+  <text x="452" y="236" class="f-small" text-anchor="middle">cleaning scalar</text>
+
+  <rect x="576" y="206" width="108" height="34" rx="5" class="f-box"/>
+  <text x="630" y="227" class="f-label" text-anchor="middle">flux</text>
+
+  <line x1="576" y1="223" x2="532" y2="223" class="f-line"/>
+  <path class="f-fill-ink" d="M 526,223 L 533,219.5 L 533,226.5 Z"/>
+  <text x="551" y="215" class="f-small" text-anchor="middle">evolves</text>
+
+  
+  <polyline points="486,246 486,266 418,266 418,252" class="f-line"/>
+  <path class="f-fill-ink" d="M 418,246 L 414.5,253 L 421.5,253 Z"/>
+  <text x="452" y="284" class="f-small" text-anchor="middle">damped by <tspan class="f-math">α(K + κ<tspan baseline-shift="sub" font-size="10">E</tspan>)</tspan></text>
+
+  
+  <text x="378" y="320" class="f-small" text-anchor="start">Bound check: max <tspan class="f-math">α(K + κ<tspan baseline-shift="sub" font-size="10">E</tspan>) Δt</tspan></text>
+
+  
+  <line x1="386" y1="368" x2="686" y2="368" class="f-line"/>
+  <line x1="386" y1="363" x2="386" y2="373" class="f-line"/>
+  <text x="386" y="387" class="f-small" text-anchor="middle">0</text>
+  <line x1="686" y1="363" x2="686" y2="373" class="f-line"/>
+  <text x="686" y="387" class="f-small" text-anchor="middle">3</text>
+
+  
+  <line x1="386" y1="346" x2="408" y2="346" class="f-line"/>
+  <text x="414" y="350" class="f-code" text-anchor="start">IMEX32L</text>
+
+  <line x1="556" y1="368" x2="556" y2="352" class="f-line"/>
+  <text x="556" y="347" class="f-small" text-anchor="middle">warn</text>
+  <text x="556" y="334" class="f-small" text-anchor="middle">1.70</text>
+
+  <line x1="636" y1="368" x2="636" y2="352" class="f-line"/>
+  <text x="636" y="347" class="f-small" text-anchor="middle">stop</text>
+  <text x="636" y="334" class="f-small" text-anchor="middle">2.50</text>
+
+  
+  <line x1="386" y1="400" x2="408" y2="400" class="f-line f-line-dash"/>
+  <text x="414" y="404" class="f-code" text-anchor="start">IMEX42L</text>
+
+  <line x1="581" y1="368" x2="581" y2="384" class="f-line f-line-dash"/>
+  <text x="581" y="397" class="f-small" text-anchor="middle">warn</text>
+  <text x="581" y="410" class="f-small" text-anchor="middle">1.95</text>
+
+  <line x1="661" y1="368" x2="661" y2="384" class="f-line f-line-dash"/>
+  <text x="661" y="397" class="f-small" text-anchor="middle">stop</text>
+  <text x="661" y="410" class="f-small" text-anchor="middle">2.75</text>
+</svg></div><figcaption>Where the charge comes from in each mode. Only the evolved mode stores it and checks a bound.</figcaption></figure>
+<h2 id="compare-modes">Compare the two modes<a class="hlink" href="#compare-modes" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th></th><th>Derived (default)</th><th>Evolved</th></tr></thead>
+<tbody>
+<tr><td>Charge density</td><td>The face divergence of <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a>, computed on each right-hand side</td><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a>, the densitized charge, evolved with its own flux</td></tr>
+<tr><td>Cleaning scalar</td><td>None. The charge and scalar fluxes are zero.</td><td><a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a>, damped at the rate $\alpha(K+\kappa_E)$, with $K$ the trace of the extrinsic curvature and $\kappa_E$ = <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a></td></tr>
+<tr><td>Value at the start</td><td>Not stored</td><td>The charge is set to the divergence of the densitized field on the interior, and the scalar to zero</td></tr>
+<tr><td>Extra storage</td><td>None</td><td>Charge and scalar right-hand sides, charge, scalar and current fluxes, and a cell-centred current</td></tr>
+<tr><td>Bound check</td><td>No</td><td>Yes, at startup and after each regrid</td></tr>
+<tr><td>Checkpointed</td><td>The electric field and the point values the mode stores</td><td>Also <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a></td></tr>
+</tbody>
+</table></div>
+<p>At second order the derived charge uses a second-order face divergence. With fourth-order finite volumes on, it uses a fourth-order face stencil that drops to second order on faces the low-order mask marks. The equations are on <a class="ref ref-page" href="methods-charge.html">Charge density: derived and evolved</a> and <a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a>. No run on this site compares the accuracy of the two modes.</p>
+<h2 id="evolved-settings">Settings for the evolved mode<a class="hlink" href="#evolved-settings" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>Allowed values</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a></td><td>derived</td><td>derived, evolved. Fixed for the run.</td><td>Selects the mode.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a></td><td>1.0</td><td>Zero or larger</td><td>The damping constant $\kappa_E$ of the cleaning scalar. At zero only the curvature term damps it. A smaller value also lowers the bound below.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a></td><td>no</td><td>yes, no</td><td>Switches a charge face to low order where a normalized jump in the electric field exceeds the threshold. It acts only with fourth-order finite volumes on, in either charge mode.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_threshold" title="Threshold of the E-jump sensor; faces where the sensor exceeds it take low-order charge. Must be positive."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>threshold</code></a></td><td>0.25</td><td>Larger than zero</td><td>The jump threshold. The jump must be strictly larger.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_diag_arrays" title="Allocates the Ediag_fluxdiv and Ediag_glm arrays, which hold the flux and GLM parts of the E equation for diagnosis."><code>resistive_<wbr>charge_<wbr>diag_<wbr>arrays</code></a></td><td>no</td><td>yes, no. Fixed for the run.</td><td>Stores the flux and cleaning parts of the electric-field update for output. See <a class="ref ref-page" href="use-output.html">Output and diagnostics</a>.</td></tr>
+</tbody>
+</table></div>
+<p>These lines, added to the converted shock tube, ran on the Mac for 80 iterations and exited cleanly. That run checked the output, not the physics.</p>
+<pre class="parfile">
+AsterX::resistive_charge_mode = "evolved"
+AsterX::resistive_glm_kappa = 1.0
+</pre>
+<h2 id="glm-bound">The bound an evolved run checks<a class="hlink" href="#glm-bound" aria-label="Link to this heading">#</a></h2>
+<p>On each refinement level the run takes the largest value over vertices of $\alpha(K+\kappa_E)\,\Delta t$, with the maximum over all ranks. It checks the value once at the end of initialization and again after each regrid, not on every step.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Integrator</th><th>Warns above</th><th>Stops above</th></tr></thead>
+<tbody>
+<tr><td><code>IMEX32L</code></td><td>1.70</td><td>2.50</td></tr>
+<tr><td><code>IMEX42L</code></td><td>1.95</td><td>2.75</td></tr>
+</tbody>
+</table></div>
+<p>Above the warning value the run prints <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-GLM-BOUND" title="Warns when an evolved-charge level&#x27;s alpha (K + kappa_E) dt exceeds 1.70 (IMEX32L) or 1.95 (IMEX42L); the run continues."><code>RESISTIVE-WARN-GLM-BOUND</code></a> and continues. Above the stop value it ends with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GLM-BOUND" title="Refuses the run when evolved-charge alpha (K + kappa_E) dt exceeds 2.50 (IMEX32L) or 2.75 (IMEX42L); lower the time step or kappa_E."><code>RESISTIVE-REFUSE-GLM-BOUND</code></a>. To get under the bound, lower <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-dtfac" title="The standard timestep condition dt = dtfac*min(delta_space)"><code>CarpetX::dtfac</code></a> or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a>. The same checks print <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a> in both modes.</p>
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>In the checks behind this site, no run reached either bound value, and the face trigger was not run.</p>
+<pre class="parfile">
+AsterX::resistive_charge_ejump_trigger = yes
+AsterX::resistive_charge_ejump_threshold = 0.25
+</pre>
+<p>The trigger has an effect only in a run with fourth-order finite volumes on. See <a class="ref ref-page" href="use-fourth-order.html">Fourth-order option</a>.</p>
+</aside>
+<h2 id="messages">Messages<a class="hlink" href="#messages" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GLM-BOUND" title="Refuses the run when evolved-charge alpha (K + kappa_E) dt exceeds 2.50 (IMEX32L) or 2.75 (IMEX42L); lower the time step or kappa_E."><code>RESISTIVE-REFUSE-GLM-BOUND</code></a> stops an evolved run. Lower the step factor or the damping constant.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-GLM-BOUND" title="Warns when an evolved-charge level&#x27;s alpha (K + kappa_E) dt exceeds 1.70 (IMEX32L) or 1.95 (IMEX42L); the run continues."><code>RESISTIVE-WARN-GLM-BOUND</code></a> warns that the value is above the warning level. The run continues.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a> reports the light-cone CFL number at the same moments. It never stops the run.</li>
+</ul>
+<p>The charge mode cannot change between a run and its restart. See <a class="ref ref-page" href="use-restart.html">Checkpoints and restarts</a>.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_threshold" title="Threshold of the E-jump sensor; faces where the sensor exceeds it take low-order charge. Must be positive."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>threshold</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_InitChargeGLM" title="Sets the evolved charge to the discrete divergence of E and zeroes the GLM scalar, at the start of an evolved-charge run."><code>AsterX_<wbr>Resistive_<wbr>InitChargeGLM</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetQfaceLow" title="Sets the low-order charge face mask on shock faces and on faces with a large E jump, with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetQfaceLow</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_CheckMeshBounds" title="Reports the resistive CFL number per level once at the end of initialisation and after each regrid; with evolved charge, refuses a level whose cleaning damping per step is over the bound."><code>AsterX_<wbr>Resistive_<wbr>CheckMeshBounds</code></a></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="use-conductivity.html"><span>Previous</span>Conductivity and the time step</a><a class="pager-next" rel="next" href="use-initial-e.html"><span>Next</span>Initial electric field</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions, units and notation | AsterX resistive mode</title>
+<meta name="description" content="The metric, volume factor and electromagnetic units fix the normalization of every evolved field.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-conventions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions" aria-current="page">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Conventions, units and notation <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The metric, volume factor and electromagnetic units fix the normalization of every evolved field.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#slice">Geometry of a slice</a></li><li class="toc-2"><a href="#orientation">Orientation and index placement</a></li><li class="toc-2"><a href="#units">Electromagnetic normalization</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">We use the signature $(-,+,+,+)$, set $G=c=1$ and write Maxwell's equations in Heaviside-Lorentz units.</p>
+<ul class="glance">
+<li>Greek indices run from 0 to 3 and Latin spatial indices from 1 to 3. We sum repeated indices.</li>
+<li>$\gamma_{ij}$ lowers spatial indices and $\gamma^{ij}$ raises them.</li>
+<li>A tilde includes $\sqrt{\gamma}$ except in the transport velocity $\tilde v^i$.</li>
+<li>The current enters Maxwell's equations with unit coefficient.</li>
+</ul>
+<figure class="figure" id="fig-methods-conventions-volume"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" class="fig" role="img" aria-labelledby="methods-conventions-volume-t methods-conventions-volume-d">
+  <title id="methods-conventions-volume-t">Volume weighting for fields versus coordinate transport velocity</title>
+  <desc id="methods-conventions-volume-d">Three Eulerian quantities, the electric field, magnetic field and charge density, each multiply by the square root of the spatial metric determinant to form a tilded density, with densitized charge stored independently only in evolved mode. Below a divider, the Eulerian velocity instead transforms to the transport velocity by multiplying by the lapse and subtracting the shift.</desc>
+
+  
+  <text x="78" y="24" class="f-head" text-anchor="middle">Eulerian quantities</text>
+  <text x="275" y="24" class="f-head" text-anchor="middle">Operation</text>
+  <text x="472" y="24" class="f-head" text-anchor="middle">Tilded quantities</text>
+
+  
+  <rect x="185" y="42" width="180" height="160" rx="4" class="f-box"/>
+  <text x="275" y="114" class="f-math" text-anchor="middle">× √γ</text>
+  <text x="275" y="138" class="f-small" text-anchor="middle">multiply by √γ</text>
+
+  
+  <rect x="38" y="46" width="80" height="40" rx="4" class="f-box"/>
+  <text x="78" y="71" class="f-math" text-anchor="middle">E<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <line x1="118" y1="66" x2="179" y2="66" class="f-line"/>
+  <path class="f-fill-ink" d="M 185,66 L 178,62.5 L 178,69.5 Z"/>
+
+  <line x1="365" y1="66" x2="426" y2="66" class="f-line"/>
+  <path class="f-fill-ink" d="M 432,66 L 425,62.5 L 425,69.5 Z"/>
+
+  <rect x="432" y="46" width="80" height="40" rx="4" class="f-box"/>
+  <text x="472" y="71" class="f-math" text-anchor="middle">E<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan>&#x2005;<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <rect x="38" y="102" width="80" height="40" rx="4" class="f-box"/>
+  <text x="78" y="127" class="f-math" text-anchor="middle">B<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <line x1="118" y1="122" x2="179" y2="122" class="f-line"/>
+  <path class="f-fill-ink" d="M 185,122 L 178,118.5 L 178,125.5 Z"/>
+
+  <line x1="365" y1="122" x2="426" y2="122" class="f-line"/>
+  <path class="f-fill-ink" d="M 432,122 L 425,118.5 L 425,125.5 Z"/>
+
+  <rect x="432" y="102" width="80" height="40" rx="4" class="f-box"/>
+  <text x="472" y="127" class="f-math" text-anchor="middle">B<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan>&#x2005;<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  
+  <rect x="38" y="158" width="80" height="40" rx="4" class="f-box"/>
+  <text x="78" y="183" class="f-math" text-anchor="middle">q</text>
+
+  <line x1="118" y1="178" x2="179" y2="178" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 185,178 L 178,174.5 L 178,181.5 Z"/>
+
+  <line x1="365" y1="178" x2="426" y2="178" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 432,178 L 425,174.5 L 425,181.5 Z"/>
+
+  <rect x="432" y="158" width="80" height="40" rx="4" class="f-box-ghost"/>
+  <text x="472" y="183" class="f-math" text-anchor="middle">q&#x0303;</text>
+
+  <text x="528" y="174" class="f-small" text-anchor="start">stored independently</text>
+  <text x="528" y="190" class="f-small" text-anchor="start">only in evolved mode</text>
+
+  
+  <line x1="38" y1="224" x2="682" y2="224" class="f-grid"/>
+
+  
+  <rect x="26" y="236" width="668" height="90" rx="6" class="f-box-ghost"/>
+  <text x="42" y="255" class="f-head" text-anchor="start">Exception: coordinate transport (not a density)</text>
+
+  <rect x="38" y="268" width="80" height="44" rx="4" class="f-box"/>
+  <text x="78" y="295" class="f-math" text-anchor="middle">v<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <line x1="118" y1="290" x2="179" y2="290" class="f-line"/>
+  <path class="f-fill-ink" d="M 185,290 L 178,286.5 L 178,293.5 Z"/>
+
+  <rect x="185" y="264" width="180" height="52" rx="4" class="f-box"/>
+  <text x="275" y="285" class="f-math" text-anchor="middle">αv<tspan baseline-shift="super" font-size="10">i</tspan> − β<tspan baseline-shift="super" font-size="10">i</tspan></text>
+  <text x="275" y="305" class="f-small" text-anchor="middle">multiply by α, subtract β<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <line x1="365" y1="290" x2="426" y2="290" class="f-line"/>
+  <path class="f-fill-ink" d="M 432,290 L 425,286.5 L 425,293.5 Z"/>
+
+  <rect x="432" y="268" width="80" height="44" rx="4" class="f-box"/>
+  <text x="472" y="295" class="f-math" text-anchor="middle">v&#x0303;&#x2009;<tspan baseline-shift="super" font-size="10">i</tspan></text>
+
+  <text x="528" y="295" class="f-label" text-anchor="start">transport velocity</text>
+</svg></div><figcaption>The tilde on a field gives its density weight. The tilde on velocity records a change to coordinate transport.</figcaption></figure>
+<h2 id="slice">Geometry of a slice<a class="hlink" href="#slice" aria-label="Link to this heading">#</a></h2>
+<p>We use the foliation of <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, Eqs. (2) to (4). The lapse $\alpha$, shift $\beta^i$ and spatial metric determine the line element and the future unit normal.</p>
+$$ds^2=-\alpha^2dt^2+\gamma_{ij}(dx^i+\beta^i dt)(dx^j+\beta^j dt),\qquad n^\mu=\alpha^{-1}(1,-\beta^i).$$
+<p>Here $\gamma=\det\gamma_{ij}$ and $\sqrt{-g}=\alpha\sqrt{\gamma}$. We write $K_{ij}=-\tfrac12\mathcal L_n\gamma_{ij}$ and $K_{\rm extr}=\gamma^{ij}K_{ij}$. The bare letter $K$ denotes stage stiffness in <a class="ref ref-page" href="methods-implicit-stage.html">The implicit stage</a>.</p>
+<p>The fluid four-velocity is $u^\mu=W(n^\mu+v^\mu)$, where $n_\mu v^\mu=0$ and $W=(1-v_i v^i)^{-1/2}$ (<a class="ref ref-cite" href="project-references.html#ref-dionysopoulou2013" title="General-relativistic resistive magnetohydrodynamics in three dimensions: Formulation and tests">Dionysopoulou et al. 2013</a>). We use $\tilde v^i=\alpha v^i-\beta^i$ as in <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>. The velocity with a tilde in <a class="ref ref-cite" href="project-references.html#ref-shankar2023" title="GRaM-X: A new GPU-accelerated dynamical spacetime GRMHD code for Exascale computing with the Einstein Toolkit">Shankar et al. 2023</a> is instead $v^i-\beta^i/\alpha$.</p>
+<h2 id="orientation">Orientation and index placement<a class="hlink" href="#orientation" aria-label="Link to this heading">#</a></h2>
+<section class="bridge" data-from="cheong2022"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-cheong2022" title="An extension of Gmunu: General-relativistic resistive magnetohydrodynamics based on staggered-meshed constrained transport with elliptic cleaning">Cheong et al. 2022</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-cheong2022" title="An extension of Gmunu: General-relativistic resistive magnetohydrodynamics based on staggered-meshed constrained transport with elliptic cleaning">Cheong et al. 2022</a>, Eq. (29), gives $\epsilon^{ijk}=\eta^{ijk}/\sqrt{\gamma}$ and $\epsilon_{ijk}=\sqrt{\gamma}\eta_{ijk}$.</li>
+<li>Write the permutation symbol as $[ijk]$ with $[123]=+1$. Use covariant inputs for a contravariant result and contravariant inputs for a covariant result.</li>
+<li>Apply these two contractions to the motional field and Poynting momentum in <a class="ref ref-eq" href="methods-conventions.html#eq-spatial-products">Eq. (1)</a>.</li>
+</ol>
+</section>
+<div class="eq" id="eq-spatial-products"><div class="eq-body">$$
+(v\times B)^i=\frac{[ijk]v_jB_k}{\sqrt{\gamma}},\qquad
+(E\times B)_i=\sqrt{\gamma}[ijk]E^jB^k .
+$$</div><span class="eqno">(1)</span></div>
+<h2 id="units">Electromagnetic normalization<a class="hlink" href="#units" aria-label="Link to this heading">#</a></h2>
+<section class="bridge" data-from="kalinani2025"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>, Eq. (9), gives $\nabla_\nu{}^*F^{\mu\nu}=0$ and $\nabla_\nu F^{\mu\nu}=4\pi\mathcal J^\mu$.</li>
+<li>With a subscript G for Gaussian quantities, use $E^i=E_{\rm G}^i/\sqrt{4\pi}$, $B^i=B_{\rm G}^i/\sqrt{4\pi}$ and $\mathcal J^\mu=\sqrt{4\pi}\mathcal J^\mu_{\rm G}$. The same current scaling applies to $q$. This field convention agrees with <a class="ref ref-cite" href="project-references.html#ref-palenzuela2013" title="Modeling magnetized neutron stars using resistive MHD">Palenzuela 2013</a>. In the scalar Ohm law it gives $\sigma=4\pi\sigma_{\rm G}$.</li>
+<li>The resulting equation is $\nabla_\nu F^{\mu\nu}=\mathcal J^\mu$ (<a class="ref ref-cite" href="project-references.html#ref-ripperda2019" title="General relativistic resistive magnetohydrodynamics with robust primitive variable recovery for accretion disk simulations">Ripperda et al. 2019</a>). Project along the slice and multiply by $\sqrt{\gamma}$ to obtain the current term in <a class="ref ref-eq" href="methods-maxwell.html#eq-ampere">Eq. (4)</a>.</li>
+</ol>
+</section>
+<p>Supply <a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a> in code units. The code uses this value directly. See <a class="ref ref-page" href="ref-notation.html">Notation</a> for symbols and <a class="ref ref-page" href="methods-fields.html">Electromagnetic fields in 3+1</a> for the observer projections.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dB" title="Densitized magnetic field components: sqrt(det(gamma_ij))*B^k"><code>dB</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-cross_up" title="Returns the upper-index cross product of two vectors, lowered first and divided by sqrt(gamma)"><code>cross_up</code></a> <span class="where-line">resistive_types.hxx lines 81&ndash;85</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-cross_lo" title="Returns the lower-index cross product of two upper-index vectors, scaled by sqrt(gamma)"><code>cross_lo</code></a> <span class="where-line">resistive_types.hxx lines 88&ndash;92</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-conductivity" title="Returns the scalar conductivity from its parameter, which is the identity in this version"><code>conductivity</code></a> <span class="where-line">resistive_ohm.hxx lines 34&ndash;37</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_types-hxx.html" title="Shared types for the resistive code: small vectors, 3x3 metrics, the electromagnetic state, and the implicit-solver parameters and status."><code>resistive_<wbr>types.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_ohm-hxx.html" title="Ohm&#x27;s-law helpers: the bracket term, conduction current, comoving electric field, and the conductivity."><code>resistive_ohm.hxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-overview.html"><span>Previous</span>Overview</a><a class="pager-next" rel="next" href="methods-fields.html"><span>Next</span>Electromagnetic fields in 3+1</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

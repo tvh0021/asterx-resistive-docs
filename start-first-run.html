@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a first problem | AsterX resistive mode</title>
+<meta name="description" content="Run the Balsara 1 shock tube as an ideal run and as a resistive run, read the log and the output files, and see the measured difference between them.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="start-first-run">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details open><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run" aria-current="page">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Get started</p><h1>Run a first problem <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Run the Balsara 1 shock tube as an ideal run and as a resistive run, read the log and the output files, and see the measured difference between them.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#setup">Set up a scratch folder</a></li><li class="toc-2"><a href="#run">Run both files</a></li><li class="toc-3"><a href="#log-lines">What the resistive lines mean</a></li><li class="toc-2"><a href="#files">The output files</a></li><li class="toc-2"><a href="#compare">Compare with the ideal run</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">The first problem is Balsara test 1, a magnetised relativistic shock tube along x from the AsterX test set, run once as shipped (ideal) and once with the three resistive lines. On the test machine the ideal run took 4 seconds and the resistive run 6 seconds on one rank. At conductivity 1e6 the resistive result does not reproduce the ideal result, because of how the resistive flux is built at cell faces; this was found after the release tests, and the code this page describes still has it. The runs were first made on 15 December 2026 at earlier commits. They were repeated on 17 December 2026 with an executable built at a version in between, and on 18 December 2026 with one built at the commits this page describes. Both times every output file was the same, byte for byte, apart from timing reports.</p>
+
+<ul class="glance">
+<li>50 cells along x, final time 0.4, 80 iterations, output every 10 iterations.</li>
+<li>Both runs exit with status 0 and write 141 files each into a folder named after the parameter file.</li>
+<li>The resistive log has one <code>RESISTIVE-CFL</code> line and four <code>RESISTIVE-COUNTERS</code> lines per iteration, all zero.</li>
+<li>At conductivity 1e6 the largest difference from the ideal run is 0.055 in density and 0.026 in the transverse field B<sub>y</sub>. Conductivity 1e8 gives the same; at 200 cells the differences are 0.046 in density and 0.058 in B<sub>y</sub>.</li>
+</ul>
+<p class="checked-on">Checked on 18 December 2026 at AsterX <code>d3d27309</code> and CarpetX <code>803889437</code>, on macOS on Apple silicon.</p>
+
+<figure class="figure" id="fig-start-first-run-profiles"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" class="fig" role="img" aria-labelledby="start-first-run-profiles-t start-first-run-profiles-d">
+  <title id="start-first-run-profiles-t">Balsara 1 density and transverse magnetic field profiles at final time</title>
+  <desc id="start-first-run-profiles-d">Two stacked panels plot density from 0 to 1.1 above and transverse magnetic field By from -1.1 to 1.1 below across x from -0.5 to 0.5 at iteration 80 (t = 0.4, 50 cells). Each panel shows the ideal RK4 run as a solid blue line, conductivity 1e6 as a dashed magenta line, and conductivity 1e2 as a dotted magenta line. A vertical tick at x = 0.09 marks the largest density difference, 0.479 ideal versus 0.534 at 1e6.</desc>
+  
+  <line x1="74.00" y1="24.00" x2="74.00" y2="196.00" class="f-grid"/>
+  <line x1="74.00" y1="216.00" x2="74.00" y2="388.00" class="f-grid"/>
+  <line x1="229.50" y1="24.00" x2="229.50" y2="196.00" class="f-grid"/>
+  <line x1="229.50" y1="216.00" x2="229.50" y2="388.00" class="f-grid"/>
+  <line x1="385.00" y1="24.00" x2="385.00" y2="196.00" class="f-grid"/>
+  <line x1="385.00" y1="216.00" x2="385.00" y2="388.00" class="f-grid"/>
+  <line x1="540.50" y1="24.00" x2="540.50" y2="196.00" class="f-grid"/>
+  <line x1="540.50" y1="216.00" x2="540.50" y2="388.00" class="f-grid"/>
+  <line x1="696.00" y1="24.00" x2="696.00" y2="196.00" class="f-grid"/>
+  <line x1="696.00" y1="216.00" x2="696.00" y2="388.00" class="f-grid"/>
+  <line x1="74.00" y1="196.00" x2="696.00" y2="196.00" class="f-grid"/>
+  <line x1="74.00" y1="156.91" x2="696.00" y2="156.91" class="f-grid"/>
+  <line x1="74.00" y1="117.82" x2="696.00" y2="117.82" class="f-grid"/>
+  <line x1="74.00" y1="78.73" x2="696.00" y2="78.73" class="f-grid"/>
+  <line x1="74.00" y1="39.64" x2="696.00" y2="39.64" class="f-grid"/>
+  <line x1="74.00" y1="380.18" x2="696.00" y2="380.18" class="f-grid"/>
+  <line x1="74.00" y1="341.09" x2="696.00" y2="341.09" class="f-grid"/>
+  <line x1="74.00" y1="302.00" x2="696.00" y2="302.00" class="f-line"/>
+  <line x1="74.00" y1="262.91" x2="696.00" y2="262.91" class="f-grid"/>
+  <line x1="74.00" y1="223.82" x2="696.00" y2="223.82" class="f-grid"/>
+  <rect x="74.00" y="24.00" width="622.00" height="172.00" class="f-line"/>
+  <rect x="74.00" y="216.00" width="622.00" height="172.00" class="f-line"/>
+  
+  <line x1="70.00" y1="196.00" x2="74.00" y2="196.00" class="f-line"/>
+  <text x="66.00" y="200.00" text-anchor="end" class="f-small">0</text>
+  <line x1="70.00" y1="156.91" x2="74.00" y2="156.91" class="f-line"/>
+  <text x="66.00" y="160.91" text-anchor="end" class="f-small">0.25</text>
+  <line x1="70.00" y1="117.82" x2="74.00" y2="117.82" class="f-line"/>
+  <text x="66.00" y="121.82" text-anchor="end" class="f-small">0.5</text>
+  <line x1="70.00" y1="78.73" x2="74.00" y2="78.73" class="f-line"/>
+  <text x="66.00" y="82.73" text-anchor="end" class="f-small">0.75</text>
+  <line x1="70.00" y1="39.64" x2="74.00" y2="39.64" class="f-line"/>
+  <text x="66.00" y="43.64" text-anchor="end" class="f-small">1</text>
+  <text x="16" y="106.00" text-anchor="middle" transform="rotate(-90 16 106.00)" class="f-label">density</text>
+  <text x="31" y="106.00" text-anchor="middle" transform="rotate(-90 31 106.00)" class="f-small">(code units)</text>
+  
+  <line x1="70.00" y1="380.18" x2="74.00" y2="380.18" class="f-line"/>
+  <text x="66.00" y="384.18" text-anchor="end" class="f-small">-1</text>
+  <line x1="70.00" y1="341.09" x2="74.00" y2="341.09" class="f-line"/>
+  <text x="66.00" y="345.09" text-anchor="end" class="f-small">-0.5</text>
+  <line x1="70.00" y1="302.00" x2="74.00" y2="302.00" class="f-line"/>
+  <text x="66.00" y="306.00" text-anchor="end" class="f-small">0</text>
+  <line x1="70.00" y1="262.91" x2="74.00" y2="262.91" class="f-line"/>
+  <text x="66.00" y="266.91" text-anchor="end" class="f-small">0.5</text>
+  <line x1="70.00" y1="223.82" x2="74.00" y2="223.82" class="f-line"/>
+  <text x="66.00" y="227.82" text-anchor="end" class="f-small">1</text>
+  <text x="16" y="302.00" text-anchor="middle" transform="rotate(-90 16 302.00)" class="f-math">B<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+  <text x="31" y="302.00" text-anchor="middle" transform="rotate(-90 31 302.00)" class="f-small">(code units)</text>
+  
+  <line x1="74.00" y1="388.00" x2="74.00" y2="393.00" class="f-line"/>
+  <text x="74.00" y="407.00" text-anchor="middle" class="f-small">-0.5</text>
+  <line x1="229.50" y1="388.00" x2="229.50" y2="393.00" class="f-line"/>
+  <text x="229.50" y="407.00" text-anchor="middle" class="f-small">-0.25</text>
+  <line x1="385.00" y1="388.00" x2="385.00" y2="393.00" class="f-line"/>
+  <text x="385.00" y="407.00" text-anchor="middle" class="f-small">0</text>
+  <line x1="540.50" y1="388.00" x2="540.50" y2="393.00" class="f-line"/>
+  <text x="540.50" y="407.00" text-anchor="middle" class="f-small">0.25</text>
+  <line x1="696.00" y1="388.00" x2="696.00" y2="393.00" class="f-line"/>
+  <text x="696.00" y="407.00" text-anchor="middle" class="f-small">0.5</text>
+  <text x="385.00" y="426.00" text-anchor="middle" class="f-label"><tspan class="f-math">x</tspan> <tspan class="f-small">(code units)</tspan></text>
+  
+  <polyline points="80.22,39.64 92.66,39.64 105.10,39.64 117.54,39.64 129.98,39.68 142.42,39.95 154.86,41.80 167.30,46.91 179.74,56.21 192.18,66.11 204.62,75.45 217.06,83.08 229.50,88.30 241.94,90.34 254.38,94.04 266.82,97.34 279.26,96.68 291.70,97.50 304.14,99.18 316.58,98.74 329.02,97.61 341.46,97.62 353.90,97.49 366.34,97.30 378.78,91.56 391.22,77.60 403.66,83.26 416.10,84.60 428.54,87.94 440.98,121.08 453.42,151.13 465.86,155.21 478.30,160.75 490.74,169.39 503.18,171.77 515.62,175.72 528.06,176.72 540.50,176.94 552.94,177.02 565.38,176.91 577.82,176.46 590.26,176.39 602.70,175.85 615.14,175.72 627.58,175.71 640.02,175.92 652.46,176.07 664.90,176.35 677.34,176.43 689.78,176.45" class="f-line-explicit"/>
+  <polyline points="80.22,39.64 92.66,39.64 105.10,39.64 117.54,39.65 129.98,39.75 142.42,40.45 154.86,43.16 167.30,48.88 179.74,56.66 192.18,64.38 204.62,72.75 217.06,77.87 229.50,81.11 241.94,85.52 254.38,87.37 266.82,88.49 279.26,91.11 291.70,91.34 304.14,90.12 316.58,88.50 329.02,85.71 341.46,84.67 353.90,81.15 366.34,78.41 378.78,78.76 391.22,83.49 403.66,90.85 416.10,92.91 428.54,97.28 440.98,135.63 453.42,169.17 465.86,168.25 478.30,163.76 490.74,162.29 503.18,162.95 515.62,168.88 528.06,172.25 540.50,174.98 552.94,176.37 565.38,176.55 577.82,176.28 590.26,175.32 602.70,175.14 615.14,175.22 627.58,175.46 640.02,175.56 652.46,176.09 664.90,176.39 677.34,176.45 689.78,176.46" class="f-line-implicit f-line-dot"/>
+  <polyline points="80.22,39.64 92.66,39.64 105.10,39.64 117.54,39.64 129.98,39.70 142.42,40.06 154.86,42.38 167.30,47.62 179.74,56.80 192.18,65.85 204.62,74.94 217.06,81.91 229.50,86.74 241.94,90.30 254.38,94.36 266.82,95.96 279.26,97.83 291.70,98.88 304.14,98.34 316.58,97.59 329.02,97.11 341.46,97.36 353.90,97.82 366.34,97.83 378.78,92.58 391.22,78.15 403.66,82.88 416.10,85.61 428.54,88.45 440.98,112.53 453.42,158.60 465.86,159.42 478.30,161.69 490.74,166.78 503.18,172.88 515.62,175.70 528.06,176.48 540.50,176.72 552.94,176.97 565.38,177.12 577.82,176.59 590.26,176.32 602.70,175.70 615.14,175.62 627.58,175.66 640.02,175.91 652.46,176.03 664.90,176.34 677.34,176.44 689.78,176.45" class="f-line-implicit f-line-dash"/>
+  
+  <line x1="440.98" y1="42.00" x2="440.98" y2="196.00" class="f-line f-line-dash"/>
+  <line x1="440.98" y1="190.00" x2="440.98" y2="200.00" class="f-line"/>
+  <text x="446.98" y="52.00" class="f-small">largest density difference,</text>
+  <text x="446.98" y="66.00" class="f-small">0.479 ideal vs 0.534 at 1e6</text>
+  
+  <rect x="528.00" y="76.00" width="156" height="68" rx="4" class="f-box"/>
+  <line x1="538.00" y1="92.00" x2="564.00" y2="92.00" class="f-line-explicit"/>
+  <text x="572.00" y="96.00" class="f-small">ideal (RK4)</text>
+  <line x1="538.00" y1="112.00" x2="564.00" y2="112.00" class="f-line-implicit f-line-dash"/>
+  <text x="572.00" y="116.00" class="f-small">conductivity 1e6</text>
+  <line x1="538.00" y1="132.00" x2="564.00" y2="132.00" class="f-line-implicit f-line-dot"/>
+  <text x="572.00" y="136.00" class="f-small">conductivity 1e2</text>
+  
+  <polyline points="80.22,223.82 92.66,223.82 105.10,223.82 117.54,223.82 129.98,223.85 142.42,224.04 154.86,225.11 167.30,227.62 179.74,232.14 192.18,236.62 204.62,240.72 217.06,244.32 229.50,246.06 241.94,247.41 254.38,248.93 266.82,249.67 279.26,249.82 291.70,250.66 304.14,250.82 316.58,250.56 329.02,249.98 341.46,249.97 353.90,250.01 366.34,251.81 378.78,261.78 391.22,296.48 403.66,327.31 416.10,335.43 428.54,334.98 440.98,334.57 453.42,334.65 465.86,338.57 478.30,349.50 490.74,360.90 503.18,374.10 515.62,377.67 528.06,378.58 540.50,378.22 552.94,378.03 565.38,378.32 577.82,380.22 590.26,380.71 602.70,382.76 615.14,383.26 627.58,383.21 640.02,382.35 652.46,381.78 664.90,380.71 677.34,380.31 689.78,380.21" class="f-line-explicit"/>
+  <polyline points="80.22,223.82 92.66,223.82 105.10,223.82 117.54,223.84 129.98,223.95 142.42,224.55 154.86,226.05 167.30,229.21 179.74,232.83 192.18,236.73 204.62,240.03 217.06,242.62 229.50,243.48 241.94,245.39 254.38,246.49 266.82,247.30 279.26,247.85 291.70,249.16 304.14,250.10 316.58,252.94 329.02,255.36 341.46,262.67 353.90,267.74 366.34,279.65 378.78,286.61 391.22,299.58 403.66,307.17 416.10,319.62 428.54,325.62 440.98,330.95 453.42,333.30 465.86,337.13 478.30,341.67 490.74,348.92 503.18,357.06 515.62,368.64 528.06,377.23 540.50,379.37 552.94,379.16 565.38,379.68 577.82,381.45 590.26,384.92 602.70,385.91 615.14,385.68 627.58,384.47 640.02,383.75 652.46,381.66 664.90,380.65 677.34,380.23 689.78,380.18" class="f-line-implicit f-line-dot"/>
+  <polyline points="80.22,223.82 92.66,223.82 105.10,223.82 117.54,223.82 129.98,223.86 142.42,224.12 154.86,225.40 167.30,227.96 179.74,232.38 192.18,236.53 204.62,240.51 217.06,243.69 229.50,245.63 241.94,247.15 254.38,248.97 266.82,249.53 279.26,250.17 291.70,250.75 304.14,250.75 316.58,250.35 329.02,249.97 341.46,249.90 353.90,250.02 366.34,252.26 378.78,262.12 391.22,297.73 403.66,326.94 416.10,333.43 428.54,333.97 440.98,334.84 453.42,335.93 465.86,339.11 478.30,348.57 490.74,361.87 503.18,372.21 515.62,377.94 528.06,379.03 540.50,378.93 552.94,377.83 565.38,377.61 577.82,379.58 590.26,381.10 602.70,383.39 615.14,383.73 627.58,383.51 640.02,382.41 652.46,381.88 664.90,380.70 677.34,380.28 689.78,380.20" class="f-line-implicit f-line-dash"/>
+</svg></div><figcaption>Density (top) and transverse magnetic field B<sub>y</sub> (bottom) along x at the final time, iteration 80, 50 cells. The solid line is the ideal run, dashed is conductivity 1e6 and dotted is conductivity 1e2. The 1e6 curves lie close to the ideal ones but not on them; the largest density gap is near x = 0.09.</figcaption></figure>
+
+<h2 id="setup">Set up a scratch folder<a class="hlink" href="#setup" aria-label="Link to this heading">#</a></h2>
+
+<p>The parameter file sets the IOUtil output directory to <code>$parfile</code>, so each run writes into a folder named after its parameter file, in the folder you run from. Use an empty scratch folder holding the two files from <a class="ref ref-page" href="start-convert.html">Convert an ideal parfile</a>.</p>
+
+<pre class="shell">
+mkdir -p first-run &amp;&amp; cd first-run
+cp "$CACTUS/repos/AsterX/AsterX/test/Balsara1_shocktube_xdir_ppm.par" \
+    balsara1-ideal.par
+awk '/^ODESolvers::method/ { $0 = "ODESolvers::method = \"IMEX32L\"" }
+     { print }
+     /^AsterX::debug_mode/ { print "AsterX::use_resistive = yes"
+                             print "AsterX::conductivity_sigma = 1e6" }' \
+    balsara1-ideal.par &gt; balsara1-resistive.par
+diff balsara1-ideal.par balsara1-resistive.par
+export TMPDIR=/tmp OMP_NUM_THREADS=1
+</pre>
+
+<p>The <code>awk</code> line makes the three changes of <a class="ref ref-page" href="start-convert.html">Convert an ideal parfile</a>, and <code>diff</code> prints them: two lines added and the integrator line changed. On the test machine it gave, byte for byte, the resistive file used in the runs below.</p>
+
+<h2 id="run">Run both files<a class="hlink" href="#run" aria-label="Link to this heading">#</a></h2>
+
+<pre class="shell">
+mpirun -np 1 --bind-to none "$CACTUS/exe/cactus_&lt;config&gt;" \
+    balsara1-ideal.par &gt; ideal.out 2&gt; ideal.err
+echo "exit status: $?"
+mpirun -np 1 --bind-to none "$CACTUS/exe/cactus_&lt;config&gt;" \
+    balsara1-resistive.par &gt; resistive.out 2&gt; resistive.err
+echo "exit status: $?"
+</pre>
+
+<p>On the test machine both runs exited with status 0, left the error stream empty and ended with <code>Done.</code>. Most of each log is start-up output and the con2prim unit test that the Balsara 1 file turns on. The ideal log has no resistive line. The resistive log has these, with repeated lines left out:</p>
+
+<pre class="output">
+INFO (AsterX): RESISTIVE-CFL max=0.27000000000000002 level=0
+...
+INFO (ODESolvers): ODE integrator is IMEX32L
+...
+INFO (AsterX): RESISTIVE-COUNTERS it=1 stage=0 flagged=0 adjusted=0 cap_hits=0 after_repair=0
+INFO (AsterX): RESISTIVE-COUNTERS it=1 stage=1 flagged=0 adjusted=0 cap_hits=0 after_repair=0
+INFO (AsterX): RESISTIVE-COUNTERS it=1 stage=2 flagged=0 adjusted=0 cap_hits=0 after_repair=0
+INFO (AsterX): RESISTIVE-COUNTERS it=1 stage=3 flagged=0 adjusted=0 cap_hits=0 after_repair=0
+...
+INFO (CarpetX): OutputGH: iteration 80, time 0.400000, run time 6 s
+...
+Done.
+</pre>
+
+<h3 id="log-lines">What the resistive lines mean<a class="hlink" href="#log-lines" aria-label="Link to this heading">#</a></h3>
+
+<ul>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a> is printed once at the end of initialisation and again after each regrid, one line per refinement level. The value is the largest over the grid of the time step times the sum over the three directions of (|shift| + lapse times the square root of the inverse-metric diagonal) divided by the cell size (<a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> lines 211-252). Here that is 0.005 × (1/0.02 + 1/0.5 + 1/0.5) = 0.27. The code reports the number and does not compare it with a limit.</li>
+<li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a> comes four times per iteration with <code>IMEX32L</code>. The stage index starts at 0 each step. The lines <code>stage=0</code> to <code>stage=2</code> are printed after each of the three implicit stage solves, and the index then advances (<a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a> lines 252-262). The line <code>stage=3</code> is printed by the end-of-step repair, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairReport" title="Reduces and prints the repair totals and counters, and stops the run when the fail streak reaches its limit."><code>AsterX_<wbr>Resistive_<wbr>RepairReport</code></a>, after all three stages (<a class="ref ref-file" href="src-resistive_repair-cxx.html" title="End-of-step repair: resets cells that failed or fell below the atmosphere cut, keeps E and B, counts the fail streak, and reports totals."><code>resistive_<wbr>repair.cxx</code></a> lines 359-372).</li>
+<li><code>flagged</code> counts cells whose implicit stage solve failed, and <code>cap_hits</code> counts stage solves that reached the iteration limit <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_imp_max_iter" title="Maximum iterations of the implicit stage solve; a solve that reaches the limit counts as a cap hit in the counters."><code>AsterX::<wbr>resistive_<wbr>imp_<wbr>max_<wbr>iter</code></a>. <code>adjusted</code> counts recoveries at fixed electric field that ended in an adjusted state, including cells set to atmosphere (counted in <a class="ref ref-file" href="ref-files.html#file-AsterX-src-con2prim-cxx" title="Recovers primitives from conserved variables; the resistive branch uses the stored E and does not write the conserved variables back."><code>con2prim.cxx</code></a>). <code>after_repair</code> is only ever set to zero at this version, so it carries no information.</li>
+<li>All 320 counter lines of the run (80 iterations × 4) have every count at zero. The conductivity 1e2 run is the same.</li>
+</ul>
+
+<h2 id="files">The output files<a class="hlink" href="#files" aria-label="Link to this heading">#</a></h2>
+
+<p>Each run writes 141 files. 135 are line output, named <code>hydrobasex-&lt;variable&gt;.it&lt;iteration&gt;.&lt;axis&gt;.tsv</code>, for the variables <code>rho</code>, <code>vel</code>, <code>eps</code>, <code>press</code> and <code>bvec</code>, iterations 0 to 80 in steps of 10, and axes x, y and z. The other six are <code>AllTimers.csv</code>, <code>AllTimers.tsv</code>, <code>AllTimers.txt</code>, <code>AllTimersReadable.txt</code>, <code>TimerReport.000000.txt</code> and <code>performance.yaml</code>.</p>
+
+<p>An x-axis file lists the cells along the line j = 0, k = 0 (y = z = -0.25). After a header line that starts with <code>#</code>, the columns are iteration, time, patch, level, i, j, k, x, y, z and then the field components; for <code>bvec</code> they are <code>Bvecx</code>, <code>Bvecy</code> and <code>Bvecz</code>. The file includes three ghost cells on each side, i = -3 to 52, so the interior cells are i = 0 to 49.</p>
+
+<p>The electric field is not in this output. To write it, add <code>AsterX::Evec</code> to <code>CarpetX::<wbr>out_<wbr>tsv_<wbr>vars</code> in the resistive file; the files are then <code>asterx-evec.it&lt;iteration&gt;.&lt;axis&gt;.tsv</code>. Adding that line left density, B<sub>y</sub> and v<sub>x</sub> bit-identical. <a class="ref ref-page" href="use-output.html">Output and diagnostics</a> lists the other resistive outputs.</p>
+
+<h2 id="compare">Compare with the ideal run<a class="hlink" href="#compare" aria-label="Link to this heading">#</a></h2>
+
+<p>Each value is the largest absolute difference over the 50 interior cells at the final time. For scale, the ideal density runs from 0.1214 to 1.0 and the ideal B<sub>y</sub> from -1.039 to 1.0.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Compared with the ideal RK4 run</th><th>Density</th><th>B<sub>y</sub></th><th>v<sub>x</sub></th><th>Pressure</th></tr>
+</thead>
+<tbody>
+<tr><td>Conductivity 1e8, 50 cells</td><td>0.05458</td><td>0.02553</td><td>0.05301</td><td>0.04753</td></tr>
+<tr><td>Conductivity 1e6, 50 cells</td><td>0.05464</td><td>0.02554</td><td>0.05298</td><td>0.04755</td></tr>
+<tr><td>Conductivity 1e4, 50 cells</td><td>0.05190</td><td>0.02631</td><td>0.05019</td><td>0.04937</td></tr>
+<tr><td>Conductivity 1e2, 50 cells</td><td>0.12080</td><td>0.35618</td><td>0.14539</td><td>0.21110</td></tr>
+<tr><td>Conductivity 1e6, 200 cells, against the ideal run at 200 cells</td><td>0.04578</td><td>0.05799</td><td>0.03293</td><td>not computed</td></tr>
+<tr><td>Ideal run with <code>IMEX32L</code> in place of RK4, 50 cells</td><td>0.00080</td><td>0.00154</td><td>0.00077</td><td>not computed</td></tr>
+</tbody>
+</table></div>
+
+<p>At conductivity 1e6 the resistive run does not reproduce the ideal run on this problem. The largest density difference, 0.055, is at x = 0.09, inside the rarefaction and contact region, where the ideal run has 0.479 and the resistive run 0.534. The shock fronts sit in the same cell in both runs, and the L1 norm of the density difference is 0.0055 (0.0034 at 200 cells). Conductivities 1e6, 1e8 and 1e9 agree with each other to 1e-3 or better, so the large-conductivity limit of the resistive scheme is reached, but that limit is not the ideal scheme. Going from 50 to 200 cells does not make the largest differences clearly smaller: density goes from 0.055 to 0.046 and B<sub>y</sub> from 0.026 to 0.058.</p>
+
+<p>The change of integrator does not explain it. The last row of the table switches only the integrator of the ideal run, and it moves density by 0.0008. A later diagnosis, on a second machine with a development build, found the cause, and the code this page describes still has it. At cell faces the resistive flux uses the reconstructed electric field rather than −v×B from the face velocity and magnetic field. That field enters both the momentum and energy fluxes and the flux of B, so at high conductivity the resistive flux does not reduce to the ideal one; this is the largest part. The light-cone wave speeds of the resistive flux add dissipation like that of a Lax-Friedrichs flux. A smaller part is in the written values only: the primitives are recovered with an electric field slightly off its high-conductivity value. The projected diagnostics written when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_output_projection" title="Writes projected velocity, E and primitive diagnostics; under IMEX42L the stored values are copied rather than projected."><code>AsterX::<wbr>resistive_<wbr>output_<wbr>projection</code></a> is on remove that part; the table above compares the values without projection.</p>
+
+<p>Both runs approach the same solution at the same rate as cells are added. In the later diagnosis, the L1 norm of the density difference from an ideal run with 800 cells is 0.0184, 0.0100 and 0.0057 for the resistive run at 50, 100 and 200 cells, and 0.0172, 0.0099 and 0.0052 for the ideal run. The largest difference stays about the same size at these discontinuities even between two ideal schemes, so it does not measure convergence here.</p>
+
+<p>More cells show a further problem: with 400 cells the resistive file of this page stops at iteration 527 on a value that is not finite. The later diagnosis on the second machine traced it to a disturbance at the outer x boundary that grows only with resistivity on, through the linearly extrapolated corner ghost cells this file uses in x and y. In that diagnosis, setting the y and z boundaries to <code>neumann</code> avoided it; <a class="ref ref-page" href="project-limits.html#stops">Stops during a run</a> gives the details.</p>
+
+<p>At conductivity 1e2 the result differs visibly from the ideal run, by up to 0.356 in B<sub>y</sub> and 0.121 in density.</p>
+
+<aside class="caution"><p class="callout-title">Caution</p>
+<p>Do not expect a match with the reference output shipped with the test. On the test machine the ideal run differs from it by up to 7.1e-5 (in <code>eps</code> at iteration 80), above the test tolerance of 1e-8. An executable built before resistive mode existed gives output bit-identical to this ideal run, so resistive mode does not cause the mismatch.</p>
+</aside>
+
+<p>A run of the conductivity 1e6 file on four ranks (<code>mpirun -np 4</code>) gave output bit-identical to the one-rank run.</p>
+
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>Not run in the first-run check: more than four ranks, GPUs, mesh refinement, restarts, the fourth-order option, <code>IMEX42L</code>, the evolved charge mode beyond one short output run, a curved or evolving spacetime, and any problem other than Balsara 1. All numbers on this page come from one Mac, except those of the later diagnosis of the difference from the ideal run.</p>
+</aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>AsterX::<wbr>conductivity_<wbr>sigma</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_CheckMeshBounds" title="Reports the resistive CFL number per level once at the end of initialisation and after each regrid; with evolved charge, refuses a level whose cleaning damping per step is over the bound."><code>AsterX_<wbr>Resistive_<wbr>CheckMeshBounds</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairReport" title="Reduces and prints the repair totals and counters, and stops the run when the fail streak reaches its limit."><code>AsterX_<wbr>Resistive_<wbr>RepairReport</code></a></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_repair-cxx.html" title="End-of-step repair: resets cells that failed or fell below the atmosphere cut, keeps E and B, counts the fail streak, and reports totals."><code>resistive_<wbr>repair.cxx</code></a></li></ul></dd><dt>Messages</dt><dd><ul><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="start-convert.html"><span>Previous</span>Convert an ideal parfile</a><a class="pager-next" rel="next" href="methods-overview.html"><span>Next</span>Overview</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

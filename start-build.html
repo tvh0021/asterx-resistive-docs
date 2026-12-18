@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the code and build | AsterX resistive mode</title>
+<meta name="description" content="Put the AsterX and CarpetX checkouts at the pinned commits into one Cactus tree, add one include path to the option list, and build the executable.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="start-build">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details open><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build" aria-current="page">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Get started</p><h1>Get the code and build <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Put the AsterX and CarpetX checkouts at the pinned commits into one Cactus tree, add one include path to the option list, and build the executable.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#tools">What the build used</a></li><li class="toc-2"><a href="#tree">Make the Cactus tree</a></li><li class="toc-2"><a href="#get-code">Get the two checkouts</a></li><li class="toc-2"><a href="#thornlist">Write the thornlist</a></li><li class="toc-2"><a href="#options">Write the option list</a></li><li class="toc-3"><a href="#include-path">Why the build needs the include path</a></li><li class="toc-2"><a href="#build">Build</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">A resistive run uses one Cactus executable built from two checkouts, AsterX and CarpetX, each at the commit pinned on this site. The build is the usual Cactus build with a thornlist, an option list and one <code>gmake</code> command, plus one extra include path that the branch needs. This page gives the build as it ran on the test machine and marks what was not checked.</p>
+
+<ul class="glance">
+<li>Two checkouts, AsterX and CarpetX, at the branch and commits shown in the version strip at the foot of the sidebar.</li>
+<li>The branch needs one extra <code>-I</code> path in <code>CXXFLAGS</code>. Without it the compile stops at <code>schedule.hxx: No such file or directory</code>.</li>
+<li>The build was checked on 8 jobs in an existing Cactus tree (716 seconds) and in a tree downloaded with GetComponents (620 seconds at the first commits, and 614 seconds at the commits this page describes).</li>
+<li>The check used an AMReX install built with the same compiler. Letting the build make AMReX (<code>AMREX_DIR = BUILD</code>) was not checked.</li>
+<li>Checked on macOS on Apple silicon with Homebrew GCC 15.3.0 only.</li>
+</ul>
+<p class="checked-on">Checked on 18 December 2026 at AsterX <code>d3d27309</code> and CarpetX <code>803889437</code>, on macOS on Apple silicon.</p>
+
+<figure class="figure" id="fig-start-build-tree"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" class="fig" role="img" aria-labelledby="start-build-tree-t start-build-tree-d">
+  <title id="start-build-tree-t">Cactus build tree and added include path</title>
+  <desc id="start-build-tree-d">On the left, thornlist and option list feed gmake, which writes the configuration and executable inside the Cactus tree. Inside Cactus, four folders sit left to right: repos holding the AsterX and CarpetX checkouts at pinned commits, arrangements holding three symlink entries pointing left into repos, configs holding the build configuration, and exe holding the cactus executable. A dashed magenta arrow carries the extra CXXFLAGS include path from the option list into the CarpetX src folder.</desc>
+
+  
+  <rect x="8" y="24" width="78" height="32" rx="4" class="f-box"/>
+  <text x="47" y="44" text-anchor="middle" class="f-label">thornlist</text>
+
+  <rect x="40" y="128" width="96" height="46" rx="4" class="f-box"/>
+  <text x="88" y="148" text-anchor="middle" class="f-code">gmake</text>
+  <text x="88" y="165" text-anchor="middle" class="f-code">&lt;config&gt;</text>
+
+  <rect x="8" y="352" width="84" height="32" rx="4" class="f-box"/>
+  <text x="50" y="372" text-anchor="middle" class="f-label">option list</text>
+
+  
+  <line x1="64" y1="56" x2="64" y2="120" class="f-line"/>
+  <path class="f-fill-ink" d="M 64,128 L 60.5,119 L 67.5,119 Z"/>
+
+  <line x1="64" y1="352" x2="64" y2="182" class="f-line"/>
+  <path class="f-fill-ink" d="M 64,174 L 60.5,183 L 67.5,183 Z"/>
+
+  
+  <rect x="156" y="12" width="558" height="432" rx="6" class="f-box"/>
+  <text x="168" y="31" class="f-code">Cactus</text>
+
+  
+  <polyline points="136,144 146,144 146,48 542,48 542,118" class="f-line"/>
+  <path class="f-fill-ink" d="M 542,126 L 538.5,117 L 545.5,117 Z"/>
+  <text x="348" y="42" text-anchor="middle" class="f-small">configuration</text>
+
+  <polyline points="136,160 150,160 150,70 649,70 649,118" class="f-line"/>
+  <path class="f-fill-ink" d="M 649,126 L 645.5,117 L 652.5,117 Z"/>
+  <text x="348" y="64" text-anchor="middle" class="f-small">executable</text>
+
+  
+  <rect x="164" y="92" width="134" height="342" rx="5" class="f-box"/>
+  <text x="174" y="110" class="f-code">repos</text>
+
+  
+  <rect x="172" y="120" width="118" height="86" rx="4" class="f-box"/>
+  <text x="180" y="137" class="f-code">AsterX</text>
+  <text x="180" y="151" class="f-small">checkout at</text>
+  <text x="180" y="164" class="f-small">pinned commit</text>
+  <rect x="180" y="170" width="102" height="28" rx="4" class="f-box-explicit"/>
+  <text x="231" y="188" text-anchor="middle" class="f-code f-on-explicit">AsterX</text>
+
+  
+  <rect x="172" y="214" width="118" height="212" rx="4" class="f-box"/>
+  <text x="180" y="231" class="f-code">CarpetX</text>
+  <text x="180" y="245" class="f-small">checkout at</text>
+  <text x="180" y="258" class="f-small">pinned commit</text>
+
+  <rect x="180" y="266" width="102" height="28" rx="4" class="f-box-ghost"/>
+  <text x="231" y="284" text-anchor="middle" class="f-code">ODESolvers</text>
+
+  <rect x="180" y="302" width="102" height="116" rx="4" class="f-box-ghost"/>
+  <text x="188" y="319" class="f-code">CarpetX</text>
+
+  <rect x="188" y="328" width="86" height="82" rx="4" class="f-box-implicit"/>
+  <text x="231" y="348" text-anchor="middle" class="f-code f-on-implicit">src</text>
+  <text x="231" y="370" text-anchor="middle" class="f-small f-on-implicit">added</text>
+  <text x="231" y="384" text-anchor="middle" class="f-small f-on-implicit">include</text>
+  <text x="231" y="398" text-anchor="middle" class="f-small f-on-implicit">path</text>
+
+  
+  <line x1="92" y1="368" x2="180" y2="368" class="f-line-implicit f-line-dash"/>
+  <path class="f-fill-implicit" d="M 188,368 L 179,364.5 L 179,371.5 Z"/>
+  <text x="150" y="348" text-anchor="end" class="f-code f-on-implicit">CXXFLAGS</text>
+  <text x="150" y="362" text-anchor="end" class="f-code f-on-implicit">-I</text>
+
+  
+  <rect x="332" y="92" width="162" height="260" rx="5" class="f-box"/>
+  <text x="342" y="110" class="f-code">arrangements</text>
+
+  <rect x="340" y="170" width="146" height="28" rx="4" class="f-box"/>
+  <text x="413" y="188" text-anchor="middle" class="f-code">AsterX/AsterX</text>
+
+  <rect x="340" y="266" width="146" height="28" rx="4" class="f-box"/>
+  <text x="413" y="284" text-anchor="middle" class="f-code">CarpetX/ODESolvers</text>
+
+  <rect x="340" y="306" width="146" height="28" rx="4" class="f-box"/>
+  <text x="413" y="324" text-anchor="middle" class="f-code">CarpetX/CarpetX</text>
+
+  
+  <line x1="340" y1="184" x2="290" y2="184" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 282,184 L 291,180.5 L 291,187.5 Z"/>
+  <text x="315" y="178" text-anchor="middle" class="f-small">link</text>
+
+  <line x1="340" y1="280" x2="290" y2="280" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 282,280 L 291,276.5 L 291,283.5 Z"/>
+  <text x="315" y="274" text-anchor="middle" class="f-small">link</text>
+
+  <line x1="340" y1="320" x2="290" y2="320" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 282,320 L 291,316.5 L 291,323.5 Z"/>
+  <text x="315" y="314" text-anchor="middle" class="f-small">link</text>
+
+  
+  <rect x="502" y="92" width="80" height="114" rx="5" class="f-box"/>
+  <text x="510" y="110" class="f-code">configs</text>
+  <rect x="508" y="126" width="68" height="58" rx="4" class="f-box"/>
+  <text x="542" y="150" text-anchor="middle" class="f-code">configs/</text>
+  <text x="542" y="167" text-anchor="middle" class="f-code">&lt;config&gt;</text>
+
+  
+  <rect x="588" y="92" width="120" height="114" rx="5" class="f-box"/>
+  <text x="596" y="110" class="f-code">exe</text>
+  <rect x="594" y="126" width="108" height="58" rx="4" class="f-box"/>
+  <text x="648" y="150" text-anchor="middle" class="f-code">exe/</text>
+  <text x="648" y="167" text-anchor="middle" class="f-code">cactus_&lt;config&gt;</text>
+
+  
+  <rect x="502" y="246" width="206" height="106" rx="5" class="f-box"/>
+  <text x="514" y="265" class="f-head">Line key</text>
+
+  <line x1="514" y1="284" x2="540" y2="284" class="f-line"/>
+  <path class="f-fill-ink" d="M 546,284 L 539,281 L 539,287 Z"/>
+  <text x="552" y="288" class="f-small">build input or output</text>
+
+  <line x1="514" y1="308" x2="540" y2="308" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 546,308 L 539,305 L 539,311 Z"/>
+  <text x="552" y="312" class="f-small">arrangement symlink</text>
+
+  <line x1="514" y1="332" x2="540" y2="332" class="f-line-implicit f-line-dash"/>
+  <path class="f-fill-implicit" d="M 546,332 L 539,329 L 539,335 Z"/>
+  <text x="552" y="336" class="f-small f-on-implicit">added include path</text>
+</svg></div><figcaption>The build tree. Both checkouts sit under <code>repos</code>, the arrangement links point at the thorn folders inside them, and the added include path points into the CarpetX source folder. <code>gmake</code> reads the thornlist and the option list and writes the configuration and the executable.</figcaption></figure>
+
+<h2 id="tools">What the build used<a class="hlink" href="#tools" aria-label="Link to this heading">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Item</th><th>Used in the check</th></tr>
+</thead>
+<tbody>
+<tr><td>Machine</td><td>Apple silicon (arm64), macOS</td></tr>
+<tr><td>Compilers</td><td>Homebrew GCC 15.3.0: <code>gcc-15</code>, <code>g++-15</code>, <code>gfortran-15</code>, called through the Open MPI wrappers</td></tr>
+<tr><td>MPI</td><td>Open MPI 5.0.9 from Homebrew</td></tr>
+<tr><td>Make</td><td>GNU Make 4.4.1, run as <code>gmake</code></td></tr>
+<tr><td>Libraries</td><td>Homebrew <code>boost</code>, <code>hdf5</code>, <code>open-mpi</code>, <code>hwloc</code>, <code>libaec</code> and <code>c-blosc2</code></td></tr>
+<tr><td>AMReX</td><td>An install already built with the same compiler, named by <code>AMREX_DIR</code> in the option list. Without one, set <code>AMREX_DIR = BUILD</code>: the thorn <code>ExternalLibraries/<wbr>AMReX</code> then unpacks the AMReX release it carries and builds it during the Cactus build. That route is read from the thorn's <code>src/detect.sh</code> and was not run.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tree">Make the Cactus tree<a class="hlink" href="#tree" aria-label="Link to this heading">#</a></h2>
+
+<p>Cactus finds a thorn through a link in <code>arrangements</code> that points into a checkout under <code>repos</code>. GetComponents makes both from a thornlist: it clones every repository the list names into <code>repos</code> and links each listed thorn into <code>arrangements</code>. Save the thornlist shown <a href="#thornlist">further down this page</a> as <code>asterx-resistive.th</code> in an empty folder and run:</p>
+
+<pre class="shell">
+curl -LO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
+chmod a+x GetComponents
+./GetComponents --parallel asterx-resistive.th
+export CACTUS="$PWD/Cactus"
+</pre>
+
+<p>The list names the upstream AsterX and CarpetX repositories, which do not hold resistive mode, so after this step <code>repos/AsterX</code> and <code>repos/CarpetX</code> hold upstream code. The next section moves them to the pinned commits. If you already have a Cactus tree that builds AsterX on CarpetX, skip the download and set <code>CACTUS</code> to that tree.</p>
+
+<p>Both routes were checked. On 15 December 2026 the build reused the flesh, utilities and other thorns of an existing Cactus tree. On 16 December 2026 the four lines above ran as written in an empty folder: GetComponents checked out 81 components in 14 seconds with exit status 0, and the tree it made built and ran (see <a href="#build">Build</a>). GetComponents takes every repository at its newest commit, so a later download can differ from the one checked.</p>
+
+<h2 id="get-code">Get the two checkouts<a class="hlink" href="#get-code" aria-label="Link to this heading">#</a></h2>
+
+<p>Resistive mode lives on the branch <a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/AsterX/tree/resistive/v1"><code>resistive/v1</code></a> of two repositories. This site describes them at one commit each:</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Repository</th><th>Address</th><th>Branch</th><th>Commit</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>AsterX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/AsterX"><code>https://github.com/tvh0021/AsterX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/AsterX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/AsterX/commit/d3d273095c948b18ed62f3179d96616b443b04ed"><code>d3d27309</code></a></td></tr>
+<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>CarpetX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/CarpetX"><code>https://github.com/tvh0021/CarpetX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/CarpetX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/CarpetX/commit/8038894375449618dec2cf4930cee2a91d91c20a"><code>803889437</code></a></td></tr>
+</tbody>
+</table></div>
+
+<p>Fetch the branch into the two checkouts of the tree and check out the pinned commits:</p>
+
+<pre class="shell">
+cd "$CACTUS/repos/AsterX"
+git remote add resistive https://github.com/tvh0021/AsterX
+git fetch resistive resistive/v1
+git checkout --detach d3d273095c948b18ed62f3179d96616b443b04ed
+
+cd "$CACTUS/repos/CarpetX"
+git remote add resistive https://github.com/tvh0021/CarpetX
+git fetch resistive resistive/v1
+git checkout --detach 8038894375449618dec2cf4930cee2a91d91c20a
+</pre>
+
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>The two addresses were not yet published when this check ran, so the fetch from them was not run. In the tree made by GetComponents the eight lines ran with two changes: the path of a local copy of each repository stood in for its address, and on 18 December 2026 the branch had another name in the local copies. Both fetches and both checkouts worked in the shallow checkouts that GetComponents makes.</p>
+</aside>
+
+<p>The links in <code>arrangements</code> point at folders, not at commits, so they stay as they are. The three this page depends on are <code>arrangements/<wbr>AsterX/<wbr>AsterX</code>, <code>arrangements/<wbr>CarpetX/<wbr>CarpetX</code> and <code>arrangements/<wbr>CarpetX/<wbr>ODESolvers</code>. Check that each resolves into your checkout:</p>
+
+<pre class="shell">
+cd "$CACTUS/arrangements/AsterX/AsterX" &amp;&amp; pwd -P
+cd "$CACTUS/arrangements/CarpetX/CarpetX" &amp;&amp; pwd -P
+cd "$CACTUS/arrangements/CarpetX/ODESolvers" &amp;&amp; pwd -P
+</pre>
+
+<p>Each command should print the matching thorn folder inside <code>repos/AsterX</code> or <code>repos/CarpetX</code>. If a link is missing, make it by hand, for example:</p>
+
+<pre class="shell">
+ln -s ../../repos/AsterX/AsterX "$CACTUS/arrangements/AsterX/AsterX"
+</pre>
+
+<h2 id="thornlist">Write the thornlist<a class="hlink" href="#thornlist" aria-label="Link to this heading">#</a></h2>
+
+<p>The checked build used a thornlist with 63 thorn entries. These are the thorns the first problem on <a class="ref ref-page" href="start-first-run.html">Run a first problem</a> activates, and the ones AsterX requires:</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Arrangement</th><th>Thorns</th></tr>
+</thead>
+<tbody>
+<tr><td>CarpetX</td><td>CarpetX, ODESolvers, ADMBaseX, HydroBaseX, TmunuBaseX, CarpetXRegrid, Loop, Algo</td></tr>
+<tr><td>AsterX</td><td>AsterX, AsterMasks, AsterSeeds, AsterUtils, Con2PrimFactory, EOSX, ReconX</td></tr>
+<tr><td>CactusBase</td><td>IOUtil</td></tr>
+<tr><td>CactusUtils</td><td>TimerReport (the Balsara 1 parameter file activates it)</td></tr>
+</tbody>
+</table></div>
+
+<p>The checked list also built Z4c, Cowling, Formaline, Silo, ADIOS2 and openPMD, which the first problem does not use. They add build time. A shorter list was not tried.</p>
+
+<p>This is the thornlist of the checked build, with the comments that only applied to the test machine removed. Save it as a file and pass its path as <code>THORNLIST</code> in the build command. Cactus reads the thorn names from it and ignores the lines that start with <code>!</code>; those lines are for GetComponents.</p>
+
+<details class="fold">
+<summary>The thornlist of the checked build (63 thorns)</summary>
+<pre class="file" data-name="asterx-resistive.th">
+# Thornlist of the checked build: 63 thorns.
+# The download lines for AsterX and CarpetX name the public upstream
+# repositories, which do not hold resistive mode. Put the two pinned
+# checkouts in their place (see "Get the two checkouts").
+
+!CRL_VERSION = 1.0
+
+!DEFINE ROOT = Cactus
+!DEFINE ARR  = $ROOT/arrangements
+!DEFINE COMPONENTLIST_TARGET = $ROOT/thornlists/
+
+# This thorn list
+!TARGET   = $ROOT
+!TYPE     = git
+!URL      = https://bitbucket.org/einsteintoolkit/manifest.git
+!REPO_PATH= $1
+!NAME     = manifest
+!CHECKOUT = ./manifest
+
+# Cactus Flesh
+!TARGET   = $ROOT
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/cactus.git
+!NAME     = flesh
+!CHECKOUT = .clang-format CONTRIBUTORS COPYRIGHT doc lib Makefile README.md src
+
+# Simulation Factory
+!TARGET   = $ROOT
+!TYPE     = git
+!URL      = https://bitbucket.org/simfactory/simfactory2.git
+!REPO_PATH=$1
+!NAME     = simfactory2
+!CHECKOUT = ./simfactory
+
+# Example parameter files
+!TARGET   = $ROOT
+!TYPE     = git
+!URL      = https://bitbucket.org/einsteintoolkit/einsteinexamples.git
+!CHECKOUT = par
+
+# Various Cactus utilities
+!TARGET   = $ROOT/utils
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/utilities.git
+!REPO_PATH= $2
+!CHECKOUT = ./ParameterFiles ./Scripts ./Syntax
+
+# The GetComponents script
+!TARGET   = $ROOT/bin
+!TYPE     = git
+!URL      = https://github.com/gridaphobe/CRL.git
+!CHECKOUT = GetComponents
+
+# CactusDoc thorns
+!TARGET   = $ARR/CactusDoc
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/coredoc.git
+!NAME     = CoreDoc
+!REPO_PATH= $1
+!CHECKOUT = ./CoreDoc
+
+# CactusBase thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/cactusbase.git
+!REPO_PATH= $2
+!CHECKOUT =
+CactusBase/Boundary
+CactusBase/CoordBase
+CactusBase/Fortran
+CactusBase/InitBase
+CactusBase/IOUtil
+CactusBase/SymBase
+CactusBase/Time
+
+# CactusUtils thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/cactusutils.git
+!REPO_PATH= $2
+!CHECKOUT = CactusUtils/Accelerator CactusUtils/OpenCLRunTime
+CactusUtils/Formaline
+CactusUtils/MemSpeed
+CactusUtils/NaNCatcher
+CactusUtils/Nice
+CactusUtils/SystemStatistics
+CactusUtils/SystemTopology
+CactusUtils/TerminationTrigger
+CactusUtils/TimerReport
+CactusUtils/Trigger
+CactusUtils/Vectors
+CactusUtils/WatchDog
+
+# Additional Cactus thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/EinsteinToolkit/$1-$2
+!REPO_PATH = ../$1-$2
+!CHECKOUT =
+ExternalLibraries/BLAS
+ExternalLibraries/FFTW3
+ExternalLibraries/GSL
+ExternalLibraries/HDF5
+ExternalLibraries/hwloc
+ExternalLibraries/LAPACK
+ExternalLibraries/MPI
+ExternalLibraries/OpenSSL
+ExternalLibraries/pthreads
+ExternalLibraries/zlib
+
+# Thorns required for CarpetX
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/rhaas80/$1-$2
+!REPO_PATH = ../$1-$2
+!CHECKOUT =
+ExternalLibraries/ADIOS2
+ExternalLibraries/AMReX
+ExternalLibraries/NSIMD
+ExternalLibraries/openPMD
+ExternalLibraries/Silo
+ExternalLibraries/yaml_cpp
+
+# Boost library
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/dradice/Boost.git
+!REPO_PATH = ../$2
+!CHECKOUT =
+ExternalLibraries/Boost
+
+# Numerical
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://bitbucket.org/cactuscode/numerical.git
+!REPO_PATH= $2
+!CHECKOUT =
+Numerical/AEILocalInterp
+
+# CarpetX thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/EinsteinToolkit/CarpetX.git
+!REPO_PATH= $2
+!CHECKOUT =
+CarpetX/ADMBaseX
+CarpetX/Algo
+CarpetX/Arith
+CarpetX/BoxInBox
+CarpetX/CarpetX
+CarpetX/CarpetXRegrid
+CarpetX/CoordinatesX
+CarpetX/Derivs
+CarpetX/ErrorEstimator
+CarpetX/HydroBaseX
+CarpetX/Loop
+CarpetX/ODESolvers
+CarpetX/Subcycling
+CarpetX/TmunuBaseX
+
+# SpacetimeX thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/EinsteinToolkit/SpacetimeX.git
+!REPO_PATH= $2
+!CHECKOUT =
+SpacetimeX/Cowling
+SpacetimeX/NewRadX
+SpacetimeX/Z4c
+
+# AsterX thorns
+!TARGET   = $ARR
+!TYPE     = git
+!URL      = https://github.com/EinsteinToolkit/AsterX.git
+!REPO_PATH= $2
+!CHECKOUT =
+AsterX/AsterMasks
+AsterX/AsterSeeds
+AsterX/AsterX
+AsterX/AsterAnalysis
+AsterX/Con2PrimFactory
+AsterX/EOSX
+AsterX/FishboneMoncriefIDX
+AsterX/ReconX
+AsterX/TOVSolverX
+AsterX/AsterUtils
+</pre>
+</details>
+
+<h2 id="options">Write the option list<a class="hlink" href="#options" aria-label="Link to this heading">#</a></h2>
+
+<p>These are the values of the option list the check used. The <code>/opt/homebrew</code> paths are the Homebrew defaults on Apple silicon. Replace the AMReX path and the Cactus path in <code>CXXFLAGS</code> with your own. The two <code>-Wno-error</code> flags and <code>-DHDmemcmp=memcmp</code> in <code>CFLAGS</code> are there for the Silo library that Cactus builds itself: without them it does not compile with GCC 15 against HDF5 2.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Setting</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CC</code>, <code>CXX</code>, <code>FC</code>, <code>F90</code></td><td><code>gcc-15</code>, <code>g++-15</code>, <code>gfortran-15</code>, <code>gfortran-15</code></td></tr>
+<tr><td><code>CPP</code>, <code>FPP</code></td><td><code>cpp-15</code></td></tr>
+<tr><td><code>CFLAGS</code></td><td><code>-g -mcpu=native -pipe -std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -DHDmemcmp=memcmp</code></td></tr>
+<tr><td><code>CXXFLAGS</code></td><td><code>-g -mcpu=native -pipe -std=gnu++20 -D_<wbr>Static_<wbr>assert=static_<wbr>assert -D_<wbr>DARWIN_<wbr>C_<wbr>SOURCE -I&lt;Cactus&gt;/<wbr>arrangements/<wbr>CarpetX/<wbr>CarpetX/<wbr>src</code></td></tr>
+<tr><td><code>LDFLAGS</code></td><td><code>-Wl,-rpath,/<wbr>opt/<wbr>homebrew/<wbr>lib -Wl,-no_<wbr>warn_<wbr>duplicate_<wbr>libraries -L/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>c-blosc2/<wbr>lib -lblosc2</code></td></tr>
+<tr><td><code>OPTIMISE</code>, <code>OPENMP</code>, <code>DEBUG</code></td><td><code>yes</code>, <code>yes</code>, <code>no</code> (optimisation <code>-O3</code>)</td></tr>
+<tr><td><code>AMREX_DIR</code></td><td>Your AMReX install, built with <code>g++-15</code></td></tr>
+<tr><td><code>BOOST_DIR</code>, <code>BOOST_LIBS</code></td><td><code>/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>boost</code>, <code>boost_filesystem</code></td></tr>
+<tr><td><code>HDF5_DIR</code>, <code>HDF5_INC_DIRS</code>, <code>HDF5_LIB_DIRS</code></td><td><code>/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>hdf5</code> and its <code>include</code> and <code>lib</code> folders</td></tr>
+<tr><td><code>HDF5_LIBS</code></td><td><code>hdf5_<wbr>hl_<wbr>cpp hdf5_<wbr>cpp hdf5_<wbr>hl_<wbr>fortran hdf5_<wbr>fortran hdf5_<wbr>hl hdf5</code></td></tr>
+<tr><td><code>HDF5_ENABLE_CXX</code>, <code>HDF5_<wbr>ENABLE_<wbr>FORTRAN</code></td><td><code>yes</code>, <code>yes</code></td></tr>
+<tr><td><code>LIBSZ_DIR</code></td><td><code>/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>libaec/<wbr>lib</code></td></tr>
+<tr><td><code>HWLOC_DIR</code>, <code>MPI_DIR</code></td><td><code>/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>hwloc</code>, <code>/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>open-mpi</code></td></tr>
+<tr><td><code>NSIMD_DIR</code>, <code>NSIMD_SIMD</code>, <code>PTHREADS_DIR</code></td><td><code>BUILD</code>, <code>AARCH64</code>, <code>NO_BUILD</code></td></tr>
+</tbody>
+</table></div>
+
+<p>This is the option list of the checked build. Two values are placeholders to replace: the Cactus path inside <code>CXXFLAGS</code> and <code>AMREX_DIR</code>. Save it as a file and pass its path as <code>options</code> in the build command.</p>
+
+<details class="fold">
+<summary>The option list of the checked build (macOS, Apple silicon, GCC 15)</summary>
+<pre class="file" data-name="asterx-resistive-macos.cfg">
+# Option list for the Einstein Toolkit on macOS (Apple Silicon / arm64)
+#
+# Toolchain: Homebrew GCC 15 throughout. Do not mix in Apple clang:
+# the AMReX library named by AMREX_DIR is built with g++-15
+# (GCC libstdc++ ABI), so Cactus C++ must use g++-15 as well.
+#
+# Libraries not installed via Homebrew (GSL, FFTW3, zlib,
+# OpenSSL, ADIOS2, openPMD, Silo, ssht, yaml-cpp, BLAS/LAPACK) are
+# left unset so the ExternalLibraries thorns build their bundled
+# copies. Boost must come from Homebrew: the bundled Boost 1.55
+# bootstrap does not compile with modern clang/gcc (implicit
+# function declarations are errors now), and only header-only
+# Boost.Math is used (CarpetX/Algo), so there is no ABI concern.
+
+# Whenever this version string changes, the application is configured
+# and rebuilt from scratch
+VERSION = macos-arm64-gcc15-2026-07-12
+
+CPP = cpp-15
+CC = gcc-15
+CXX = g++-15
+FPP = cpp-15
+FC = gfortran-15
+F90 = gfortran-15
+
+# -Wno-error=...: GCC 14+ turned these legacy-C diagnostics into hard
+#   errors; the bundled Silo 4.11.1 (hsize_t* vs int*) needs them to be
+#   warnings again.
+# -DHDmemcmp=memcmp: Silo's H5FDsilo.c uses this HDF5-1.x-internal macro,
+#   which HDF5 2.x removed; Silo defines fallbacks for every HD* macro
+#   except this one.
+CFLAGS = -g -mcpu=native -pipe -std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -DHDmemcmp=memcmp
+# -D_Static_assert=static_assert: the macOS 26 SDK mach headers use the
+#   C keyword _Static_assert (2011 standard) at file scope, which g++ does not accept
+#   in C++ (clang-only extension).
+# -D_DARWIN_C_SOURCE: keep quick_exit/at_quick_exit &amp; friends visible
+#   even when a source file defines _POSIX_C_SOURCE (NSIMD's memory.cpp
+#   does), since libstdc++'s &lt;cstdlib&gt; expects them unconditionally.
+CXXFLAGS = -g -mcpu=native -pipe -std=gnu++20 -D_Static_assert=static_assert -D_DARWIN_C_SOURCE -I&lt;path to your Cactus tree&gt;/arrangements/CarpetX/CarpetX/src
+FPPFLAGS = -traditional
+F90FLAGS = -g -mcpu=native -pipe -fcray-pointer -ffixed-line-length-none -finit-character=65 -finit-integer=42424242 -finit-real=nan
+# -no_warn_duplicate_libraries: Cactus repeats -lz (HDF5's detect.sh adds
+#   z twice, the zlib thorn once); harmless, but Xcode 15+ ld warns.
+# -lblosc2: the bundled (static) ADIOS2 picks up Homebrew's c-blosc2 for
+#   checkpoint compression, so the final link needs the dylib. Requires
+#   `brew install c-blosc2`.
+LDFLAGS = -Wl,-rpath,/opt/homebrew/lib -Wl,-no_warn_duplicate_libraries -L/opt/homebrew/opt/c-blosc2/lib -lblosc2
+
+C_LINE_DIRECTIVES = yes
+F_LINE_DIRECTIVES = yes
+
+INTEGER_PRECISION = 4
+REAL_PRECISION = 8
+
+DEBUG = no
+CPP_DEBUG_FLAGS = -DCARPET_DEBUG
+C_DEBUG_FLAGS = -fbounds-check -fsanitize=undefined -fstack-protector-all -ftrapv
+CXX_DEBUG_FLAGS = -fbounds-check -fsanitize=undefined -fstack-protector-all -ftrapv
+FPP_DEBUG_FLAGS = -DCARPET_DEBUG
+F90_DEBUG_FLAGS = -fcheck=bounds,do,mem,pointer,recursion -fsanitize=undefined -fstack-protector-all -ftrapv
+
+OPTIMISE = yes
+C_OPTIMISE_FLAGS = -O3 -fcx-limited-range -fexcess-precision=fast -ffp-contract=fast -fno-math-errno -fno-rounding-math -fno-signaling-nans
+CXX_OPTIMISE_FLAGS = -O3 -fcx-limited-range -fexcess-precision=fast -ffp-contract=fast -fno-math-errno -fno-rounding-math -fno-signaling-nans
+F90_OPTIMISE_FLAGS = -O3 -fcx-limited-range -fexcess-precision=fast -ffp-contract=fast -fno-math-errno -fno-rounding-math -fno-signaling-nans
+
+OPENMP = yes
+CPP_OPENMP_FLAGS = -fopenmp
+FPP_OPENMP_FLAGS = -D_OPENMP
+C_OPENMP_FLAGS   = -fopenmp
+CXX_OPENMP_FLAGS = -fopenmp
+F90_OPENMP_FLAGS = -fopenmp
+LD_OPENMP_FLAGS = -fopenmp
+
+WARN = yes
+CPP_WARN_FLAGS = -Wall
+C_WARN_FLAGS =
+CXX_WARN_FLAGS =
+FPP_WARN_FLAGS = -Wall
+F90_WARN_FLAGS = -Wall -Wshadow -Wsurprising
+
+AMREX_DIR = &lt;path to your AMReX install&gt;
+
+BOOST_DIR = /opt/homebrew/opt/boost
+# boost_system has been header-only for years and Boost 1.90 no longer
+# ships even the stub library; the thorn's default of
+# "boost_filesystem boost_system" therefore fails to link.
+BOOST_LIBS = boost_filesystem
+
+HDF5_DIR = /opt/homebrew/opt/hdf5
+HDF5_ENABLE_CXX = yes
+HDF5_ENABLE_FORTRAN = yes
+# Setting INC_DIRS/LIB_DIRS/LIBS explicitly skips the thorn's detection,
+# including its "h5cc -show" fallback, which parses the same Cellar lib
+# directory out of h5cc's output three times (once from -L, once per
+# absolute libhdf5*.a path) and so triplicates the -rpath entry on the
+# link line ("ld: warning: duplicate -rpath ... ignored").
+HDF5_INC_DIRS = /opt/homebrew/opt/hdf5/include
+HDF5_LIB_DIRS = /opt/homebrew/opt/hdf5/lib
+HDF5_LIBS = hdf5_hl_cpp hdf5_cpp hdf5_hl_fortran hdf5_fortran hdf5_hl hdf5
+# Homebrew HDF5 is built with szip support from libaec; -lsz needs this path
+LIBSZ_DIR = /opt/homebrew/opt/libaec/lib
+
+HWLOC_DIR = /opt/homebrew/opt/hwloc
+MPI_DIR = /opt/homebrew/opt/open-mpi
+
+NSIMD_DIR = BUILD
+NSIMD_SIMD = AARCH64
+
+PTHREADS_DIR = NO_BUILD
+</pre>
+</details>
+
+<h3 id="include-path">Why the build needs the include path<a class="hlink" href="#include-path" aria-label="Link to this heading">#</a></h3>
+
+<p>Two resistive sources, <a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> and <a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a>, include <code>schedule.hxx</code>. CarpetX offers that header in its <code>interface.ccl</code>, but Cactus copies an offered header into the build only when an active thorn declares that it uses it, and <a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a> does not. Without the declaration the compile stops:</p>
+
+<pre class="output">
+.../AsterX/AsterX/src/resistive/resistive_params.cxx:20:10: fatal error: schedule.hxx: No such file or directory
+.../AsterX/src/resistive/resistive_charge_evolved.cxx:17:10: fatal error: schedule.hxx: No such file or directory
+</pre>
+
+<p>Running <code>gmake</code> again without a change fails the same way. The <code>-I</code> path in <code>CXXFLAGS</code> makes the CarpetX source folder searchable, and with it the same two commits build. It changes no source file. This is a known limit of the branch.</p>
+
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>Adding <code>USES INCLUDE HEADER: schedule.hxx</code> to the AsterX interface file is the other possible fix. It was not made or tested.</p>
+</aside>
+
+<h2 id="build">Build<a class="hlink" href="#build" aria-label="Link to this heading">#</a></h2>
+
+<p>These are the environment and the command the check ran from the Cactus root. Choose any configuration name in place of <code>&lt;config&gt;</code>; it names the configuration folder and the executable. The exported <code>CC</code>, <code>CXX</code> and <code>FC</code> point at the Open MPI wrappers, and the option list names the Homebrew compilers themselves. Both are shown because the check ran with both; the build was not repeated without the exports.</p>
+
+<pre class="shell">
+export ETKPATH="$CACTUS" REPO="$CACTUS"
+export OMPI_CC=/opt/homebrew/bin/gcc-15 OMPI_CXX=/opt/homebrew/bin/g++-15 OMPI_FC=/opt/homebrew/bin/gfortran-15
+export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export CC="$(command -v mpicc)" CXX="$(command -v mpicxx)" FC="$(command -v mpifort)"
+export F90="$FC"
+cd "$CACTUS"
+gmake &lt;config&gt; THORNLIST=&lt;your thornlist&gt; options=&lt;your option list&gt; \
+    PROMPT=no -j8 &gt; build.log 2&gt;&amp;1
+echo "exit status: $?"
+</pre>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Result</th><th>Existing tree, 15 December 2026</th><th>GetComponents tree, 16 December 2026</th></tr>
+</thead>
+<tbody>
+<tr><td>Exit status</td><td>0</td><td>0</td></tr>
+<tr><td>Wall time, 8 jobs, from an empty configuration, no ccache</td><td>716 seconds (about 12 minutes)</td><td>620 seconds (about 10 minutes)</td></tr>
+<tr><td>Executable <code>exe/<wbr>cactus_&lt;config&gt;</code></td><td>204,050,960 bytes (194.6 MiB)</td><td>246,327,392 bytes (234.9 MiB)</td></tr>
+<tr><td>Configuration folder <code>configs/&lt;config&gt;</code></td><td>3.0 GiB</td><td>3.1 GiB</td></tr>
+</tbody>
+</table></div>
+
+<p>Both builds print compiler warnings, 272 lines in the first and 182 in the second. Most come from the Silo and yaml-cpp libraries that the build compiles, and from a deprecated <code>std::iterator</code> in the yaml-cpp headers. None is an error. Both used the thornlist and the option list on this page, with the include path and the AMReX path filled in, and the same AMReX install.</p>
+
+<p>The two columns were measured at the earlier commits AsterX <code>71844620</code> and CarpetX <code>9ba06e0d7</code>. On 18 December 2026 the two checkouts of the GetComponents tree were moved to the commits this page describes and the tree was built again as a new configuration, with the same option list and thornlist: exit status 0, 614 seconds on 8 jobs, an executable of 246,350,624 bytes (234.9 MiB), a configuration folder of 3.0 GiB and 182 warning lines. The same was done the day before at the version in between, AsterX <code>5e2c12de</code> and CarpetX <code>8b5267d71</code>, and took 655 seconds. A build of the commits this page describes in a third tree on the same Mac took 680 seconds on 8 jobs. The build in the existing tree of the first column was not repeated at these commits.</p>
+
+<p>The executable of the GetComponents tree then ran the two files of <a class="ref ref-page" href="start-first-run.html">Run a first problem</a>, made by the commands on that page. Both runs ended with exit status 0 and an empty error stream. Each wrote 141 files. The 135 line output files of each run are the same, byte for byte, as those of the runs that page reports; the six files that differ are timer and performance reports. The executables built on 17 and on 18 December 2026 gave the same result.</p>
+
+<p>Cactus reads the option list when it creates a configuration. After a failed build, remove <code>configs/&lt;config&gt;</code> before you change the option list and build again. The checked build did that before its final run.</p>
+
+<p>The executable is ready when <code>exe/<wbr>cactus_&lt;config&gt;</code> exists and the exit status is 0. The first run is the real test. Go on to <a class="ref ref-page" href="start-enable.html">Turn it on</a>, then <a class="ref ref-page" href="start-convert.html">Convert an ideal parfile</a> and <a class="ref ref-page" href="start-first-run.html">Run a first problem</a>.</p>
+
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>Not checked: the fetch from the two addresses, which were not yet published when the check ran; building AMReX, or an option list without a prebuilt AMReX; Linux, clusters and other platforms; clang, GCC other than 15.3.0, Open MPI other than 5.0.9, and ccache; a thornlist shorter than the 63-entry one.</p>
+</aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="start-asterx.html"><span>Previous</span>AsterX for Einstein Toolkit users</a><a class="pager-next" rel="next" href="start-enable.html"><span>Next</span>Turn it on</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* Stiff relaxation widget. Blue = explicit update, magenta = implicit update. */
+.srx { display: grid; gap: 12px; }
+.sr-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px 22px; align-items: end; }
+.sr-ctl { display: grid; gap: 6px; min-width: 0; justify-items: stretch; }
+.sr-ctl .wk-seg { justify-self: start; }
+.sr-in { display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; gap: 10px; align-items: center; }
+.sr-val { font: 600 14px/1 var(--mono); text-align: right; color: var(--ink); }
+.sr-k { margin: 0; font: 500 14px/1.45 var(--sans); color: var(--ink); }
+.sr-plotwrap { border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); padding: 6px 4px 2px; }
+.sr-plot { width: 100%; height: auto; display: block; }
+.sr-plot .ax-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.sr-plot .ax-zero { stroke: var(--ink-3); stroke-width: 1.2; }
+.sr-plot .ax-t { font: 500 11.5px var(--sans); fill: var(--ink-3); }
+.sr-plot .t-explicit { fill: var(--explicit); font-weight: 600; }
+.sr-plot .ln-exact { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.sr-plot .ln-explicit { fill: none; stroke: var(--explicit); stroke-width: 1.6; }
+.sr-plot .ln-explicit.esc { stroke-dasharray: 4 3; }
+.sr-plot .ln-implicit { fill: none; stroke: var(--implicit); stroke-width: 2; }
+.sr-plot .pt-explicit { fill: var(--explicit-tint); stroke: var(--explicit); stroke-width: 1.6; }
+.sr-plot .pt-implicit { fill: var(--implicit); stroke: var(--paper); stroke-width: 1.4; }
+.sr-legend { font-size: 12.5px; }
+.sr-lk { display: inline-block; width: 18px; height: 0; border-top: 2px solid; }
+.sr-lk.exact { border-top: 2px dotted var(--ink-3); }
+.sr-lk.explicit { border-color: var(--explicit); }
+.sr-lk.implicit { border-color: var(--implicit); border-top-width: 3px; }
+.sr-out { display: grid; gap: 6px; }
+.sr-row { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; }
+.sr-row.explicit { background: var(--explicit-tint); color: var(--ink); }
+.sr-row.explicit.bad { box-shadow: inset 4px 0 0 var(--miss-ink); }
+.sr-row.explicit.warn { box-shadow: inset 4px 0 0 var(--caution); }
+.sr-row.implicit { background: var(--implicit-tint); color: var(--ink); }
+.sr-foot { margin: 0; font-size: 13px; color: var(--ink-3); }
+.sr-sym { color: inherit; text-decoration: none; }
+a.sr-sym:hover { text-decoration: underline; }
+@media (max-width: 760px) { .sr-controls { grid-template-columns: minmax(0, 1fr); } }
+@media print { .srx { display: none; } figure[data-widget="stiff-relaxation"] > .sr-fallback { display: table !important; } }

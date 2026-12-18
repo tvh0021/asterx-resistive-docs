@@ -1,0 +1,153 @@
+/* Module map widget (strata and stack forms). Colours come from theme.css / figures.css tokens:
+   blue (--explicit) marks stock AsterX and the explicit stage, magenta (--implicit) marks what
+   resistive mode adds and the implicit stage. */
+figure[data-widget="module-map"] { container-type: inline-size; }
+.mm-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mm { display: grid; gap: 14px; }
+
+/* switches */
+.mm-switches { display: grid; gap: 2px; }
+.mm-swline .key { color: var(--ink); text-decoration: none; }
+.mm-swline a.key:hover { text-decoration: underline; }
+.mm-big { font-size: 17px; padding: 8px 4px 10px; border-bottom: 1px dashed var(--rule-2); margin-bottom: 4px; }
+.mm-big .wk-seg { border: 1.5px solid var(--implicit); border-radius: 999px; padding: 3px; }
+.mm-big .wk-seg button { font-size: 16px; padding: 8px 15px; border-radius: 999px; min-height: 36px; }
+.mm-big .wk-seg button[aria-pressed="true"] { background: var(--implicit); color: var(--paper); }
+
+/* strata: top block */
+.mm-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.mm-legend { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); }
+.mm-sw-changed { border: 1.5px solid var(--explicit) !important; background: var(--explicit-tint) !important; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--implicit); }
+.mm-sw-col { display: inline-block; width: 16px; height: 0; border-top: 3px solid var(--ui); }
+.mm-sw-col.explicit { border-color: var(--explicit); }
+.mm-sw-col.implicit { border-color: var(--implicit); }
+.mm-gkey span { gap: 4px; }
+.mm-sum { margin: 0; }
+.mm-diff { margin: -8px 0 0; color: var(--ink); font-size: 13.5px; }
+.mm-diff:empty { display: none; }
+
+/* glyphs */
+.mm-glyph { flex: none; overflow: visible; }
+.mm-glyph .g-line { fill: none; stroke: var(--ink-3); stroke-width: 1.1; stroke-linejoin: round; }
+.mm-glyph .g-mark { fill: var(--ink); }
+.mm-glyph .g-fill { fill: var(--ink-2); opacity: .55; }
+.mm-glyph .g-edge { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+
+/* strata grid */
+.mm-grid { --mm-lw: 11.5rem; border: 1px solid var(--rule-2); border-radius: 14px; overflow: hidden; background: var(--paper); }
+.mm-row { display: grid; grid-template-columns: var(--mm-lw) repeat(var(--mm-n), minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.mm-row:first-child { border-top: 0; }
+.mm-head { background: var(--paper-2); position: sticky; top: 0; z-index: 1; }
+.mm-corner { padding: 10px 12px; font: 500 12px/1.3 var(--sans); color: var(--ink-3); align-self: end; }
+.mm-stage { font: 600 12.5px/1.25 var(--sans); color: var(--ink); text-align: left; background: transparent; border: 0; border-left: 1px solid var(--rule); border-top: 3px solid transparent;
+  padding: 9px 8px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; min-width: 0; }
+.mm-stage:hover { background: var(--paper-3); }
+.mm-stage[aria-pressed="true"] { background: var(--paper); box-shadow: inset 0 -2px 0 var(--ink); }
+.mm-stage.s-explicit { border-top-color: var(--explicit); }
+.mm-stage.s-implicit { border-top-color: var(--implicit); }
+.mm-rep { font: 500 11px/1.2 var(--sans); color: var(--ink-3); }
+.mm-layer.is-stock { background: color-mix(in srgb, var(--explicit-tint) 45%, var(--paper)); }
+.mm-layer.is-stock .mm-lhead { box-shadow: inset 3px 0 0 var(--explicit); }
+.mm-layer.is-added .mm-lhead { box-shadow: inset 3px 0 0 var(--implicit); }
+.mm-lhead { padding: 10px 12px 12px 15px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.mm-ltitle { font: 600 14px/1.3 var(--sans); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.mm-ltitle:hover, .mm-ltitle[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.mm-lmeta { font-size: 12px; color: var(--ink-3); }
+.mm-vars { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
+.mm-cell { border-left: 1px solid var(--rule); padding: 8px 4px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mm-group { font-size: 10.5px; letter-spacing: -.01em; color: var(--ink-3); line-height: 1.35; overflow-wrap: anywhere; word-break: normal; }
+
+.mm-item { font: 500 12.5px/1.25 var(--mono); color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
+.mm-var { display: flex; align-items: flex-start; gap: 6px; background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 5px; flex-wrap: wrap; width: 100%; }
+/* a name that does not fit beside its chip keeps the row; the chip goes below */
+.mm-var .mm-nm { flex: 1 1 auto; min-width: 0; max-width: calc(100% - 21px); padding-top: 1px; }
+.mm-var .mm-chip { margin-left: 21px; }
+.mm-var:hover { background: var(--paper-2); border-color: var(--rule-2); }
+.mm-rt { display: flex; flex-direction: column; gap: 2px; padding: 6px 4px 6px 8px; border-radius: 7px; background: var(--paper); border: 1px solid var(--rule-2); position: relative; }
+.mm-rt::before { content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 2px; background: var(--ui); }
+.mm-rt.is-stock { border-color: var(--explicit); }
+.mm-rt.is-stock::before { background: var(--explicit); }
+.mm-rt.is-added { background: var(--implicit-tint); border-color: color-mix(in srgb, var(--implicit) 55%, var(--paper)); }
+.mm-rt.is-added::before { background: var(--implicit); }
+.mm-rt.st-changed { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--implicit); }
+.mm-rt.st-replaced { opacity: .62; border-style: dashed; background: transparent; }
+.mm-rt.st-replaced .mm-nm { text-decoration: line-through; }
+.mm-rt:hover { border-color: var(--ink-2); }
+.mm-item[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mm-pre { font-size: 10.5px; color: var(--ink-3); overflow-wrap: normal; }
+.mm-rt .mm-nm { font-size: 11px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.mm-nm { overflow-wrap: normal; word-break: normal; }
+.mm-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.mm-chip { font: 600 10.5px/1 var(--sans); padding: 3px 5px; border-radius: 999px; border: 1px solid var(--ui); color: var(--ink-2); background: var(--paper); white-space: nowrap; }
+.mm-chip.c-changed, .mm-chip.c-mod { border-color: var(--implicit); color: var(--implicit); }
+.mm-chip.c-trace { border-color: var(--ink); color: var(--paper); background: var(--ink); }
+.mm-chip.c-opt { border-style: dashed; color: var(--ink-3); }
+/* an item that runs or is stored only with a setting the map has no switch for */
+.mm-item.is-optional { border-style: dashed; }
+.wk-sw.mm-sw-opt { background: transparent; border: 1.5px dashed var(--ink-3); }
+.mm-item.tr-w, .mm-item.tr-rw { box-shadow: 0 0 0 2px var(--ink); }
+.mm-item.tr-r { box-shadow: 0 0 0 1.5px var(--ink-3); }
+.mm-item.tr-sel { box-shadow: 0 0 0 2.5px var(--ink); }
+.mm-var.tr-w, .mm-var.tr-rw, .mm-var.tr-r, .mm-var.tr-sel { background: var(--paper); }
+
+/* details panel: opens below the row it belongs to, never over the map */
+.mm-panel { margin: 0; border-radius: 0; border-width: 1px 0; border-color: var(--ink); box-shadow: none; background: var(--paper); display: grid; gap: 6px; padding: 16px 18px; }
+.mm-ph { font: 600 16px/1.3 var(--mono); outline-offset: 4px; }
+.mm-ph:focus { outline: none; }
+.mm-ph:focus-visible { outline: 2px solid var(--focus); }
+.mm-pbody { max-width: 52rem; }
+.mm-pbody dl { grid-template-columns: 9rem minmax(0, 1fr); }
+.mm-pbody dd { overflow-wrap: normal; }
+.mm-change { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.mm-tex { font-size: 15px; }
+.mm-bin { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; margin-bottom: 3px; }
+.mm-cond { color: var(--ink-3); font-size: 12px; }
+.mm-fsum { flex-basis: 100%; color: var(--ink-3); font-size: 12.5px; }
+.mm-go { font: 500 12.5px/1.2 var(--mono); color: var(--explicit); background: none; border: 1px solid var(--rule-2); border-radius: 6px; padding: 3px 6px; margin: 0 2px 3px 0; cursor: pointer; text-align: left; }
+.mm-go:hover { border-color: var(--explicit); background: var(--explicit-tint); }
+.mm-pfoot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 6px; }
+.mm-ref { font: 500 14px/1 var(--sans); }
+.mm-ref::after { content: " \2192"; }
+.mm-notes { margin: 0; padding-left: 1.1em; font-size: 13px; color: var(--ink-2); display: grid; gap: 2px; }
+.mm-hint { margin: 0; font-size: 13px; color: var(--ink-3); }
+
+/* narrow figure: each layer becomes a card, stages become labels */
+@container (max-width: 760px) {
+  .mm-top { grid-template-columns: minmax(0, 1fr); }
+  .mm-grid { border: 0; border-radius: 0; overflow: visible; background: transparent; display: grid; gap: 10px; }
+  .mm-row { display: block; border: 1px solid var(--rule-2); border-radius: 12px; overflow: hidden; }
+  .mm-row:first-child { border-top: 1px solid var(--rule-2); }
+  .mm-row.mm-head { display: none; }
+  .mm-cell { border-left: 0; border-top: 1px solid var(--rule); padding: 8px 12px 10px; }
+  .mm-cell.is-empty { display: none; }
+  .mm-cell::before { content: attr(data-stage); font: 600 11.5px/1.2 var(--sans); color: var(--ink-3); letter-spacing: .03em; }
+  .mm-vars { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  .mm-panel { border: 1.5px solid var(--ink); border-radius: 12px; }
+  .mm-pbody dl { grid-template-columns: minmax(0, 1fr); }
+  .mm-pbody dt { margin-top: 6px; }
+}
+
+/* stack (home) */
+.mm-stack-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.mm-stack-left { display: grid; gap: 12px; align-content: start; }
+.mm-stack-left .mm-diff { margin: 0; }
+.mm-more { justify-self: start; text-decoration: none; display: inline-flex; align-items: center; }
+.mm-more::after { content: " \2192"; white-space: pre; }
+.mm-stack-art { min-width: 0; }
+.mm-iso { width: 100%; height: auto; max-height: 340px; display: block; overflow: visible; }
+.mm-slab { transition: transform .45s cubic-bezier(.3, .7, .2, 1), opacity .3s; }
+.mm-slab path { stroke-width: 1.2; stroke-linejoin: round; }
+.mm-slab.is-stock .f-top { fill: var(--explicit-tint); stroke: var(--explicit); }
+.mm-slab.is-stock .f-front, .mm-slab.is-stock .f-side { fill: color-mix(in srgb, var(--explicit) 22%, var(--paper)); stroke: var(--explicit); }
+.mm-slab.is-added .f-top { fill: var(--implicit-tint); stroke: var(--implicit); }
+.mm-slab.is-added .f-front, .mm-slab.is-added .f-side { fill: color-mix(in srgb, var(--implicit) 25%, var(--paper)); stroke: var(--implicit); }
+.mm-slab.is-new .f-top { fill: color-mix(in srgb, var(--implicit) 45%, var(--paper)); }
+.mm-slab .f-lead { stroke: var(--ink-3); fill: none; stroke-width: 1; }
+.mm-slab .f-label { font: 500 13.5px var(--sans); fill: var(--ink-2); }
+.mm-slab.is-new .f-label { fill: var(--ink); font-weight: 650; }
+@container (max-width: 640px) {
+  .mm-stack-body { grid-template-columns: minmax(0, 1fr); }
+  .mm-iso { max-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .mm-slab { transition: none; } }
+@media print { .mm { display: none; } figure[data-widget="module-map"] > .mm-fallback { display: block !important; } }

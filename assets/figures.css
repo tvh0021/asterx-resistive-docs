@@ -1,0 +1,25 @@
+/* Figure classes. Contract: docs/src/figures/README.md. Colours come from the theme tokens. */
+svg.fig { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; overflow: visible; }
+svg.fig text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+svg.fig .f-label { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+svg.fig .f-small { font-family: var(--sans); font-size: 12px; fill: var(--ink-3); }
+svg.fig .f-head { font-family: var(--sans); font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; fill: var(--ink-2); }
+svg.fig .f-code { font-family: var(--mono); font-size: 12.5px; fill: var(--ink); }
+svg.fig .f-math { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--ink); }
+svg.fig .f-on-explicit { fill: var(--explicit); }
+svg.fig .f-on-implicit { fill: var(--implicit); }
+
+svg.fig .f-box { fill: var(--paper-2); stroke: var(--rule-2); stroke-width: 1; }
+svg.fig .f-box-explicit { fill: var(--explicit-tint); stroke: var(--explicit); stroke-width: 1.25; }
+svg.fig .f-box-implicit { fill: var(--implicit-tint); stroke: var(--implicit); stroke-width: 1.25; }
+svg.fig .f-box-ghost { fill: none; stroke: var(--rule-2); stroke-width: 1; stroke-dasharray: 4 4; }
+svg.fig .f-line { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+svg.fig .f-line-explicit { fill: none; stroke: var(--explicit); stroke-width: 1.5; }
+svg.fig .f-line-implicit { fill: none; stroke: var(--implicit); stroke-width: 1.5; }
+svg.fig .f-line-dash { stroke-dasharray: 5 4; }
+svg.fig .f-line-dot { stroke-dasharray: 0.1 4.2; stroke-linecap: round; stroke-width: 2.2; }
+svg.fig .f-fill-ink { fill: var(--ink-2); stroke: none; }
+svg.fig .f-fill-explicit { fill: var(--explicit); stroke: none; }
+svg.fig .f-fill-implicit { fill: var(--implicit); stroke: none; }
+svg.fig .f-grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+svg.fig .f-hole { fill: #000; stroke: none; }

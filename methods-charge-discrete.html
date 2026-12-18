@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discretising the charge equation | AsterX resistive mode</title>
+<meta name="description" content="The discrete divergence that sets the charge in derived mode, the face currents and stage updates of the evolved charge, the cleaning scalar&#x27;s discrete sources, and the low-order face mask.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-charge-discrete">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp" open><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete" aria-current="page">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Discretising the charge equation <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The discrete divergence that sets the charge in derived mode, the face currents and stage updates of the evolved charge, the cleaning scalar&#x27;s discrete sources, and the low-order face mask.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#charge-face-values">Face operator</a></li><li class="toc-2"><a href="#charge-derived">Derived mode</a></li><li class="toc-2"><a href="#charge-evolved">Evolved mode</a></li><li class="toc-3"><a href="#charge-stiff">Stiff part</a></li><li class="toc-3"><a href="#charge-initial">Initial charge</a></li><li class="toc-2"><a href="#charge-low-order">Mask</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">Every discrete charge in a resistive run comes from one operator, the discrete divergence $D^c_k$ of centred face values. In the derived mode, the default, the charge is $D^c_k$ applied to the densitized electric field and is recomputed wherever a source needs it. In the evolved mode, the charge is a conserved variable whose explicit part moves with the HLL charge flux and whose stiff part leaves through the same $D^c_k$ that the electric-field update uses, so the discrete Gauss constraint is not changed by the implicit stages. A face uses four cells at fourth order and drops to two where a mask says so.</p>
+
+<ul class="glance">
+<li>Mode: <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a>, <code>derived</code> (default) or <code>evolved</code>; it cannot be changed during a run.</li>
+<li>Face value: two cells, $\tfrac12(X_{I-1}+X_I)$, or with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> four cells, $\tfrac1{12}(-X_{I-2}+7X_{I-1}+7X_I-X_{I+1})$, unless the face is masked.</li>
+<li>Evolved stiff part: stage currents on faces, <a class="ref ref-eq" href="methods-charge-discrete.html#eq-charge-stage-flux">Eq. (42)</a>, restricted across refinement boundaries with the fluid fluxes.</li>
+<li>Mask: shock flag on either cell, or the optional electric-jump sensor (<a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a>, default no).</li>
+</ul>
+
+<figure class="figure" id="fig-methods-charge-discrete-stencil"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" class="fig" role="img" aria-labelledby="methods-charge-discrete-stencil-t methods-charge-discrete-stencil-d">
+  <title id="methods-charge-discrete-stencil-t">Centred face value stencil for discrete charge</title>
+  <desc id="methods-charge-discrete-stencil-d">Two horizontal rows of four cells labelled I minus 2 through I plus 1 show how the centred face value at I minus one-half is formed. In the fourth-order row, four arrows from all four cell centres feed the face with weights minus 1/12, 7/12, 7/12 and minus 1/12. In the masked-face row below, the face is highlighted and only cells I minus 1 and I feed it with weights 1/2 and 1/2. A panel on the right lists the three conditions that set the face mask to 1.</desc>
+
+  
+  <text x="24" y="24" class="f-head" text-anchor="start">Fourth order</text>
+  <text x="216" y="42" class="f-math" text-anchor="middle">X&#x0304;&#x2009;<tspan baseline-shift="super" font-size="10">k</tspan> <tspan class="f-small">at</tspan> I − 1/2</text>
+
+  
+  <rect x="24" y="88" width="96" height="62" class="f-box"/>
+  <rect x="120" y="88" width="96" height="62" class="f-box"/>
+  <rect x="216" y="88" width="96" height="62" class="f-box"/>
+  <rect x="312" y="88" width="96" height="62" class="f-box"/>
+
+  
+  <rect x="214" y="78" width="4" height="78" rx="1" class="f-fill-ink"/>
+
+  
+  <circle cx="72" cy="118" r="3.5" class="f-fill-ink"/>
+  <circle cx="168" cy="118" r="3.5" class="f-fill-ink"/>
+  <circle cx="264" cy="118" r="3.5" class="f-fill-ink"/>
+  <circle cx="360" cy="118" r="3.5" class="f-fill-ink"/>
+
+  
+  <text x="72" y="139" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I−2</tspan></text>
+  <text x="168" y="139" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I−1</tspan></text>
+  <text x="264" y="139" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I</tspan></text>
+  <text x="360" y="139" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I+1</tspan></text>
+
+  
+  <text x="72" y="168" class="f-small" text-anchor="middle">I − 2</text>
+  <text x="168" y="168" class="f-small" text-anchor="middle">I − 1</text>
+  <text x="264" y="168" class="f-small" text-anchor="middle">I</text>
+  <text x="360" y="168" class="f-small" text-anchor="middle">I + 1</text>
+
+  
+  <path d="M 72,114 Q 144,54 209,94" class="f-line"/>
+  <path class="f-fill-ink" d="M 214,97 L 206.5,96.5 L 210.5,90.5 Z"/>
+  <text x="132" y="68" class="f-small" text-anchor="middle">−1/12</text>
+
+  <line x1="172" y1="118" x2="207" y2="118" class="f-line"/>
+  <path class="f-fill-ink" d="M 213,118 L 206,114.5 L 206,121.5 Z"/>
+  <text x="190" y="110" class="f-small" text-anchor="middle">7/12</text>
+
+  <line x1="260" y1="118" x2="225" y2="118" class="f-line"/>
+  <path class="f-fill-ink" d="M 219,118 L 226,114.5 L 226,121.5 Z"/>
+  <text x="242" y="110" class="f-small" text-anchor="middle">7/12</text>
+
+  <path d="M 360,114 Q 288,54 223,94" class="f-line"/>
+  <path class="f-fill-ink" d="M 218,97 L 221.5,90.5 L 225.5,96.5 Z"/>
+  <text x="300" y="68" class="f-small" text-anchor="middle">−1/12</text>
+
+  
+  <line x1="24" y1="186" x2="416" y2="186" class="f-grid"/>
+
+  
+  <text x="24" y="210" class="f-head" text-anchor="start">Masked face</text>
+
+  
+  <rect x="24" y="242" width="96" height="62" class="f-box"/>
+  <rect x="120" y="242" width="96" height="62" class="f-box"/>
+  <rect x="216" y="242" width="96" height="62" class="f-box"/>
+  <rect x="312" y="242" width="96" height="62" class="f-box"/>
+
+  
+  <rect x="208" y="232" width="16" height="82" rx="3" class="f-box-implicit"/>
+  <rect x="214" y="236" width="4" height="74" rx="1" class="f-fill-implicit"/>
+
+  
+  <circle cx="72" cy="272" r="3.5" class="f-fill-ink"/>
+  <circle cx="168" cy="272" r="3.5" class="f-fill-ink"/>
+  <circle cx="264" cy="272" r="3.5" class="f-fill-ink"/>
+  <circle cx="360" cy="272" r="3.5" class="f-fill-ink"/>
+
+  
+  <text x="72" y="293" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I−2</tspan></text>
+  <text x="168" y="293" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I−1</tspan></text>
+  <text x="264" y="293" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I</tspan></text>
+  <text x="360" y="293" class="f-math" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">I+1</tspan></text>
+
+  
+  <text x="72" y="322" class="f-small" text-anchor="middle">I − 2</text>
+  <text x="168" y="322" class="f-small" text-anchor="middle">I − 1</text>
+  <text x="264" y="322" class="f-small" text-anchor="middle">I</text>
+  <text x="360" y="322" class="f-small" text-anchor="middle">I + 1</text>
+
+  
+  <line x1="172" y1="272" x2="205" y2="272" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 211,272 L 204,268.5 L 204,275.5 Z"/>
+  <text x="190" y="263" class="f-small f-on-implicit" text-anchor="middle">1/2</text>
+
+  <line x1="260" y1="272" x2="227" y2="272" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 221,272 L 228,268.5 L 228,275.5 Z"/>
+  <text x="242" y="263" class="f-small f-on-implicit" text-anchor="middle">1/2</text>
+
+  
+  <rect x="440" y="40" width="260" height="278" rx="6" class="f-box-implicit"/>
+  <text x="458" y="68" class="f-head f-on-implicit" text-anchor="start">Mask = 1 when</text>
+
+  <rect x="456" y="88" width="228" height="54" rx="4" class="f-box"/>
+  <text x="470" y="110" class="f-label" text-anchor="start"><tspan class="f-code">LOflag</tspan> &gt; 0</text>
+  <text x="470" y="128" class="f-small" text-anchor="start">in cell I − 1 or I</text>
+
+  <rect x="456" y="156" width="228" height="82" rx="4" class="f-box"/>
+  <text x="470" y="178" class="f-label" text-anchor="start">ejump trigger on and</text>
+  <text x="470" y="198" class="f-math" text-anchor="start">χ<tspan baseline-shift="sub" font-size="10">f</tspan><tspan dx="2"> &gt; 0.25</tspan></text>
+  <text x="470" y="220" class="f-small" text-anchor="start"><tspan class="f-math">χ<tspan baseline-shift="sub" font-size="10">f</tspan></tspan><tspan dx="2"> from the same four cells</tspan></text>
+
+  <rect x="456" y="252" width="228" height="48" rx="4" class="f-box"/>
+  <text x="470" y="281" class="f-label" text-anchor="start">Stencil leaves the local box</text>
+</svg></div><figcaption>The centred face value used by every discrete charge. At fourth order four cells set it; a masked face keeps the two-cell average. The electric-jump sensor reads the same four cells.</figcaption></figure>
+
+<h2 id="charge-face-values">Face operator<a class="hlink" href="#charge-face-values" aria-label="Link to this heading">#</a></h2>
+<p>For a cell vector $X^k$, the centred face value $\bar X^k$ on the face $I-\tfrac12$ between cells $I-\mathbf e_k$ and $I$ and the divergence are</p>
+<div class="eq" id="eq-charge-face"><div class="eq-body">$$
+\begin{gathered}
+\bar X^k_{I-\frac12}=\begin{cases}
+\tfrac12\left(X^k_{I-\mathbf e_k}+X^k_I\right) & \text{second order, or mask set,}\\[2pt]
+\tfrac1{12}\left(-X^k_{I-2\mathbf e_k}+7X^k_{I-\mathbf e_k}+7X^k_I-X^k_{I+\mathbf e_k}\right) & \texttt{use_ho_fv}\text{, mask clear,}
+\end{cases}\\[6pt]
+D^c_kX^k\big|_I=\sum_k\frac{\bar X^k_{I+\frac12}-\bar X^k_{I-\frac12}}{\Delta x^k}.
+\end{gathered}
+$$</div><span class="eqno">(38)</span></div>
+<p>The mask is <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qface_low_x" title="Mask of x faces (face-centred) where the charge uses low order, set on shock faces and on large E jumps."><code>Qface_low_x</code></a> and its $y$ and $z$ counterparts, stored on faces. Without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> the mask is not set and only the two-cell value is used.</p>
+
+<h2 id="charge-derived">Derived mode<a class="hlink" href="#charge-derived" aria-label="Link to this heading">#</a></h2>
+<p>The charge is not stored. Wherever the electric-field source of <a class="ref ref-eq" href="methods-maxwell.html#eq-ampere">Eq. (4)</a> is evaluated, the cell charge is</p>
+<div class="eq" id="eq-charge-derived-discrete"><div class="eq-body">$$
+\tilde q_I=D^c_k\tilde E^k\big|_I ,
+$$</div><span class="eqno">(39)</span></div>
+<p>with <a class="ref ref-sym" href="ref-notation.html#sym-Etilde" title="densitized electric field: The code evolves the electric field times the volume factor at cell centres.">$\tilde E^i$</a> from <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a>. At second order this is the central difference $\sum_k(\tilde E^k_{I+\mathbf e_k}-\tilde E^k_{I-\mathbf e_k})/(2\Delta x^k)$. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> the operand is the point value <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a> and the faces are masked fourth order; the source is then evaluated at the cell and its six neighbours and averaged as on <a class="ref ref-page" href="methods-fourth-order.html">Fourth-order finite-volume option</a>. This $\tilde q$ enters the electric source $-\alpha\tilde q\,v^i-\tilde E^k\partial_k\beta^i$; the implicit stage does not read the charge.</p>
+
+<h2 id="charge-evolved">Evolved mode<a class="hlink" href="#charge-evolved" aria-label="Link to this heading">#</a></h2>
+<p>The densitized charge <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a> (<a class="ref ref-sym" href="ref-notation.html#sym-qtilde" title="densitized charge: This is the Eulerian charge density times the volume factor.">$\tilde q$</a>) and cleaning scalar <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a> (<a class="ref ref-sym" href="ref-notation.html#sym-PsiE" title="densitized cleaning scalar: The code evolves the electric cleaning scalar times the volume factor.">$\Psi_E$</a>) are evolved. Their explicit right-hand sides are</p>
+<div class="eq" id="eq-charge-explicit"><div class="eq-body">$$
+\begin{gathered}
+\partial_t\tilde q\big|_{\rm ex}=-\mathcal D_k\hat F^k_q,\qquad
+\partial_t\Psi_E\big|_{\rm ex}=\bar S_{\Psi_E}-\mathcal D_k\hat F^k_{\Psi_E},\\
+S_{\Psi_E}=\alpha\tilde q+\tilde E^k\partial_k\alpha-\alpha\left(\gamma^{ij}K_{ij}+\kappa_E\right)\Psi_E,
+\end{gathered}
+$$</div><span class="eqno">(40)</span></div>
+<p>with the HLL face fluxes $\hat F^k_q$ (<a class="ref ref-symname" href="ref-notation.html#sym-Qflux" title="explicit charge flux: The explicit charge equation transports densitized charge with the coordinate velocity.">explicit charge flux</a>) and $\hat F^k_{\Psi_E}$ (<a class="ref ref-symname" href="ref-notation.html#sym-Psiflux" title="cleaning flux: The normal electric field and the shift determine the scalar flux.">cleaning flux</a>) of <a class="ref ref-eq" href="methods-riemann.html#eq-riemann-physical">Eq. (28)</a>, $\kappa_E$ from <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a> (default 1.0), $\partial_k\alpha$ the second-order vertex-to-cell difference (fourth order with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>), and $K_{ij}$ the eight-vertex average. $\mathcal D_k$ is the flux difference that every evolved variable uses. Without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> it is the midpoint difference of order <a class="ref ref-param" href="ref-parameters.html#param-AsterX-hydro_correction_order" title="Order of accuracy for higher order corrections to hydrodynamic fluxes"><code>hydro_<wbr>correction_<wbr>order</code></a>: at the default 2 the two-face difference $\sum_k\big(\hat F^k|_{I+\frac12}-\hat F^k|_{I-\frac12}\big)/\Delta x^k$, and a wider stencil along $k$ at 4 or 6. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> it is the corrected difference of <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-flux">Eq. (47)</a>. $\bar S_{\Psi_E}$ is the point source $S_{\Psi_E}$ at second order and its cell average <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-source">Eq. (48)</a> with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>.</p>
+<p>The cleaning scalar adds a term to the electric-field source that compensates the divergence of the face metric in the flux $\alpha\gamma^{ki}\Psi_E$. With the face row $M_f^{ki}=\alpha_f\sqrt{\gamma_f}\,\gamma_f^{ki}$ (<a class="ref ref-symname" href="ref-notation.html#sym-face-metric" title="face metric factor: The cleaning flux uses the lapse times the volume factor times a row of the inverse metric.">face metric factor</a>) from the four-vertex face average,</p>
+<div class="eq" id="eq-charge-glm-source"><div class="eq-body">$$
+S^i_{E,\rm glm}=\psi_{E,I}\sum_k\frac{\tilde M_f^{ki}\big|_{I+\frac12}-\tilde M_f^{ki}\big|_{I-\frac12}}{\Delta x^k},\qquad
+\tilde M_f^{ki}=M_f^{ki}+\frac{\theta_f}{24}\,L_{\perp k}M_f^{ki},
+$$</div><span class="eqno">(41)</span></div>
+<p>where $\psi_{E,I}=\Psi_{E,I}/\sqrt{\gamma_I}$, $L_{\perp k}$ is the sum of the two transverse second differences of $M_f$ over neighbouring faces, and $\theta_f=1$ only with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> and no <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> on either cell of the face. At second order $\tilde M_f=M_f$. The term multiplies the two-face difference of the face-metric row by the cell value of $\psi_E$. For constant $\psi_E$ it cancels the metric-only part of the flux divergence when the electric flux uses the matching two-face difference, which the orders 4 and 6 of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-hydro_correction_order" title="Order of accuracy for higher order corrections to hydrodynamic fluxes"><code>hydro_<wbr>correction_<wbr>order</code></a> do not.</p>
+
+<h3 id="charge-stiff">Stiff part<a class="hlink" href="#charge-stiff" aria-label="Link to this heading">#</a></h3>
+<p>The charge has a stiff part because the conduction current carries charge. The implicit stages remove a current from <a class="ref ref-sym" href="ref-notation.html#sym-Etilde" title="densitized electric field: The code evolves the electric field times the volume factor at cell centres.">$\tilde E^i$</a>, and the charge takes the divergence of the same current through $D^c_k$ with the current mask:</p>
+<div class="eq" id="eq-charge-stage-flux"><div class="eq-body">$$
+\mathcal J^k_{\rm c}=\bar X^k,\qquad
+\begin{cases}
+X^k=R^k_{E},\quad \partial_t\tilde q\big|_{\rm im}=+D^c_k\mathcal J^k_{\rm c} & \text{zero-diagonal stage,}\\[2pt]
+X^k=-\Delta\tilde E^k/h,\quad \tilde q\leftarrow\tilde q-h\,D^c_k\mathcal J^k_{\rm c} & \text{diagonal stage,}
+\end{cases}
+$$</div><span class="eqno">(42)</span></div>
+<p>where $R_E$ is the electric component of the implicit source <a class="ref ref-eq" href="methods-imex.html#eq-imex-split">Eq. (16)</a> as the stage stored it, $\Delta\tilde E^k=\tilde E^k-\tilde E^k_*$ is the increment the stage applied to the evolved field (<a class="ref ref-eq" href="methods-implicit-stage.html#eq-implicit-write">Eq. (24)</a>), and $h$ is the stage length. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> both are the masked cell averages $\mathcal A$ of the point values (<a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-average">Eq. (45)</a>). A cell whose stage solve failed contributes no point increment. Its $X$ is zero at second order and can be non-zero through the average at fourth order, and in either case its charge changes with the divergence of the neighbouring face currents. The cleaning scalar has no stiff part; its implicit right-hand side is zero. The integrator combines the explicit and implicit right-hand sides with the tableau weights of <a class="ref ref-eq" href="methods-imex.html#eq-imex-stage">Eq. (17)</a>, as for every other variable.</p>
+<p>Before the face values are formed, the cell vector $X$ is synchronized, ghost cells left unfilled by a face with no symmetry or boundary condition are refilled, and outer ghost cells are set: at a reflection face the mirror cell with sign $-1$ for the normal component, at any other non-periodic face the nearest interior cell. Periodic ghosts keep their synchronized image. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-restrict_fluxes" title="Restricts the face fluxes from fine to coarse levels at every RHS stage when subcycling is off. The description in the code calls CarpetX::do_reflux off by default; at the pinned commit its default is yes."><code>restrict_fluxes</code></a> (default yes) and no subcycling, the face currents <a class="ref ref-var" href="ref-variables.html#var-AsterX-Jflux_x" title="Stage current flux through x faces (face-centred), built for the implicit charge update and restricted across levels."><code>Jflux_x</code></a> are restricted from fine to coarse before the divergence (<a class="ref ref-page" href="methods-amr.html">Mesh refinement</a>).</p>
+
+<h3 id="charge-initial">Initial charge<a class="hlink" href="#charge-initial" aria-label="Link to this heading">#</a></h3>
+<p><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_InitChargeGLM" title="Sets the evolved charge to the discrete divergence of E and zeroes the GLM scalar, at the start of an evolved-charge run."><code>AsterX_<wbr>Resistive_<wbr>InitChargeGLM</code></a> sets $\tilde q=D^c_k\tilde E^k$ on the interior from the initial <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a>, after the same outer-ghost treatment, and sets $\Psi_E=0$ everywhere. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> it uses the fourth-order faces with no mask. At second order the evolved charge therefore starts equal to the derived charge of the initial field. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> the two differ: initialisation takes the divergence of the cell averages with unmasked faces, and the derived-mode source takes it of the point values with the stage mask.</p>
+<p>Before the fluxes are built, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PrepareChargeFlux" title="Divides the charge and Psi_E by sqrt(gamma) into cell-centred scratch everywhere, before AsterX_Resistive_Fluxes builds their face fluxes."><code>AsterX_<wbr>Resistive_<wbr>PrepareChargeFlux</code></a> stores the undensitized cell values $q=\tilde q/\sqrt\gamma$ and $\psi_E=\Psi_E/\sqrt\gamma$ (point values with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>) for the reconstruction of <a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a>.</p>
+
+<h2 id="charge-low-order">Mask<a class="hlink" href="#charge-low-order" aria-label="Link to this heading">#</a></h2>
+<p>With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetQfaceLow" title="Sets the low-order charge face mask on shock faces and on faces with a large E jump, with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetQfaceLow</code></a> sets the mask after each point-value solve. The mask of a face is one when $I_k-2&lt;0$ or $I_k+1&gt;n_k-2$, with $n_k$ the local grid extent, so that the four cells of the stencil and their metric vertices lie inside the local box; when <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> is positive in either cell; or when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a> is yes and the sensor exceeds <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_threshold" title="Threshold of the E-jump sensor; faces where the sensor exceeds it take low-order charge. Must be positive."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>threshold</code></a> (default 0.25, strict inequality). The sensor reads the point values $X_r=\tilde E_{\rm pv}/\sqrt\gamma$ in cells $I-2,\dots,I+1$ and the face metric:</p>
+<div class="eq" id="eq-charge-sensor"><div class="eq-body">$$
+\chi_f=\frac{\left|X_{I+1}-3X_I+3X_{I-1}-X_{I-2}\right|_f}{4N_f},\qquad
+N_f=\max_r\left|X_r\right|_f,\qquad
+\left|z\right|_f=\sqrt{\gamma_{ij,f}\,z^iz^j},
+$$</div><span class="eqno">(43)</span></div>
+<p>with $\chi_f=0$ when $N_f=0$. The norms are computed on $z/\max_i|z^i|$ and rescaled, so they neither overflow nor underflow. The same mask serves the derived charge, the stiff currents and the explicit source of the electric field within one stage.</p>
+
+<aside class="note"><p class="callout-title">Note</p><p>The derived and evolved modes differ in what carries the charge between evaluations, not in the face operator. Both use <a class="ref ref-eq" href="methods-charge-discrete.html#eq-charge-face">Eq. (38)</a> with the same mask during a stage. With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> the derived mode applies it to the point values of the field, and the initial evolved charge comes from the cell averages with no mask.</p></aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_mode" title="How the charge density in the explicit E source is obtained: derived computes Q from the divergence of E at each evaluation; evolved carries Q and the GLM scalar as state variables."><code>resistive_<wbr>charge_<wbr>mode</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_glm_kappa" title="GLM damping rate of Psi_E; zero removes this term but curvature damping still acts, and larger values tighten the evolved-charge step bound."><code>resistive_<wbr>glm_<wbr>kappa</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_trigger" title="Turns on low-order charge faces where the E-jump sensor exceeds the threshold, in addition to shock faces."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>trigger</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_charge_ejump_threshold" title="Threshold of the E-jump sensor; faces where the sensor exceeds it take low-order charge. Must be positive."><code>resistive_<wbr>charge_<wbr>ejump_<wbr>threshold</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-restrict_fluxes" title="Restricts the face fluxes from fine to coarse levels at every RHS stage when subcycling is off. The description in the code calls CarpetX::do_reflux off by default; at the pinned commit its default is yes."><code>restrict_fluxes</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qface_low_x" title="Mask of x faces (face-centred) where the charge uses low order, set on shock faces and on large E jumps."><code>Qface_low_x</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Jflux_x" title="Stage current flux through x faces (face-centred), built for the implicit charge update and restricted across levels."><code>Jflux_x</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qflux_x" title="Charge flux through x faces (face-centred), the x part of the flux divergence that drives the evolved charge."><code>Qflux_x</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-PsiEflux_x" title="GLM scalar flux through x faces (face-centred), built by the resistive fluxes for the Psi_E update."><code>PsiEflux_x</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_InitChargeGLM" title="Sets the evolved charge to the discrete divergence of E and zeroes the GLM scalar, at the start of an evolved-charge run."><code>AsterX_<wbr>Resistive_<wbr>InitChargeGLM</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetQfaceLow" title="Sets the low-order charge face mask on shock faces and on faces with a large E jump, with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetQfaceLow</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_BuildStage0RFlux" title="Builds the face fluxes of the stiff charge RHS at the first stage of the IMEX42L step."><code>AsterX_<wbr>Resistive_<wbr>BuildStage0RFlux</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_WriteStage0RQ" title="Writes the first-stage stiff RHS of the conserved charge from the charge flux; the GLM scalar gets none."><code>AsterX_<wbr>Resistive_<wbr>WriteStage0RQ</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_BuildImplicitJFlux" title="Builds the face fluxes of the stage current for the implicit charge update."><code>AsterX_<wbr>Resistive_<wbr>BuildImplicitJFlux</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_UpdateQconsImplicit" title="Updates the conserved charge at each implicit stage by subtracting the charge-flux divergence times the stage step."><code>AsterX_<wbr>Resistive_<wbr>UpdateQconsImplicit</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PrepareChargeFlux" title="Divides the charge and Psi_E by sqrt(gamma) into cell-centred scratch everywhere, before AsterX_Resistive_Fluxes builds their face fluxes."><code>AsterX_<wbr>Resistive_<wbr>PrepareChargeFlux</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-dc_face_2nd" title="Returns the second-order face value of a densitized vector component, the mean of two neighboring values"><code>dc_face_2nd</code></a> <span class="where-line">resistive_charge.hxx lines 15&ndash;18</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-dc_face_4th" title="Returns the fourth-order face value of a densitized vector component from four neighboring values"><code>dc_face_4th</code></a> <span class="where-line">resistive_charge.hxx lines 21&ndash;24</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-dc_face_masked" title="Returns the second-order face value where a face is flagged low order, and the fourth-order value elsewhere"><code>dc_face_masked</code></a> <span class="where-line">resistive_charge.hxx lines 27&ndash;31</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-face_norm" title="Returns the norm of a vector under a face metric, rescaling internally by the largest component to avoid overflow"><code>face_norm</code></a> <span class="where-line">resistive_charge.hxx lines 35&ndash;45</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-ejump_sensor" title="Returns the face-metric norm of the third difference of the electric field across a face, divided by four times the largest norm on the four-point stencil"><code>ejump_sensor</code></a> <span class="where-line">resistive_charge.hxx lines 52&ndash;63</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-ejump_trigger" title="Returns true where a face is a shock face, or where the jump trigger is enabled and the electric-jump sensor exceeds its threshold"><code>ejump_trigger</code></a> <span class="where-line">resistive_charge.hxx lines 68&ndash;75</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-explicit_source_E" title="Returns the explicit non-GLM source of the electric field: minus alpha v Qcons, less shift-derivative terms"><code>explicit_source_E</code></a> <span class="where-line">resistive_sources.hxx lines 22&ndash;28</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-explicit_source_psiE" title="Returns the explicit source of the cleaning scalar from charge, lapse gradient and extrinsic curvature"><code>explicit_<wbr>source_<wbr>psiE</code></a> <span class="where-line">resistive_sources.hxx lines 32&ndash;46</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-glm_face_metric" title="Returns the cleaning-flux face metric: lapse times sqrt(gamma) times one row of the inverse metric"><code>glm_face_metric</code></a> <span class="where-line">resistive_sources.hxx lines 49&ndash;54</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-glm_face_metric_ho" title="Returns the face metric row with the fourth-order transverse correction added, or the plain row when off"><code>glm_<wbr>face_<wbr>metric_<wbr>ho</code></a> <span class="where-line">resistive_sources.hxx lines 58&ndash;67</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-glm_geom_source_E" title="Returns the curved-space cleaning source for the electric field, from the cleaning scalar and face metric divergence"><code>glm_geom_source_E</code></a> <span class="where-line">resistive_sources.hxx lines 72&ndash;79</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_charge-hxx.html" title="Charge face helpers: second- and fourth-order face values for the flux-form divergence, the masked variant, and the E-jump sensor and trigger."><code>resistive_<wbr>charge.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_sources-hxx.html" title="Explicit source terms for E and the GLM scalar, the curved-space GLM face-metric helpers, and the HLL split of the E flux."><code>resistive_<wbr>sources.hxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-rhs-cxx" title="Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, and freezing zeroes the E RHS and the evolved charge RHS."><code>rhs.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-edge-emf.html"><span>Previous</span>Edge EMF and constrained transport</a><a class="pager-next" rel="next" href="methods-fourth-order.html"><span>Next</span>Fourth-order finite-volume option</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

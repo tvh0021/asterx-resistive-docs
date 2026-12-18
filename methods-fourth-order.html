@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourth-order finite-volume option | AsterX resistive mode</title>
+<meta name="description" content="The fourth-order option of a resistive run: cell averages and point values, the masked 1/24 corrections of fluxes, sources and the potential update, and how the shock flag lowers the order.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-fourth-order">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp" open><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order" aria-current="page">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Fourth-order finite-volume option <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The fourth-order option of a resistive run: cell averages and point values, the masked 1/24 corrections of fluxes, sources and the potential update, and how the shock flag lowers the order.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#fourth-switch">Switch and refusals</a></li><li class="toc-2"><a href="#fourth-averages">Averages and point values</a></li><li class="toc-2"><a href="#fourth-flux">Flux divergence</a></li><li class="toc-2"><a href="#fourth-sources">Sources</a></li><li class="toc-2"><a href="#fourth-potential">Potential update</a></li><li class="toc-2"><a href="#fourth-shock">Shock flag</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> = yes the evolved variables of a resistive run remain cell averages, and every operator that needs a value at a point or on a face takes a fourth-order correction of $1/24$ times a sum of undivided second differences. The point values of the conserved fluid variables, the electric field and, in the evolved charge mode, the charge and cleaning scalar come from a fixed number of passes of the average-to-point relation. Fluxes are averaged over faces, sources over cells and the edge field over edges, following (<a class="ref ref-cite" href="project-references.html#ref-berta2024" title="A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions">Berta et al. 2024</a>). The shock flag removes the corrections cell by cell or face by face.</p>
+
+<ul class="glance">
+<li>Switch: <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> (default no, not steerable), refused without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a>, with eppm, or with fewer than three ghost zones.</li>
+<li>Point values: <a class="ref ref-param" href="ref-parameters.html#param-AsterX-n_conspv_iters" title="Number of times to iteratively correct cons point value"><code>n_conspv_iters</code></a> passes (default 5) of <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-pass">Eq. (46)</a>, before every recovery.</li>
+<li>Corrections: flux divergence <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-flux">Eq. (47)</a>, sources <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-source">Eq. (48)</a>, potential <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-potential">Eq. (50)</a>, and the implicit increment through $\mathcal A$ of <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-average">Eq. (45)</a>.</li>
+<li>Masks: the cell mask $\Theta$ follows <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> only with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> = yes; the face mask of the flux divergence follows <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> always.</li>
+</ul>
+
+<figure class="figure" id="fig-methods-fourth-order-stencil"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 426" class="fig" role="img" aria-labelledby="methods-fourth-order-stencil-t methods-fourth-order-stencil-d">
+  <title id="methods-fourth-order-stencil-t">Fourth-order point value from cell average in one direction</title>
+  <desc id="methods-fourth-order-stencil-d">Two rows of five cells from I minus 2 to I plus 2 compare the unflagged and flagged average-to-point pass. Horizontal bars show cell averages at heights 1.0, 1.2, 2.0, 1.2 and 1.0. In the top row, curved arrows from cells I minus 1 and I plus 1 and a double arrow from the bar of cell I combine to place the point-value dot of cell I above its bar at 2.0667. In the bottom row, cell I is flagged with shock_pv_fallback = yes, so Theta_I equals 0, the arrows are muted and the dot sits on the bar at 2.0.</desc>
+
+  
+  <text x="20" y="24" class="f-head" text-anchor="start">Point value from average (one pass, one direction)</text>
+
+  
+  
+  <rect x="20" y="40" width="92" height="130" class="f-box"/>
+  <rect x="112" y="40" width="92" height="130" class="f-box"/>
+  <rect x="204" y="40" width="92" height="130" class="f-box"/>
+  <rect x="296" y="40" width="92" height="130" class="f-box"/>
+  <rect x="388" y="40" width="92" height="130" class="f-box"/>
+
+  
+  <line x1="34" y1="140" x2="98" y2="140" class="f-line-explicit"/>
+  <line x1="126" y1="128" x2="190" y2="128" class="f-line-explicit"/>
+  <line x1="218" y1="82" x2="282" y2="82" class="f-line-explicit"/>
+  <line x1="310" y1="128" x2="374" y2="128" class="f-line-explicit"/>
+  <line x1="402" y1="140" x2="466" y2="140" class="f-line-explicit"/>
+
+  
+  <text x="66" y="159" class="f-small" text-anchor="middle">1.0</text>
+  <text x="158" y="159" class="f-small" text-anchor="middle">1.2</text>
+  <text x="250" y="159" class="f-small" text-anchor="middle">2.0</text>
+  <text x="342" y="159" class="f-small" text-anchor="middle">1.2</text>
+  <text x="434" y="159" class="f-small" text-anchor="middle">1.0</text>
+  <text x="44" y="133" class="f-small f-on-explicit" text-anchor="start">⟨X⟩</text>
+
+  
+  <circle cx="66" cy="140" r="3.5" class="f-fill-ink"/>
+  <circle cx="158" cy="128" r="3.5" class="f-fill-ink"/>
+  <circle cx="250" cy="58" r="4" class="f-fill-ink"/>
+  <circle cx="342" cy="128" r="3.5" class="f-fill-ink"/>
+  <circle cx="434" cy="140" r="3.5" class="f-fill-ink"/>
+  <text x="250" y="50" class="f-small" text-anchor="middle">2.0667</text>
+
+  
+  <path d="M 158,123 Q 186,78 238,60" class="f-line"/>
+  <path class="f-fill-ink" d="M 244,58 L 236.5,57 L 239,63.5 Z"/>
+
+  <path d="M 342,123 Q 314,78 262,60" class="f-line"/>
+  <path class="f-fill-ink" d="M 256,58 L 261,63.5 L 263.5,57 Z"/>
+
+  
+  <line x1="247" y1="82" x2="247" y2="68" class="f-line"/>
+  <line x1="253" y1="82" x2="253" y2="68" class="f-line"/>
+  <path class="f-fill-ink" d="M 250,63 L 245.5,70 L 254.5,70 Z"/>
+
+  
+  <text x="66" y="186" class="f-small" text-anchor="middle">I − 2</text>
+  <text x="158" y="186" class="f-small" text-anchor="middle">I − 1</text>
+  <text x="250" y="186" class="f-small" text-anchor="middle">I</text>
+  <text x="342" y="186" class="f-small" text-anchor="middle">I + 1</text>
+  <text x="434" y="186" class="f-small" text-anchor="middle">I + 2</text>
+
+  
+  <rect x="498" y="62" width="204" height="86" rx="5" class="f-box"/>
+  <text x="600" y="88" class="f-small" text-anchor="middle">correction on cell I</text>
+  <text x="600" y="110" class="f-math" text-anchor="middle">−1/24 (X<tspan baseline-shift="sub" font-size="10">I+1</tspan> − 2X<tspan baseline-shift="sub" font-size="10">I</tspan> + X<tspan baseline-shift="sub" font-size="10">I−1</tspan>)</text>
+  <text x="600" y="133" class="f-small" text-anchor="middle">2.0 − (−1.6)/24 = 2.0667</text>
+
+  
+  <line x1="20" y1="202" x2="702" y2="202" class="f-grid"/>
+
+  
+  <text x="20" y="224" class="f-head" text-anchor="start">Flagged cell, <tspan class="f-code">shock_pv_fallback = yes</tspan></text>
+
+  
+  <rect x="20" y="238" width="92" height="130" class="f-box"/>
+  <rect x="112" y="238" width="92" height="130" class="f-box"/>
+  <rect x="204" y="238" width="92" height="130" class="f-box-implicit"/>
+  <rect x="296" y="238" width="92" height="130" class="f-box"/>
+  <rect x="388" y="238" width="92" height="130" class="f-box"/>
+
+  
+  <line x1="34" y1="338" x2="98" y2="338" class="f-line-explicit"/>
+  <line x1="126" y1="326" x2="190" y2="326" class="f-line-explicit"/>
+  <line x1="218" y1="278" x2="282" y2="278" class="f-line-implicit"/>
+  <line x1="310" y1="326" x2="374" y2="326" class="f-line-explicit"/>
+  <line x1="402" y1="338" x2="466" y2="338" class="f-line-explicit"/>
+
+  
+  <path d="M 158,321 Q 186,286 239,278" class="f-box-ghost"/>
+  <path d="M 342,321 Q 314,286 261,278" class="f-box-ghost"/>
+
+  
+  <circle cx="66" cy="338" r="3.5" class="f-fill-ink"/>
+  <circle cx="158" cy="326" r="3.5" class="f-fill-ink"/>
+  <circle cx="250" cy="278" r="4" class="f-fill-implicit"/>
+  <circle cx="342" cy="326" r="3.5" class="f-fill-ink"/>
+  <circle cx="434" cy="338" r="3.5" class="f-fill-ink"/>
+  <text x="250" y="268" class="f-small f-on-implicit" text-anchor="middle">2.0</text>
+
+  
+  <text x="66" y="357" class="f-small" text-anchor="middle">1.0</text>
+  <text x="158" y="357" class="f-small" text-anchor="middle">1.2</text>
+  <text x="250" y="357" class="f-small f-on-implicit" text-anchor="middle">2.0</text>
+  <text x="342" y="357" class="f-small" text-anchor="middle">1.2</text>
+  <text x="434" y="357" class="f-small" text-anchor="middle">1.0</text>
+
+  
+  <text x="66" y="384" class="f-small" text-anchor="middle">I − 2</text>
+  <text x="158" y="384" class="f-small" text-anchor="middle">I − 1</text>
+  <text x="250" y="384" class="f-small f-on-implicit" text-anchor="middle">I</text>
+  <text x="342" y="384" class="f-small" text-anchor="middle">I + 1</text>
+  <text x="434" y="384" class="f-small" text-anchor="middle">I + 2</text>
+
+  
+  <rect x="498" y="266" width="204" height="72" rx="5" class="f-box-implicit"/>
+  <text x="600" y="296" class="f-math f-on-implicit" text-anchor="middle">Θ<tspan baseline-shift="sub" font-size="10">I</tspan> = 0</text>
+  <text x="600" y="320" class="f-small f-on-implicit" text-anchor="middle">average kept as point value</text>
+
+  
+  <text x="360" y="412" class="f-label" text-anchor="middle">The code sums the same term over the three directions.</text>
+</svg></div><figcaption>The average-to-point relation in one direction for one pass. A cell whose mask is zero keeps its average as its point value. The code adds the corresponding terms of the other two directions.</figcaption></figure>
+
+<h2 id="fourth-switch">Switch and refusals<a class="hlink" href="#fourth-switch" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> defaults to no and cannot be steered. At parameter check a resistive run stops with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a> when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> is no, <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a> when <code>reconstruction_<wbr>method</code> (ReconX) is eppm, and <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a> with fewer than three ghost zones; it stops with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a> when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> is yes without the option. In a resistive run <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> selects nothing else: the edge field is chosen by <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> (<a class="ref ref-page" href="methods-edge-emf.html">Edge EMF and constrained transport</a>). The stock check warns that <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a> acts on the face fluxes before the transverse correction, so the blend of <a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a> does not guarantee positivity under the option. When <a class="ref ref-param" href="ref-parameters.html#param-AsterX-local_spatial_order" title="Order of spatial finite differencing"><code>local_<wbr>spatial_<wbr>order</code></a> is not 4, an information message states that the resistive sources still use fourth-order derivatives of the lapse and shift.</p>
+
+<h2 id="fourth-averages">Averages and point values<a class="hlink" href="#fourth-averages" aria-label="Link to this heading">#</a></h2>
+<p>For a cell field $X$, let $L X_I=\sum_{k}\left(X_{I+\mathbf e_k}-2X_I+X_{I-\mathbf e_k}\right)$ (<a class="ref ref-symname" href="ref-notation.html#sym-laplacian" title="second-difference sum: The sum of undivided second differences enters the finite-volume correction.">second-difference sum</a>). The cell mask is</p>
+<div class="eq" id="eq-fourth-mask"><div class="eq-body">$$
+\Theta_I=\begin{cases}0 & \texttt{shock_pv_fallback}\text{ = yes and } \texttt{LOflag}_I\neq0,\\ 1 & \text{otherwise,}\end{cases}
+$$</div><span class="eqno">(44)</span></div>
+<p>so with the default <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> = no every cell is corrected. The point-to-average map is</p>
+<div class="eq" id="eq-fourth-average"><div class="eq-body">$$
+\mathcal A X_I=X_{{\rm pv},I}+\mathcal M X_{{\rm pv},I},\qquad \mathcal M X_I=\frac{\Theta_I}{24}\,L X_I .
+$$</div><span class="eqno">(45)</span></div>
+<p><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetCellAverage_Initial" title="Sets the initial cell averages of E from its point values with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetCellAverage_<wbr>Initial</code></a> applies $\mathcal A$ to the initial point values of <a class="ref ref-sym" href="ref-notation.html#sym-Etilde" title="densitized electric field: The code evolves the electric field times the volume factor at cell centres.">$\tilde E^i$</a>, after the stock routine has done so for the fluid. The implicit stage applies it to the point-value increment of the electric field (<a class="ref ref-eq" href="methods-implicit-stage.html#eq-implicit-write">Eq. (24)</a>), with one change: across a grid face that has neither a symmetry nor a boundary condition, the second difference in that direction is taken one-sided, $X_I-2X_{I-\mathbf b}+X_{I-2\mathbf b}$ for the outward direction $\mathbf b$.</p>
+<p>The inverse map is applied by passes. Starting from the averages,</p>
+<div class="eq" id="eq-fourth-pass"><div class="eq-body">$$
+X^{(0)}_{\rm pv}=\langle X\rangle,\qquad
+X^{(m)}_{\rm pv}=\langle X\rangle-\frac{\Theta}{24}\,L X^{(m-1)}_{\rm pv},\qquad m=1,\dots,n,
+$$</div><span class="eqno">(46)</span></div>
+<p>with $n$ = <a class="ref ref-param" href="ref-parameters.html#param-AsterX-n_conspv_iters" title="Number of times to iteratively correct cons point value"><code>n_conspv_iters</code></a>; $n=1$ gives the single correction of the source paper. On the outermost point layer of each local grid box, ghosts included, where $L$ has no outer neighbour, the point value is set to the average. The passes run in <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PVSolve" title="Runs the point-value solve with the fourth-order option: deconvolves cell averages to point values for the fluid variables and E, and for the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>PVSolve</code></a>, a loop over a counter set by <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetConsIter" title="Starts the counter of the conserved point-value iteration."><code>AsterX_<wbr>SetConsIter</code></a>. Each pass first copies the previous iterate into scratch (<a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairSnapshot" title="Saves the point values before the repair, so the repair change can be applied to the cell averages afterwards."><code>AsterX_<wbr>Resistive_<wbr>RepairSnapshot</code></a> for the fluid, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetPVnMinus1" title="Copies the previous point-value iterate of E into scratch, and of the charge and GLM scalar too when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>SetPVnMinus1</code></a> for the resistive fields) and then forms the next one (<a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetPointValues" title="With the fourth-order option, deconvolves the conserved cell averages to point values inside the point-value solve."><code>AsterX_<wbr>SetPointValues</code></a>, <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetPointValues" title="Runs one point-value pass for E, and for the charge and GLM scalar when evolved, subtracting theta over 24 times the Laplacian."><code>AsterX_<wbr>Resistive_<wbr>SetPointValues</code></a>). The resistive fields are <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a> and, in the evolved mode, <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons_pv" title="Point values of the densitized charge (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>Qcons_pv</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E_pv" title="Point values of the densitized GLM scalar (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>psi_E_pv</code></a>. The loop runs in the post-step group before every recovery, so the recovery and all later steps read point values.</p>
+
+<section class="bridge" data-from="berta2024"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-berta2024" title="A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions">Berta et al. 2024</a> to this code</p>
+<ol>
+<li>The paper's Eqs. (16) and (17) give $Q_{\rm cc}=\langle Q\rangle_{\rm cc}-\Delta\langle Q\rangle_{\rm cc}/24$ and $\langle Q\rangle_{\rm cc}=Q_{\rm cc}+\Delta Q_{\rm cc}/24$, with $\Delta$ the sum of the three undivided second differences, the $L$ of this page.</li>
+<li>The code's average map is the paper's (17) with the mask, <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-average">Eq. (45)</a>.</li>
+<li>The code applies (16) repeatedly, each pass differencing the previous iterate, <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-pass">Eq. (46)</a>. One pass reproduces (16).</li>
+</ol>
+</section>
+
+<h2 id="fourth-flux">Flux divergence<a class="hlink" href="#fourth-flux" aria-label="Link to this heading">#</a></h2>
+<p>The face fluxes of <a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a> are point values at face centres. The divergence of every conserved variable, the electric field, the charge and the cleaning scalar included, uses their face averages:</p>
+<div class="eq" id="eq-fourth-flux"><div class="eq-body">$$
+D^c_k F^k_I=\frac{F^k_{I+\mathbf e_k}-F^k_I}{\Delta x^k}+\frac{1}{24\,\Delta x^k}\left(\theta^+_I\,L_{\perp k}F^k_{I+\mathbf e_k}-\theta^-_I\,L_{\perp k}F^k_I\right),
+$$</div><span class="eqno">(47)</span></div>
+<p>where $F^k_I$ sits on the face between $I-\mathbf e_k$ and $I$, $L_{\perp k}$ is the sum of the undivided second differences in the two directions other than $k$, $\theta^+_I=1$ when <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> is zero in $I$ and $I+\mathbf e_k$, and $\theta^-_I=1$ when it is zero in $I-\mathbf e_k$ and $I$; otherwise they are zero. This face mask does not test <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a>, so a flagged cell loses its flux correction under the option even when its point-value, average and source corrections remain.</p>
+
+<section class="bridge" data-from="berta2024"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-berta2024" title="A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions">Berta et al. 2024</a> to this code</p>
+<ol>
+<li>The paper's Eq. (30) gives the face average $\bar F_x=F_{x}+\Delta^x_\perp F_{x}/24$, with $\Delta^x_\perp$ the transverse second-difference sum.</li>
+<li>The code differences these averages across the cell and multiplies the transverse term of each face by its face mask, <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-flux">Eq. (47)</a>.</li>
+</ol>
+</section>
+
+<h2 id="fourth-sources">Sources<a class="hlink" href="#fourth-sources" aria-label="Link to this heading">#</a></h2>
+<p>The explicit sources of the electric field and, in the evolved mode, of the cleaning scalar, and the implicit source $\mathbf R_E$ of the zero-diagonal stage, are evaluated at the point values of the cell and of its six face neighbours and then averaged with the cell mask:</p>
+<div class="eq" id="eq-fourth-source"><div class="eq-body">$$
+\bar S_I=S_I+\frac{\Theta_I}{24}\sum_{k}\left(S_{I+\mathbf e_k}-2S_I+S_{I-\mathbf e_k}\right),
+$$</div><span class="eqno">(48)</span></div>
+<p>where $S_{I\pm\mathbf e_k}$ is the source with the point values, metric and derivatives of that neighbour. In the derived mode the charge inside each sample is the masked fourth-order discrete divergence of <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a> (<a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a>). The derivatives of the lapse and shift in the sources use the fourth-order vertex-to-cell stencil</p>
+<div class="eq" id="eq-fourth-fd4"><div class="eq-body">$$
+\begin{gathered}
+\left(\partial^{(4)}_k f\right)_I=\frac{1}{24\,\Delta x^k}\sum_{a,b,c=0}^{3}w_a\,w_b\,d_c\;f_{I+(a-1)\mathbf e_j+(b-1)\mathbf e_l+(c-1)\mathbf e_k},\\[4pt]
+w=\tfrac1{16}(-1,9,9,-1),\quad d=(1,-27,27,-1),
+\end{gathered}
+$$</div><span class="eqno">(49)</span></div>
+<p>with $(k,j,l)$ cyclic and $f_I$ the vertex at the lower corner of cell $I$. The geometric cleaning term of the electric-field equation, <a class="ref ref-eq" href="methods-charge-discrete.html#eq-charge-glm-source">Eq. (41)</a>, uses the point value $\psi_E$ and is not averaged; its face-metric row takes the transverse correction instead. The source of the cleaning scalar itself is averaged with <a class="ref ref-eq" href="methods-fourth-order.html#eq-fourth-source">Eq. (48)</a>.</p>
+
+<h2 id="fourth-potential">Potential update<a class="hlink" href="#fourth-potential" aria-label="Link to this heading">#</a></h2>
+<p>The right-hand side of the vector potential uses the line average of the edge field along the edge, with no shock mask:</p>
+<div class="eq" id="eq-fourth-potential"><div class="eq-body">$$
+\partial_t A_i=-\left(\mathcal E_i+\frac{1}{24}\,L_i\,\mathcal E_i\right)-\frac{G_{I+\mathbf e_i}-G_I}{\Delta x^i},
+$$</div><span class="eqno">(50)</span></div>
+<p>where $L_i$ is the undivided second difference along $i$ and the last term, the two-point difference of the gauge term <a class="ref ref-sym" href="ref-notation.html#sym-G" title="gauge term: The gradient of this scalar enters the vector potential equation.">$G_A$</a>, is present only in the generalized Lorenz gauge. Without the option the right-hand side is <a class="ref ref-eq" href="methods-vector-potential.html#eq-potential-update">Eq. (10)</a>. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SyncE" title="Synchronizes the ghost zones of the edge electric field Ex, Ey, Ez with the fourth-order option, after the edge terms are built."><code>AsterX_SyncE</code></a> fills the ghost edges first, because $L_i$ reaches one point beyond the interior.</p>
+
+<section class="bridge" data-from="berta2024"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-berta2024" title="A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions">Berta et al. 2024</a> to this code</p>
+<ol>
+<li>The paper's Eq. (40) gives the edge line average $\bar E_x=E_x+\Delta^xE_x/24$.</li>
+<li>The code places it in the potential right-hand side with the sign of <a class="ref ref-eq" href="methods-vector-potential.html#eq-potential-update">Eq. (10)</a>, and in the generalized Lorenz gauge adds the two-point difference of <a class="ref ref-sym" href="ref-notation.html#sym-G" title="gauge term: The gradient of this scalar enters the vector potential equation.">$G_A$</a> at any value of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-local_spatial_order" title="Order of spatial finite differencing"><code>local_<wbr>spatial_<wbr>order</code></a>.</li>
+</ol>
+</section>
+
+<h2 id="fourth-shock">Shock flag<a class="hlink" href="#fourth-shock" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetLOFlag" title="Sets the low-order flag LOflag from the derivative shock detector, when use_deriv_shock_detector is on."><code>AsterX_SetLOFlag</code></a> writes <a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a> in the flag group before each step. Under the option the flag acts in four places:</p>
+<ul>
+<li>the cell mask $\Theta$ of the point values, averages and sources, only when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> is yes;</li>
+<li>the face mask of the flux divergence and of the cleaning face-metric row, always;</li>
+<li>the reconstruction fall-back of the face and edge states, when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_recon_fallback" title="Use low order reconstruction method when shocks are detected?"><code>shock_<wbr>recon_<wbr>fallback</code></a> is yes;</li>
+<li>the charge face mask, always (<a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a>).</li>
+</ul>
+<p>With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_Bstag_fallback" title="In HO FV scheme, use low order Bstag when shocks are detected?"><code>shock_<wbr>Bstag_<wbr>fallback</code></a> = yes a face beside a flagged cell takes the face-averaged staggered field as its normal magnetic component. With both <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> on, a change of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_deriv_shock_detector" title="Use shock detection measure (see Berta+ 2025, Kiuchi 2025)?"><code>use_<wbr>deriv_<wbr>shock_<wbr>detector</code></a> during the run stops it with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a>.</p>
+
+<aside class="note"><p class="callout-title">Note</p><p><a class="ref ref-cite" href="project-references.html#ref-berta2024" title="A 4th-order accurate finite volume method for ideal classical and special relativistic MHD based on pointwise reconstructions">Berta et al. 2024</a> treats ideal MHD. The resistive sources, the implicit increment, the charge and the cleaning scalar take the same operators, with the masks above.</p></aside>
+
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_recon_fallback" title="Use low order reconstruction method when shocks are detected?"><code>shock_<wbr>recon_<wbr>fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_Bstag_fallback" title="In HO FV scheme, use low order Bstag when shocks are detected?"><code>shock_<wbr>Bstag_<wbr>fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-n_conspv_iters" title="Number of times to iteratively correct cons point value"><code>n_conspv_iters</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-local_spatial_order" title="Order of spatial finite differencing"><code>local_<wbr>spatial_<wbr>order</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_deriv_shock_detector" title="Use shock detection measure (see Berta+ 2025, Kiuchi 2025)?"><code>use_<wbr>deriv_<wbr>shock_<wbr>detector</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-LOflag" title="Shock detector switch"><code>LOflag</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec_pv" title="Point values of the densitized electric field (cell-centred, checkpointed), used by the high-order scheme and kept at zero when use_ho_fv is off."><code>dEvec_pv</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons_pv" title="Point values of the densitized charge (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>Qcons_pv</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E_pv" title="Point values of the densitized GLM scalar (cell-centred, checkpointed), used by the high-order scheme with evolved charge and kept at zero when use_ho_fv is off."><code>psi_E_pv</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PVSolve" title="Runs the point-value solve with the fourth-order option: deconvolves cell averages to point values for the fluid variables and E, and for the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>PVSolve</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetConsIter" title="Starts the counter of the conserved point-value iteration."><code>AsterX_<wbr>SetConsIter</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairSnapshot" title="Saves the point values before the repair, so the repair change can be applied to the cell averages afterwards."><code>AsterX_<wbr>Resistive_<wbr>RepairSnapshot</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetPointValues" title="With the fourth-order option, deconvolves the conserved cell averages to point values inside the point-value solve."><code>AsterX_<wbr>SetPointValues</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetPVnMinus1" title="Copies the previous point-value iterate of E into scratch, and of the charge and GLM scalar too when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>SetPVnMinus1</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetPointValues" title="Runs one point-value pass for E, and for the charge and GLM scalar when evolved, subtracting theta over 24 times the Laplacian."><code>AsterX_<wbr>Resistive_<wbr>SetPointValues</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_SetCellAverage_Initial" title="Sets the initial cell averages of E from its point values with the fourth-order option."><code>AsterX_<wbr>Resistive_<wbr>SetCellAverage_<wbr>Initial</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetLOFlag" title="Sets the low-order flag LOflag from the derivative shock detector, when use_deriv_shock_detector is on."><code>AsterX_SetLOFlag</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SyncE" title="Synchronizes the ghost zones of the edge electric field Ex, Ey, Ez with the fourth-order option, after the edge terms are built."><code>AsterX_SyncE</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-hofv_cell_avg_Ad" title="Returns the cell average of a point-valued field at a cell, with the fourth-order correction when it is on"><code>hofv_cell_avg_Ad</code></a> <span class="where-line">resistive_implicit.hxx lines 311&ndash;325</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-calc_fd4_v2c_3d" title="Returns the fourth-order derivative along one direction of a vertex field, evaluated at a cell centre"><code>calc_fd4_v2c_3d</code></a> <span class="where-line">resistive_fd.hxx lines 20&ndash;39</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-glm_face_metric_ho" title="Returns the face metric row with the fourth-order transverse correction added, or the plain row when off"><code>glm_<wbr>face_<wbr>metric_<wbr>ho</code></a> <span class="where-line">resistive_sources.hxx lines 58&ndash;67</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_init-cxx.html" title="Initial electric field from initial_E_type, the zeroing of point values, counters and step flags, and the fourth-order cell-average and point-value passes for the resistive fields."><code>resistive_<wbr>init.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-hxx.html" title="Stage solver declarations: Newton iteration with stiffness continuation, the closed-form E update and the cell-average operator A_d."><code>resistive_<wbr>implicit.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_fd-hxx.html" title="Fourth-order vertex-to-cell derivative stencil in 3D, used by the resistive field terms."><code>resistive_fd.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_sources-hxx.html" title="Explicit source terms for E and the GLM scalar, the curved-space GLM face-metric helpers, and the HLL split of the E flux."><code>resistive_<wbr>sources.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-rhs-cxx" title="Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, and freezing zeroes the E RHS and the evolved charge RHS."><code>rhs.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-sync-cxx" title="Synchronization code; the resistive branches restrict the E and charge fluxes, apply outer boundaries to Evec, sync edge EMF ghosts, and give the shared points of the vector potential, Psi and IG one value with the fourth-order option. The ghost exchange after restriction also gives faces shared by two boxes one value."><code>sync.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-schedule-ccl" title="Schedules AsterX; resistive entries add the E and charge steps, the implicit solve and the end-of-step repair, and order stock groups."><code>schedule.ccl</code></a></li></ul></dd><dt>Messages</dt><dd><ul><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a></li><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-charge-discrete.html"><span>Previous</span>Discretising the charge equation</a><a class="pager-next" rel="next" href="methods-amr.html"><span>Next</span>Mesh refinement</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

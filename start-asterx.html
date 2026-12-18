@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterX for Einstein Toolkit users | AsterX resistive mode</title>
+<meta name="description" content="What AsterX is, which thorns it has, how its names map onto the Einstein Toolkit names you know, and where resistive mode sits.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="start-asterx">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details open><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx" aria-current="page">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Get started</p><h1>AsterX for Einstein Toolkit users <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">What AsterX is, which thorns it has, how its names map onto the Einstein Toolkit names you know, and where resistive mode sits.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#what-asterx-is">What AsterX is</a></li><li class="toc-2"><a href="#what-differs">What differs from a Carpet-based setup</a></li><li class="toc-2"><a href="#thorns">The thorns</a></li><li class="toc-2"><a href="#where-the-mode-sits">Where resistive mode sits</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">AsterX is a GPU-accelerated GRMHD code for dynamical spacetimes built on the CarpetX driver (<a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>). An Einstein Toolkit user will recognise its layout. The driver, the time integrator and the names of the base thorns differ, and resistive mode is one setting of the AsterX thorn.</p>
+
+<ul class="glance">
+<li>The AsterX repository holds one core thorn, <code>AsterX</code>, and ten helper thorns.</li>
+<li>The driver is CarpetX, on AMReX. Time steps go through ODESolvers, not MoL.</li>
+<li>The base thorns carry an X suffix: <code>ADMBaseX</code>, <code>HydroBaseX</code>, <code>TmunuBaseX</code>.</li>
+<li>The magnetic vector potential sits on cell edges.</li>
+<li>Resistive mode is the setting <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a>, not a thorn.</li>
+</ul>
+
+<figure class="figure" id="fig-start-asterx-stack"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" class="fig" role="img" aria-labelledby="start-asterx-stack-t start-asterx-stack-d">
+  <title id="start-asterx-stack-t">AsterX software stack and resistive mode placement</title>
+  <desc id="start-asterx-stack-d">Four-layer stack on top of Cactus flesh. CarpetX and ODESolvers sit on Cactus flesh and are marked as changed on the documented branch, with four stock base thorns inside CarpetX. Above them sits AsterX with its resistive mode switch box inside on the right and ten helper thorns beside it on the right; arrows show AsterX inheriting from the base thorns, AsterX requiring helper thorns, and resistive mode feeding the implicit right-hand side and implicit step of ODESolvers.</desc>
+
+  
+  <rect x="206" y="10" width="14" height="12" rx="2" class="f-box"/>
+  <text x="225" y="20" class="f-small">stock</text>
+
+  <rect x="270" y="10" width="14" height="12" rx="2" class="f-box-explicit"/>
+  <text x="289" y="20" class="f-small">stock <tspan class="f-code">AsterX</tspan></text>
+
+  <rect x="380" y="10" width="14" height="12" rx="2" class="f-box-ghost"/>
+  <text x="399" y="20" class="f-small">changed on branch</text>
+
+  <rect x="524" y="10" width="14" height="12" rx="2" class="f-box-implicit"/>
+  <text x="543" y="20" class="f-small">added by resistive mode</text>
+
+  
+  <rect x="14" y="42" width="416" height="180" rx="5" class="f-box-explicit"/>
+  <text x="28" y="65" class="f-code f-on-explicit">AsterX</text>
+  <text x="28" y="83" class="f-small f-on-explicit">GRMHD evolution</text>
+  <text x="28" y="100" class="f-small f-on-explicit">edge <tspan class="f-code f-on-explicit">Avec_x</tspan>, <tspan class="f-code f-on-explicit">Avec_y</tspan>, <tspan class="f-code f-on-explicit">Avec_z</tspan></text>
+
+  
+  <rect x="234" y="64" width="184" height="142" rx="4" class="f-box-implicit"/>
+  <rect x="250" y="54" width="152" height="20" rx="3" class="f-box-implicit"/>
+  <text x="326" y="68" text-anchor="middle" class="f-code f-on-implicit">use_resistive = yes</text>
+  <text x="326" y="96" text-anchor="middle" class="f-label f-on-implicit">resistive mode</text>
+  <text x="326" y="116" text-anchor="middle" class="f-small f-on-implicit">guarded block in</text>
+  <text x="326" y="133" text-anchor="middle" class="f-code f-on-implicit">schedule.ccl</text>
+  <text x="326" y="154" text-anchor="middle" class="f-code f-on-implicit">src/resistive/</text>
+  <text x="326" y="175" text-anchor="middle" class="f-small f-on-implicit">no storage when off</text>
+
+  
+  <rect x="490" y="42" width="218" height="180" rx="5" class="f-box"/>
+  <text x="502" y="60" class="f-head">Helper thorns</text>
+  <text x="502" y="78" class="f-code">AsterMasks</text>
+  <text x="502" y="93" class="f-code">AsterSeeds</text>
+  <text x="502" y="108" class="f-code">AsterUtils</text>
+  <text x="502" y="123" class="f-code">Con2PrimFactory</text>
+  <text x="502" y="138" class="f-code">EOSX</text>
+  <text x="502" y="153" class="f-code">ReconX</text>
+  <text x="502" y="168" class="f-code">FishboneMoncriefIDX</text>
+  <text x="502" y="183" class="f-code">ID_TabEOS_HydroQuantities</text>
+  <text x="502" y="198" class="f-code">TOVSolverX</text>
+  <text x="502" y="213" class="f-code">AsterAnalysis</text>
+
+  
+  <line x1="430" y1="132" x2="482" y2="132" class="f-line"/>
+  <path class="f-fill-ink" d="M 490,132 L 481,128.5 L 481,135.5 Z"/>
+  <text x="460" y="124" text-anchor="middle" class="f-small">requires</text>
+
+  
+  <rect x="14" y="294" width="460" height="114" rx="5" class="f-box-ghost"/>
+  <text x="28" y="316" class="f-code">CarpetX</text>
+  <text x="184" y="316" class="f-small">driver, AMReX grid</text>
+  <rect x="336" y="301" width="126" height="19" rx="3" class="f-box-ghost"/>
+  <text x="399" y="314" text-anchor="middle" class="f-small">changed on branch</text>
+
+  
+  <text x="28" y="344" class="f-small">base thorns (stock)</text>
+  <rect x="24" y="354" width="90" height="42" rx="4" class="f-box"/>
+  <text x="69" y="379" text-anchor="middle" class="f-code">ADMBaseX</text>
+
+  <rect x="122" y="354" width="102" height="42" rx="4" class="f-box"/>
+  <text x="173" y="379" text-anchor="middle" class="f-code">HydroBaseX</text>
+
+  <rect x="232" y="354" width="104" height="42" rx="4" class="f-box"/>
+  <text x="284" y="379" text-anchor="middle" class="f-code">TmunuBaseX</text>
+
+  <rect x="344" y="354" width="118" height="42" rx="4" class="f-box"/>
+  <text x="403" y="379" text-anchor="middle" class="f-code">CarpetXRegrid</text>
+
+  
+  <rect x="488" y="294" width="220" height="114" rx="5" class="f-box-ghost"/>
+  <text x="502" y="316" class="f-code">ODESolvers</text>
+  <text x="502" y="334" class="f-small">time integration</text>
+  <rect x="502" y="376" width="126" height="19" rx="3" class="f-box-ghost"/>
+  <text x="565" y="389" text-anchor="middle" class="f-small">changed on branch</text>
+
+  
+  <line x1="173" y1="222" x2="173" y2="346" class="f-line"/>
+  <path class="f-fill-ink" d="M 173,354 L 169.5,345 L 176.5,345 Z"/>
+  <text x="165" y="264" text-anchor="end" class="f-small">inherits</text>
+
+  
+  <polyline points="290,206 290,248 548,248 548,286" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 548,294 L 544.5,285 L 551.5,285 Z"/>
+  <text x="418" y="242" text-anchor="middle" class="f-small f-on-implicit">implicit right-hand side</text>
+
+  <polyline points="364,206 364,274 638,274 638,286" class="f-line-implicit"/>
+  <path class="f-fill-implicit" d="M 638,294 L 634.5,285 L 641.5,285 Z"/>
+  <text x="500" y="268" text-anchor="middle" class="f-small f-on-implicit">implicit step</text>
+
+  
+  <rect x="14" y="408" width="694" height="36" rx="5" class="f-box"/>
+  <text x="360" y="431" text-anchor="middle" class="f-label">Cactus flesh</text>
+</svg></div><figcaption>The stack. Cactus at the bottom, CarpetX and ODESolvers above it, AsterX on top with its helper thorns beside it. Resistive mode is a switched part of AsterX that adds routines to the implicit stages of ODESolvers.</figcaption></figure>
+
+<h2 id="what-asterx-is">What AsterX is<a class="hlink" href="#what-asterx-is" aria-label="Link to this heading">#</a></h2>
+
+<p>AsterX solves the GRMHD equations in three-dimensional Cartesian coordinates on dynamical spacetimes. It uses high-resolution shock-capturing schemes on the flux-conservative Valencia formulation and evolves the staggered vector potential directly (<a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>). The grid comes from CarpetX, a Cactus driver built on AMReX with block-structured mesh refinement. <a class="ref ref-cite" href="project-references.html#ref-ji2025" title="GPU-accelerated Subcycling Time Integration with the Einstein Toolkit">Ji et al. 2025</a> describes the subcycling algorithm in CarpetX. GRaM-X is a related code on the same infrastructure (<a class="ref ref-cite" href="project-references.html#ref-shankar2023" title="GRaM-X: A new GPU-accelerated dynamical spacetime GRMHD code for Exascale computing with the Einstein Toolkit">Shankar et al. 2023</a>).</p>
+
+<h2 id="what-differs">What differs from a Carpet-based setup<a class="hlink" href="#what-differs" aria-label="Link to this heading">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>In a Carpet-based Einstein Toolkit run</th><th>In AsterX</th><th>What to change</th></tr>
+</thead>
+<tbody>
+<tr><td>Carpet driver</td><td>CarpetX</td><td>Set the grid with CarpetX settings such as <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-xmin" title="Domain size (location of vertices)"><code>CarpetX::xmin</code></a>, <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-xmax" title="Domain size (location of vertices)"><code>CarpetX::xmax</code></a>, <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-ncells_x" title="Number of grid cells"><code>CarpetX::ncells_x</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-max_num_levels" title="Maximum number of refinement levels"><code>CarpetX::<wbr>max_<wbr>num_<wbr>levels</code></a>.</td></tr>
+<tr><td>MoL time integration</td><td>ODESolvers</td><td>Set the integrator with <a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a>. Its default is RK2, which resistive mode refuses. The AsterX schedule has no MoL path.</td></tr>
+<tr><td>ADMBase, HydroBase, TmunuBase</td><td>ADMBaseX, HydroBaseX, TmunuBaseX</td><td>Activate the X thorns. They live in the CarpetX repository, and AsterX inherits from them.</td></tr>
+<tr><td>Magnetic field variables</td><td>Vector potential <a class="ref ref-var" href="ref-variables.html#var-AsterX-Avec_x" title="x-component of vector potential"><code>Avec_x</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-Avec_y" title="y-component of vector potential"><code>Avec_y</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-Avec_z" title="z-component of vector potential"><code>Avec_z</code></a> on cell edges</td><td>The magnetic field is computed from them on cell faces (<a class="ref ref-cite" href="project-references.html#ref-kalinani2025" title="AsterX: a new open-source GPU-accelerated GRMHD code for dynamical spacetimes">Kalinani et al. 2025</a>).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="thorns">The thorns<a class="hlink" href="#thorns" aria-label="Link to this heading">#</a></h2>
+
+<p>The AsterX repository holds eleven thorns. The last two columns come from each thorn's <code>configuration.ccl</code> and <code>interface.ccl</code> at the pinned commit.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr><th>Thorn</th><th>What it does</th><th>Requires</th><th>Inherits from</th></tr>
+</thead>
+<tbody>
+<tr><td><code>AsterX</code></td><td>GRMHD evolution, including resistive mode</td><td>Loop, EOSX, Con2PrimFactory, ReconX, AsterUtils, AsterMasks</td><td>CarpetXRegrid, ADMBaseX, HydroBaseX, TmunuBaseX, AsterMasks</td></tr>
+<tr><td><code>AsterMasks</code></td><td>Masks</td><td>Loop</td><td>none</td></tr>
+<tr><td><code>AsterSeeds</code></td><td>Initial data, including the shock tubes used on these pages</td><td>Loop, EOSX, AsterUtils, Con2PrimFactory</td><td>HydroBaseX, AsterX</td></tr>
+<tr><td><code>AsterUtils</code></td><td>Shared utilities</td><td>Loop</td><td>none</td></tr>
+<tr><td><code>Con2PrimFactory</code></td><td>Conservative-to-primitive recovery</td><td>Loop, EOSX, Algo, AsterUtils</td><td>none</td></tr>
+<tr><td><code>EOSX</code></td><td>Equation of state</td><td>HDF5, MPI, Loop</td><td>none</td></tr>
+<tr><td><code>ReconX</code></td><td>Reconstruction</td><td>Loop</td><td>none</td></tr>
+<tr><td><code>FishboneMoncriefIDX</code></td><td>Fishbone-Moncrief torus initial data</td><td>Loop, AsterUtils</td><td>ADMBaseX, HydroBaseX, AsterX</td></tr>
+<tr><td><code>ID_<wbr>TabEOS_<wbr>HydroQuantities</code></td><td>Hydro initial data for a tabulated equation of state</td><td>Loop, HDF5, Con2PrimFactory</td><td>HydroBaseX</td></tr>
+<tr><td><code>TOVSolverX</code></td><td>TOV initial data</td><td>Loop</td><td>CarpetXRegrid, ADMBaseX, HydroBaseX</td></tr>
+<tr><td><code>AsterAnalysis</code></td><td>Analysis</td><td>Loop, EOSX, AsterX, AsterUtils</td><td>HydroBaseX, AsterX</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="where-the-mode-sits">Where resistive mode sits<a class="hlink" href="#where-the-mode-sits" aria-label="Link to this heading">#</a></h2>
+
+<p>Resistive mode is a block of <a class="ref ref-file" href="ref-files.html#file-AsterX-schedule-ccl" title="Schedules AsterX; resistive entries add the E and charge steps, the implicit solve and the end-of-step repair, and order stock groups."><code>schedule.ccl</code></a> that runs only when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>AsterX::<wbr>use_<wbr>resistive</code></a> is yes. Storage for its variables is allocated only inside that block, so an ideal run allocates none of them. The block adds routine groups to the implicit right-hand side and the implicit step of ODESolvers, for example <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Solve" title="Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStep_<wbr>Solve</code></a>, so the stiff conduction term is solved in the integrator's implicit stages. Its sources are the files under <code>AsterX/<wbr>src/<wbr>resistive/</code>, listed on <a class="ref ref-page" href="fit-files.html">Files</a>.</p>
+
+<p>Not every change to AsterX sits behind the switch. Some header declarations, the source folder in the build and some schedule ordering clauses apply to every run. <a class="ref ref-page" href="fit-stock.html">What changes in stock AsterX</a> lists them. A run of the stock Balsara 1 parameter file gave output identical, bit for bit, to the same run with an executable built before resistive mode existed.</p>
+
+<p>Next: <a class="ref ref-page" href="start-build.html">Get the code and build</a>.</p>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="index.html"><span>Previous</span>Home</a><a class="pager-next" rel="next" href="start-build.html"><span>Next</span>Get the code and build</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

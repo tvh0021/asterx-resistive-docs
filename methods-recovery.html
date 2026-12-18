@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive recovery at fixed E | AsterX resistive mode</title>
+<meta name="description" content="The recovery holds the evolved electric field fixed, removes the field energy and momentum, solves the ideal-MHD problem for the fluid and classifies each cell as closed, adjusted or failed.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-recovery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp" open><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery" aria-current="page">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Primitive recovery at fixed E <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The recovery holds the evolved electric field fixed, removes the field energy and momentum, solves the ideal-MHD problem for the fluid and classifies each cell as closed, adjusted or failed.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#where">Where it runs</a></li><li class="toc-2"><a href="#subtract">Removing the field</a></li><li class="toc-2"><a href="#admissible">Admissibility</a></li><li class="toc-2"><a href="#solve">Solve</a></li><li class="toc-2"><a href="#classify">Classification</a></li><li class="toc-2"><a href="#outcomes">Outcomes and writes</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">Because the electric field is evolved, the recovery does not solve for it. It holds $E^i=\tilde E^i/\sqrt\gamma$ and the cell-centred $B^i$ fixed, removes their energy and momentum from the totals, and passes the remaining fluid problem, with zero magnetic field, to the existing ideal-MHD solvers. The returned state is then checked against the totals it was recovered from.</p>
+<ul class="glance">
+<li>The field part is removed with <a class="ref ref-eq" href="methods-recovery.html#eq-recovery-subtract">Eq. (25)</a>; the solve is attempted only if the fluid part passes <a class="ref ref-eq" href="methods-recovery.html#eq-fixede-admissible">Eq. (26)</a>.</li>
+<li>The Palenzuela solver runs first; RePrimAnd runs only if the first returns nothing usable. The root tolerance is fixed at $10^{-14}$.</li>
+<li>Each cell ends <code>closed</code> (0), <code>adjusted</code> (1) or <code>failed</code> (2) in <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_c2p_outcome" title="Fixed-E recovery outcome per cell (cell-centred, diagnostic): 0 closed, 1 adjusted, 2 failed."><code>resistive_<wbr>c2p_<wbr>outcome</code></a>; the closure test uses <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-c2p_tol" title="c2p torelance for root finding"><code>Con2PrimFactory::<wbr>c2p_<wbr>tol</code></a>.</li>
+<li>Cells at or below the atmosphere cut are not solved: they receive atmosphere primitives and are recorded as adjusted.</li>
+</ul>
+<figure class="figure" id="fig-methods-recovery-flow"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" class="fig" role="img" aria-labelledby="methods-recovery-flow-t methods-recovery-flow-d">
+  <title id="methods-recovery-flow-t">Path of one cell through fixed-E primitive recovery</title>
+  <desc id="methods-recovery-flow-d">Left-to-right flowchart of primitive recovery at fixed electric field. Cells at or below the density cut receive atmosphere primitives with outcome adjusted and no solve. Other cells subtract electric and magnetic energy and momentum, check fluid admissibility, and run the Palenzuela ideal-MHD solver at tolerance 1e-14, falling back to RePrimAnd if no usable state returns. Usable states go to the closure test to split into closed (0) or adjusted (1); inadmissible or unrecovered cells get outcome failed (2) and keep seed primitives.</desc>
+
+  
+  <rect x="8" y="20" width="114" height="68" rx="5" class="f-box"/>
+  <text x="65" y="48" text-anchor="middle" class="f-math">D<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan> &#x2264; &#x221A;&#x03B3; &#x03C1;<tspan baseline-shift="sub" font-size="10">cut</tspan></text>
+  <text x="65" y="68" text-anchor="middle" class="f-label">at cell?</text>
+
+  
+  <line x1="65" y1="88" x2="65" y2="124" class="f-line"/>
+  <path d="M 65,132 L 61.5,123 L 68.5,123 Z" class="f-fill-ink"/>
+  <text x="74" y="114" class="f-small">yes</text>
+
+  <rect x="8" y="132" width="114" height="72" rx="5" class="f-box"/>
+  <text x="65" y="152" text-anchor="middle" class="f-label">Atmosphere</text>
+  <text x="65" y="168" text-anchor="middle" class="f-small">primitives (<tspan class="f-math">v<tspan baseline-shift="super" font-size="9">i</tspan></tspan> = 0)</text>
+  <text x="65" y="185" text-anchor="middle" class="f-small"><tspan class="f-code">adjusted</tspan> (1)</text>
+  <text x="65" y="198" text-anchor="middle" class="f-small">no solve</text>
+
+  
+  <line x1="122" y1="54" x2="136" y2="54" class="f-line"/>
+  <path d="M 144,54 L 135,50.5 L 135,57.5 Z" class="f-fill-ink"/>
+  <text x="133" y="47" text-anchor="middle" class="f-small">no</text>
+
+  <rect x="144" y="14" width="154" height="80" rx="5" class="f-box-implicit"/>
+  <text x="221" y="32" text-anchor="middle" class="f-label f-on-implicit">Remove field</text>
+  <text x="221" y="50" text-anchor="middle" class="f-math f-on-implicit">S<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan><tspan baseline-shift="sub" font-size="9">f,i</tspan> = S<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan><tspan baseline-shift="sub" font-size="9">i</tspan> &#x2212; [ijk]E<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan><tspan baseline-shift="super" font-size="9" dx="2">j</tspan>B<tspan dx="-0.50em" dy="-0.20em">&#x2DC;</tspan><tspan dy="0.20em" dx="0">&#x200B;</tspan><tspan baseline-shift="super" font-size="9" dx="2">k</tspan></text>
+  <text x="221" y="68" text-anchor="middle" class="f-math f-on-implicit">&#x03C4;&#x0303;<tspan baseline-shift="sub" font-size="9">f</tspan> = &#x03C4;&#x0303; &#x2212; &#x221A;&#x03B3; u<tspan baseline-shift="sub" font-size="9">EM</tspan></text>
+  <text x="221" y="85" text-anchor="middle" class="f-small f-on-implicit">workspace <tspan class="f-math f-on-implicit">B<tspan baseline-shift="super" font-size="9">i</tspan></tspan> = 0</text>
+
+  
+  <line x1="298" y1="54" x2="310" y2="54" class="f-line"/>
+  <path d="M 318,54 L 309,50.5 L 309,57.5 Z" class="f-fill-ink"/>
+
+  <rect x="318" y="20" width="118" height="68" rx="5" class="f-box"/>
+  <text x="377" y="40" text-anchor="middle" class="f-label">Admissible?</text>
+  <text x="377" y="58" text-anchor="middle" class="f-math">D &gt; 0</text>
+  <text x="377" y="76" text-anchor="middle" class="f-math">U<tspan baseline-shift="sub" font-size="9">f</tspan> &gt; &#x221A;(D<tspan baseline-shift="super" font-size="9">2</tspan> + |S<tspan baseline-shift="sub" font-size="9">f</tspan>|<tspan baseline-shift="super" font-size="9">2</tspan>)</text>
+
+  
+  <line x1="377" y1="88" x2="377" y2="238" class="f-line"/>
+  <path d="M 377,246 L 373.5,237 L 380.5,237 Z" class="f-fill-ink"/>
+  <text x="385" y="166" class="f-small">no</text>
+
+  
+  <line x1="436" y1="54" x2="452" y2="54" class="f-line"/>
+  <path d="M 460,54 L 451,50.5 L 451,57.5 Z" class="f-fill-ink"/>
+  <text x="448" y="47" text-anchor="middle" class="f-small">yes</text>
+
+  <rect x="460" y="26" width="94" height="56" rx="5" class="f-box-explicit"/>
+  <text x="507" y="49" text-anchor="middle" class="f-label f-on-explicit">Palenzuela</text>
+  <text x="507" y="68" text-anchor="middle" class="f-small f-on-explicit">tol 10<tspan baseline-shift="super" font-size="9">&#x2212;14</tspan></text>
+
+  
+  <line x1="507" y1="82" x2="507" y2="124" class="f-line"/>
+  <path d="M 507,132 L 503.5,123 L 510.5,123 Z" class="f-fill-ink"/>
+  <text x="499" y="106" text-anchor="end" class="f-small">no usable</text>
+  <text x="499" y="119" text-anchor="end" class="f-small">state</text>
+
+  <rect x="460" y="132" width="94" height="56" rx="5" class="f-box-explicit"/>
+  <text x="507" y="155" text-anchor="middle" class="f-label f-on-explicit">RePrimAnd</text>
+  <text x="507" y="174" text-anchor="middle" class="f-small f-on-explicit">tol 10<tspan baseline-shift="super" font-size="9">&#x2212;14</tspan></text>
+
+  
+  <line x1="507" y1="188" x2="507" y2="238" class="f-line"/>
+  <path d="M 507,246 L 503.5,237 L 510.5,237 Z" class="f-fill-ink"/>
+  <text x="499" y="213" text-anchor="end" class="f-small">no usable</text>
+  <text x="499" y="226" text-anchor="end" class="f-small">state</text>
+
+  
+  <rect x="330" y="246" width="224" height="58" rx="5" class="f-box"/>
+  <text x="442" y="268" text-anchor="middle" class="f-head">Failed (2)</text>
+  <text x="442" y="288" text-anchor="middle" class="f-label">seed primitives kept</text>
+
+  
+  <polyline points="554,54 584,54 584,104 596,104" class="f-line"/>
+  <path d="M 604,104 L 595,100.5 L 595,107.5 Z" class="f-fill-ink"/>
+  <text x="572" y="47" text-anchor="middle" class="f-small">usable</text>
+
+  <polyline points="554,160 584,160 584,130 596,130" class="f-line"/>
+  <path d="M 604,130 L 595,126.5 L 595,133.5 Z" class="f-fill-ink"/>
+  <text x="572" y="174" text-anchor="middle" class="f-small">usable</text>
+
+  
+  <rect x="604" y="84" width="106" height="66" rx="5" class="f-box-implicit"/>
+  <text x="657" y="106" text-anchor="middle" class="f-label f-on-implicit">Closure test</text>
+  <text x="657" y="124" text-anchor="middle" class="f-math f-on-implicit">&#x03B7;<tspan baseline-shift="sub" font-size="9">cl</tspan> = 4W<tspan baseline-shift="super" font-size="9">2</tspan>&#x03B5;<tspan baseline-shift="sub" font-size="9">c2p</tspan></text>
+  <text x="657" y="140" text-anchor="middle" class="f-code f-on-implicit">(c2p_tol)</text>
+
+  
+  <line x1="657" y1="84" x2="657" y2="62" class="f-line"/>
+  <path d="M 657,54 L 653.5,63 L 660.5,63 Z" class="f-fill-ink"/>
+
+  <rect x="604" y="16" width="106" height="38" rx="5" class="f-box"/>
+  <text x="657" y="39" text-anchor="middle" class="f-label"><tspan class="f-code">closed</tspan> (0)</text>
+
+  <line x1="657" y1="150" x2="657" y2="176" class="f-line"/>
+  <path d="M 657,184 L 653.5,175 L 660.5,175 Z" class="f-fill-ink"/>
+
+  <rect x="604" y="184" width="106" height="38" rx="5" class="f-box"/>
+  <text x="657" y="207" text-anchor="middle" class="f-label"><tspan class="f-code">adjusted</tspan> (1)</text>
+</svg></div><figcaption>The path of one cell through the recovery. Only the closure test separates closed from adjusted; failed cells keep their seed primitives.</figcaption></figure>
+<h2 id="where">Where it runs<a class="hlink" href="#where" aria-label="Link to this heading">#</a></h2>
+<p>The recovery is <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Con2Prim" title="Recovers primitives at the stored E (fixed-E recovery) in every post-step call of a step and after each regrid, restriction and recovery; leaves the conserved variables unchanged."><code>AsterX_<wbr>Resistive_<wbr>Con2Prim</code></a> in <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PostStepGroup" title="Runs the resistive post-step in order: E and charge sync, point-value solve and face masks with the fourth-order option (zeroing otherwise), fixed-E recovery, the repair with a test-only repair setting, and outer boundary conditions."><code>AsterX_<wbr>Resistive_<wbr>PostStepGroup</code></a>, which the ODE solver calls at the start of every stage except the first stage of <code>IMEX42L</code>, again after every implicit solve, and after the final update (<a class="ref ref-page" href="methods-step.html">One time step</a>). The group first synchronizes <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a> (and in evolved charge mode <a class="ref ref-var" href="ref-variables.html#var-AsterX-Qcons" title="Densitized charge, the evolved conserved charge (cell-centred), used only when resistive_charge_mode is evolved; checkpointed."><code>Qcons</code></a> and <a class="ref ref-var" href="ref-variables.html#var-AsterX-psi_E" title="Densitized GLM cleaning scalar (cell-centred, evolved), damped by kappa_E and the extrinsic curvature; checkpointed."><code>psi_E</code></a>), then recovers on every point including ghost points, and then applies the outer boundary conditions to the primitives and <a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a>. It follows the stock <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Con2PrimGroup" title="Schedule group in ODESolvers_PostStep for the magnetic field from the vector potential and the stock primitive recovery; the resistive post-step runs after it."><code>AsterX_<wbr>Con2PrimGroup</code></a>, so the cell-centred magnetic field has already been rebuilt from the vector potential. The recovery reads the conserved variables and never writes them. With the fourth-order option it reads their point values (<a class="ref ref-page" href="methods-fourth-order.html">Fourth-order finite-volume option</a>).</p>
+<h2 id="subtract">Removing the field<a class="hlink" href="#subtract" aria-label="Link to this heading">#</a></h2>
+<p>With $\tilde E^i=\sqrt\gamma E^i$ and $\tilde B^i=\sqrt\gamma B^i$ held fixed, the densitized fluid totals are</p>
+<div class="eq" id="eq-recovery-subtract"><div class="eq-body">$$
+\tilde S_{{\rm f},i}=\tilde S_i-[ijk]\,\tilde E^j\tilde B^k,\qquad
+\tilde\tau_{\rm f}=\tilde\tau-\sqrt\gamma\,u_{\rm EM},\qquad
+u_{\rm EM}=\tfrac12\big(\gamma_{ij}E^iE^j+\gamma_{ij}B^iB^j\big),
+$$</div><span class="eqno">(25)</span></div>
+<p>with the <a class="ref ref-symname" href="ref-notation.html#sym-permutation" title="permutation symbol: The symbol has value +1 for xyz and changes sign under an exchange of indices.">permutation symbol</a> $[ijk]$, the <a class="ref ref-sym ref-symdef" href="ref-notation.html#sym-Sf" title="fluid momentum density: Subtract the Poynting momentum from the total momentum.">fluid momentum density $S_{{\rm f},i}$</a> and <a class="ref ref-sym ref-symdef" href="ref-notation.html#sym-tauf" title="fluid energy less rest mass: Remove field energy from the undensitized Valencia energy.">fluid energy less rest mass $\tau_{\rm f}$</a>, and the <a class="ref ref-sym ref-symdef" href="ref-notation.html#sym-uem" title="field energy density: This is half the sum of the squared Eulerian field strengths.">field energy density $u_{\rm EM}$</a>. $\tilde D$ is unchanged. The undensitized quantities of the test below are $D=\tilde D/\sqrt\gamma$, $U_{\rm f}=(\tilde\tau_{\rm f}+\tilde D)/\sqrt\gamma$ and $S_{{\rm f},i}=\tilde S_{{\rm f},i}/\sqrt\gamma$.</p>
+<section class="bridge" data-from="beaudoin2026"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a>, Eqs. (45) and (46), define $\bar\tau=\tau-\tfrac12(E^2+B^2)$ and $\bar S_i=S_i-\epsilon_{ijk}E^jB^k$ for undensitized totals.</li>
+<li>Multiply both by $\sqrt\gamma$. With $\epsilon_{ijk}=\sqrt\gamma\,[ijk]$, the momentum term becomes $[ijk]\,\tilde E^j\tilde B^k$, and the energy term becomes $\sqrt\gamma\,u_{\rm EM}$. This is <a class="ref ref-eq" href="methods-recovery.html#eq-recovery-subtract">Eq. (25)</a>.</li>
+<li><a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a>, Eq. (47), then solves $p_{\rm EOS}(\rho,\varepsilon)-p=0$ for the pressure. Here, instead, the field-free totals go to the ideal-MHD solvers with $B^i=0$, which solve the same fluid problem.</li>
+</ol>
+</section>
+<h2 id="admissible">Admissibility<a class="hlink" href="#admissible" aria-label="Link to this heading">#</a></h2>
+<p>A solve is attempted only if the fluid part admits a subluminal state:</p>
+<div class="eq" id="eq-fixede-admissible"><div class="eq-body">$$
+D&gt;0\quad\text{and}\quad U_{\rm f}&gt;\sqrt{D^2+\gamma^{ij}S_{{\rm f},i}S_{{\rm f},j}} .
+$$</div><span class="eqno">(26)</span></div>
+<p><a class="ref ref-fn" href="ref-functions.html#fn-fixedE_admissible" title="Checks that the fluid part of a state is admissible: D positive and U_f above the momentum bound"><code>fixedE_admissible</code></a> evaluates the inequality with the square root, not in squared form. The same test is part of the acceptance of the implicit stage (<a class="ref ref-eq" href="methods-implicit-stage.html#eq-implicit-accept">Eq. (23)</a>) and of the positivity limiter (<a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a>). A cell that fails it is <code>failed</code> without a solve.</p>
+<h2 id="solve">Solve<a class="hlink" href="#solve" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-fn" href="ref-functions.html#fn-ideal_solver_call" title="Runs one existing ideal-MHD recovery, Palenzuela or RePrimAnd, with ceilings off, and reports success"><code>ideal_solver_call</code></a> runs the Palenzuela solver on a workspace that holds the field-free totals and $B^i=0$, starting from the seed below. If that call reports failure or returns an unusable state, RePrimAnd runs from the same seed. Both calls use:</p>
+<ul>
+<li>the root tolerance $10^{-14}$, a constant in the code, independent of <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-c2p_tol" title="c2p torelance for root finding"><code>Con2PrimFactory::<wbr>c2p_<wbr>tol</code></a>;</li>
+<li>the iteration cap <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-max_iter" title="Maximum allowed number of iterations for root finding"><code>Con2PrimFactory::<wbr>max_<wbr>iter</code></a> (default 30);</li>
+<li>no velocity, magnetization or inverse-beta ceiling (each set to $10^{100}$), no black-hole interior treatment and no soft root acceptance; a separate magnetization cap, off by default, acts in the end-of-step repair (<a class="ref ref-page" href="methods-repair.html#cap">Magnetization cap</a>);</li>
+<li>the graded atmosphere of <a class="ref ref-eq" href="methods-repair.html#eq-atmosphere">Eq. (51)</a> with its temperature replaced by the minimum of the equation of state, so that the solvers' own floors cannot raise the temperature.</li>
+</ul>
+<p>The seed is the last successful recovery of the cell, held in <a class="ref ref-var" href="ref-variables.html#var-AsterX-saved_prims" title="Saved primitive variables as initial guesses for con2prim"><code>saved_prims</code></a>: density, specific energy, electron fraction and velocity, with pressure, temperature and entropy from the equation of state. A saved speed $v\ge1$ is rescaled so that $Wv=$ <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-vw_lim" title="Upper limit for the value of velocity * lorentz_factor "><code>Con2PrimFactory::<wbr>vw_<wbr>lim</code></a> (default 10).</p>
+<h2 id="classify">Classification<a class="hlink" href="#classify" aria-label="Link to this heading">#</a></h2>
+<p>The returned state $(\rho,\varepsilon,p,v^i,W)$ is judged against the totals alone. With $\rho h_{\rm f}W^2=(\rho(1+\varepsilon)+p)W^2$, where $h_{\rm f}$ is the <a class="ref ref-symname" href="ref-notation.html#sym-enthalpy" title="specific enthalpy: Add unity, the specific internal energy and the pressure divided by rest-mass density.">specific enthalpy</a>, and $\delta S_i=\rho h_{\rm f}W^2\,\gamma_{ij}v^j-S_{{\rm f},i}$ (the <a class="ref ref-symname" href="ref-notation.html#sym-dS" title="momentum mismatch: rho h_f W^2 v_i minus the fluid momentum S_f,i, used in the fixed-field closure test.">momentum mismatch</a>), it is <em>usable</em> when $\rho h_{\rm f}W^2$ and $\gamma^{ij}\delta S_i\delta S_j$ are finite, $\rho&gt;0$, $p&gt;0$ and $W\ge1$. An unusable state is <code>failed</code>. A usable state is <code>closed</code> when every condition of</p>
+<div class="eq" id="eq-recovery-closed"><div class="eq-body">$$
+\begin{gathered}
+\eta_{\rm cl}=4W^2\,\epsilon_{\rm c2p},\qquad
+\epsilon_{\rm tot}=\frac{U_{\rm f}+p}{WD}-1-\frac{pW}{D},\\
+|\rho W-D|\le\eta_{\rm cl}D,\quad
+|\rho h_{\rm f}W^2-p-U_{\rm f}|\le\eta_{\rm cl}U_{\rm f},\quad
+\sqrt{\gamma^{ij}\delta S_i\delta S_j}\le\eta_{\rm cl}U_{\rm f},\\
+|p-p_{\rm EOS}(\rho,\epsilon_{\rm tot},Y_e)|\le\eta_{\rm cl}U_{\rm f},\quad
+|\varepsilon-\epsilon_{\rm tot}|\le\eta_{\rm cl}(1+\epsilon_{\rm tot})
+\end{gathered}
+$$</div><span class="eqno">(27)</span></div>
+<p>holds and $\rho$ and $\epsilon_{\rm tot}$ lie inside the tabulated range of the equation of state; otherwise it is <code>adjusted</code>. Here $\epsilon_{\rm c2p}$ is <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-c2p_tol" title="c2p torelance for root finding"><code>Con2PrimFactory::<wbr>c2p_<wbr>tol</code></a> (default $10^{-10}$), $\eta_{\rm cl}$ the <a class="ref ref-symname" href="ref-notation.html#sym-closure-tol" title="closure tolerance: Tolerance of the closed-state test in the fixed-field recovery, built from the recovery tolerance and W^2.">closure tolerance</a>, $\epsilon_{\rm tot}$ the <a class="ref ref-symname" href="ref-notation.html#sym-eps-tot" title="implied specific energy: Specific internal energy implied by the fluid energy, pressure and momentum in the closure test.">implied specific energy</a> and $p_{\rm EOS}$ the <a class="ref ref-symname" href="ref-notation.html#sym-p-eos" title="equation-of-state pressure: Pressure from the equation of state at the recovered density and implied specific energy.">equation-of-state pressure</a>, called with the returned electron fraction $Y_e$. An adjusted state is one the solver returned but that does not reproduce the totals to within $\eta_{\rm cl}$. RePrimAnd is not tried after an adjusted result.</p>
+<h2 id="outcomes">Outcomes and writes<a class="hlink" href="#outcomes" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Outcome</th><th>Primitives written</th><th><a class="ref ref-var" href="ref-variables.html#var-AsterX-saved_prims" title="Saved primitive variables as initial guesses for con2prim"><code>saved_prims</code></a></th><th>Counted</th></tr></thead>
+<tbody>
+<tr><td>0 <code>closed</code></td><td>Recovered state</td><td>Updated</td><td>No</td></tr>
+<tr><td>1 <code>adjusted</code></td><td>Recovered state, or atmosphere below the cut</td><td>Updated</td><td>In the <code>adjusted</code> counter</td></tr>
+<tr><td>2 <code>failed</code></td><td>Seed state</td><td>Unchanged</td><td>No; handled by the repair</td></tr>
+</tbody>
+</table></div>
+<p>A cell with $\tilde D\le\sqrt\gamma\,\rho_{\rm cut}(|\mathbf x|)$ is not solved. It receives the atmosphere density, specific energy, pressure, temperature, entropy and electron fraction with $v^i=0$, and outcome <code>adjusted</code>. Its conserved variables are reset by the end-of-step repair, not here (<a class="ref ref-page" href="methods-repair.html">Atmosphere and end-of-step repair</a>). Every cell also gets <a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a> $=\tilde E^i/\sqrt\gamma$, the stock failure flag <a class="ref ref-var" href="ref-variables.html#var-AsterX-con2prim_flag" title="Flag indicating failure of con2prim"><code>con2prim_flag</code></a>, and the auxiliary fields <a class="ref ref-var" href="ref-variables.html#var-AsterX-zvec" title="Lorentz factor times velocity, W v^i (cell-centred, not checkpointed)."><code>zvec</code></a>, <a class="ref ref-var" href="ref-variables.html#var-AsterX-svec" title="Momentum-like primitive rho h W^2 v^i (cell-centred, not checkpointed)."><code>svec</code></a> and $W$ from the written primitives.</p>
+<p>The <code>adjusted</code> count is summed over processes and printed with the stage counters (<a class="ref ref-page" href="methods-checks.html">Parameter checks, mesh bounds and counters</a>). Failed cells are not counted here; they are found by the repair from <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_c2p_outcome" title="Fixed-E recovery outcome per cell (cell-centred, diagnostic): 0 closed, 1 adjusted, 2 failed."><code>resistive_<wbr>c2p_<wbr>outcome</code></a>.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-c2p_tol" title="c2p torelance for root finding"><code>Con2PrimFactory::<wbr>c2p_<wbr>tol</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-max_iter" title="Maximum allowed number of iterations for root finding"><code>Con2PrimFactory::<wbr>max_<wbr>iter</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-vw_lim" title="Upper limit for the value of velocity * lorentz_factor "><code>Con2PrimFactory::<wbr>vw_<wbr>lim</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_c2p_outcome" title="Fixed-E recovery outcome per cell (cell-centred, diagnostic): 0 closed, 1 adjusted, 2 failed."><code>resistive_<wbr>c2p_<wbr>outcome</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-saved_prims" title="Saved primitive variables as initial guesses for con2prim"><code>saved_prims</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Evec" title="Physical electric field E^i (cell-centred, derived): dEvec divided by sqrt(gamma), set by the fixed-E recovery and the initial data."><code>Evec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Con2Prim" title="Recovers primitives at the stored E (fixed-E recovery) in every post-step call of a step and after each regrid, restriction and recovery; leaves the conserved variables unchanged."><code>AsterX_<wbr>Resistive_<wbr>Con2Prim</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PostStepGroup" title="Runs the resistive post-step in order: E and charge sync, point-value solve and face masks with the fourth-order option (zeroing otherwise), fixed-E recovery, the repair with a test-only repair setting, and outer boundary conditions."><code>AsterX_<wbr>Resistive_<wbr>PostStepGroup</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-fixedE_admissible" title="Checks that the fluid part of a state is admissible: D positive and U_f above the momentum bound"><code>fixedE_admissible</code></a> <span class="where-line">resistive_c2p.hxx lines 24&ndash;30</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-ideal_solver_call" title="Runs one existing ideal-MHD recovery, Palenzuela or RePrimAnd, with ceilings off, and reports success"><code>ideal_solver_call</code></a> <span class="where-line">resistive_c2p.hxx lines 38&ndash;56</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-graded_atmosphere" title="Returns the atmosphere at radius r, falling off as a power law beyond r_atmo, for the resistive recovery, the cell repair and the output projection"><code>graded_atmosphere</code></a> <span class="where-line">resistive_grid.hxx lines 39&ndash;67</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_c2p-hxx.html" title="Fixed-E conservative-to-primitive recovery: the c2p_fixedE solver and its closed, adjusted and failed outcomes; IdealGas only."><code>resistive_c2p.hxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-con2prim-cxx" title="Recovers primitives from conserved variables; the resistive branch uses the stored E and does not write the conserved variables back."><code>con2prim.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_grid-hxx.html" title="Grid helpers: the cell metric, the graded atmosphere used by repairs, and the stage counters."><code>resistive_<wbr>grid.hxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-implicit-stage.html"><span>Previous</span>The implicit stage</a><a class="pager-next" rel="next" href="methods-riemann.html"><span>Next</span>Reconstruction, Riemann solver and wave speeds</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

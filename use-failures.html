@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a run stops | AsterX resistive mode</title>
+<meta name="description" content="Find the message that stopped a resistive run, what triggers it and what to change, and how the failure settings treat a failing cell.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="use-failures">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details open><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures" aria-current="page">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">Using it</p><h1>When a run stops <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Find the message that stopped a resistive run, what triggers it and what to change, and how the failure settings treat a failing cell.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#refusals">Startup refusals</a></li><li class="toc-2"><a href="#stops-during-run">Stops during a run</a></li><li class="toc-2"><a href="#failure-settings">Failure settings</a></li><li class="toc-2"><a href="#stage-chain">What the stage solve tries</a></li><li class="toc-2"><a href="#repair-rule">Which cells the end-of-step repair touches</a></li><li class="toc-2"><a href="#cap">Magnetization ceilings</a></li><li class="toc-2"><a href="#fail-streak">How the fail streak counts</a></li><li class="toc-2"><a href="#warnings">Messages that do not stop the run</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">A resistive run stops at startup when it refuses a setting, and during the run when a recovery fails under the <code>abort</code> fallback, when a cell keeps failing for too many steps, when the evolved-charge bound is exceeded, or when a step skips a stage. Every such stop prints a message whose tag starts with <code>RESISTIVE-</code>. Warnings and reports print and the run continues.</p>
+<ul class="glance">
+<li>Startup refusals name the setting at fault. Change the parameter file and start again.</li>
+<li>By default a cell whose stage solve fails keeps its explicit field, is repaired at the end of the step, and the run continues.</li>
+<li>By default a cell that fails for 8 steps in a row stops the run with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-FAIL-STREAK" title="Stops the run because a cell failed too many steps in a row; gives the count, one cell&#x27;s position, and its |E| and |B|."><code>RESISTIVE-FAIL-STREAK</code></a>.</li>
+<li>The fail-streak action <code>relax_E_to_ohm</code> is not implemented. Choosing it stops the run at the first end-of-step repair.</li>
+<li>Two optional ceilings limit how strongly magnetized a cell may be after the repair. Both are off by default.</li>
+</ul>
+<figure class="figure" id="fig-use-failures-flow"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 458" class="fig" role="img" aria-labelledby="use-failures-flow-t use-failures-flow-d">
+  <title id="use-failures-flow-t">Handling of a cell whose stage solve fails</title>
+  <desc id="use-failures-flow-d">Top-to-bottom flowchart showing what happens after Newton, ideal seed, and stiffness continuation all fail in a cell. If the fallback setting is abort, the run stops immediately; otherwise the default path keeps the explicit electric field, marks the stage flag, and runs end-of-step repair at fixed electric field. Cells that fail repair or sit at atmosphere are reset to atmosphere while keeping electric and magnetic fields, then the fail streak updates and stops the run only if it reaches the streak limit.</desc>
+
+  
+  <rect x="36" y="8" width="360" height="36" rx="5" class="f-box"/>
+  <text x="216" y="23" text-anchor="middle" class="f-label">Stage solve fails in a cell</text>
+  <text x="216" y="38" text-anchor="middle" class="f-small">Newton, ideal seed and continuation all fail</text>
+
+  <line x1="216" y1="44" x2="216" y2="52" class="f-line"/>
+  <path d="M 216,58 L 212.5,51 L 219.5,51 Z" class="f-fill-ink"/>
+
+  
+  <polygon points="216,58 396,81 216,104 36,81" class="f-box"/>
+  <text x="216" y="85" text-anchor="middle" class="f-code">resistive_imp_fallback = abort?</text>
+
+  
+  <line x1="396" y1="81" x2="454" y2="81" class="f-line"/>
+  <path d="M 462,81 L 453,77.5 L 453,84.5 Z" class="f-fill-ink"/>
+  <text x="429" y="75" text-anchor="middle" class="f-small">Yes</text>
+
+  <rect x="462" y="61" width="242" height="40" rx="5" class="f-box"/>
+  <text x="583" y="77" text-anchor="middle" class="f-head">Run stops</text>
+  <text x="583" y="94" text-anchor="middle" class="f-code">RESISTIVE-RECOVERY-FAILED</text>
+
+  
+  <line x1="216" y1="104" x2="216" y2="114" class="f-line"/>
+  <path d="M 216,120 L 212.5,113 L 219.5,113 Z" class="f-fill-ink"/>
+  <text x="224" y="116" class="f-small">No (default)</text>
+
+  
+  <rect x="36" y="120" width="360" height="34" rx="5" class="f-box"/>
+  <text x="216" y="134" text-anchor="middle" class="f-label">Cell keeps the stage's explicit <tspan class="f-math">E</tspan></text>
+  <text x="216" y="148" text-anchor="middle" class="f-small">flag bit set for this stage</text>
+
+  <line x1="216" y1="154" x2="216" y2="160" class="f-line"/>
+  <path d="M 216,166 L 212.5,159 L 219.5,159 Z" class="f-fill-ink"/>
+
+  
+  <rect x="36" y="166" width="360" height="30" rx="5" class="f-box"/>
+  <text x="216" y="185" text-anchor="middle" class="f-label">End of step: repair re-runs recovery at fixed <tspan class="f-math">E</tspan></text>
+
+  <line x1="216" y1="196" x2="216" y2="202" class="f-line"/>
+  <path d="M 216,208 L 212.5,201 L 219.5,201 Z" class="f-fill-ink"/>
+
+  
+  <polygon points="216,208 396,231 216,254 36,231" class="f-box"/>
+  <text x="216" y="235" text-anchor="middle" class="f-label">Recovery fails, or result at atmosphere?</text>
+
+  
+  <line x1="396" y1="231" x2="454" y2="231" class="f-line"/>
+  <path d="M 462,231 L 453,227.5 L 453,234.5 Z" class="f-fill-ink"/>
+  <text x="429" y="225" text-anchor="middle" class="f-small">Yes</text>
+
+  <rect x="462" y="210" width="242" height="42" rx="5" class="f-box"/>
+  <text x="583" y="227" text-anchor="middle" class="f-label">Reset to atmosphere; <tspan class="f-math">E</tspan>, <tspan class="f-math">B</tspan> kept</text>
+  <text x="583" y="244" text-anchor="middle" class="f-code">RESISTIVE-REPAIR</text>
+
+  
+  <line x1="216" y1="254" x2="216" y2="262" class="f-line"/>
+  <path d="M 216,268 L 212.5,261 L 219.5,261 Z" class="f-fill-ink"/>
+  <text x="224" y="264" class="f-small">No</text>
+
+  <rect x="76" y="268" width="280" height="28" rx="5" class="f-box"/>
+  <text x="216" y="286" text-anchor="middle" class="f-label">Keep the recovered primitives</text>
+
+  
+  <line x1="216" y1="296" x2="216" y2="304" class="f-line"/>
+  <path d="M 216,310 L 212.5,303 L 219.5,303 Z" class="f-fill-ink"/>
+
+  <polyline points="583,252 583,328 424,328" class="f-line"/>
+  <path d="M 416,328 L 425,324.5 L 425,331.5 Z" class="f-fill-ink"/>
+
+  
+  <rect x="16" y="310" width="400" height="36" rx="5" class="f-box"/>
+  <text x="216" y="325" text-anchor="middle" class="f-label">Fail streak</text>
+  <text x="216" y="340" text-anchor="middle" class="f-small">+1 if stage 0 flag set or repair failed, else 0</text>
+
+  <line x1="216" y1="346" x2="216" y2="352" class="f-line"/>
+  <path d="M 216,358 L 212.5,351 L 219.5,351 Z" class="f-fill-ink"/>
+
+  
+  <polygon points="216,358 431,386 216,414 1,386" class="f-box"/>
+  <text x="216" y="373" text-anchor="middle" class="f-label">Streak reaches</text>
+  <text x="216" y="388" text-anchor="middle" class="f-code">resistive_fail_streak_limit <tspan class="f-label">(8)?</tspan></text>
+
+  
+  <line x1="431" y1="386" x2="454" y2="386" class="f-line"/>
+  <path d="M 462,386 L 453,382.5 L 453,389.5 Z" class="f-fill-ink"/>
+  <text x="446" y="380" text-anchor="middle" class="f-small">Yes</text>
+
+  <rect x="462" y="366" width="242" height="40" rx="5" class="f-box"/>
+  <text x="583" y="382" text-anchor="middle" class="f-head">Run stops</text>
+  <text x="583" y="399" text-anchor="middle" class="f-code">RESISTIVE-FAIL-STREAK</text>
+
+  
+  <line x1="216" y1="414" x2="216" y2="421" class="f-line"/>
+  <path d="M 216,427 L 212.5,420 L 219.5,420 Z" class="f-fill-ink"/>
+  <text x="224" y="423" class="f-small">No</text>
+
+  <rect x="116" y="427" width="200" height="26" rx="5" class="f-box"/>
+  <text x="216" y="444" text-anchor="middle" class="f-label">Next step</text>
+</svg></div><figcaption>What happens to a cell whose stage solve fails, with the default path in bold.</figcaption></figure>
+<h2 id="refusals">Startup refusals<a class="hlink" href="#refusals" aria-label="Link to this heading">#</a></h2>
+<p>These checks run at startup. All but the equation-of-state check and the large-conductivity warning run again on every step, after each regrid and after recovery, so a setting steered into a refused value also stops the run. The last column says whether the first-run check met the message.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Message</th><th>Trigger</th><th>What to change</th><th>Seen</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SUBCYCLE-AMR" title="Refuses subcycling with more than one AMR level; set CarpetX::use_subcycling to no (the message calls it Driver::use_subcycling) or CarpetX::max_num_levels to 1."><code>RESISTIVE-REFUSE-SUBCYCLE-AMR</code></a></td><td>Subcycling with more than one level</td><td><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-use_subcycling" title="Use subcycling in time"><code>CarpetX::<wbr>use_<wbr>subcycling</code></a> or <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-max_num_levels" title="Maximum number of refinement levels"><code>CarpetX::<wbr>max_<wbr>num_<wbr>levels</code></a></td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR" title="Refuses the run unless the ODESolvers method is IMEX32L or IMEX42L; set the method to one of them."><code>RESISTIVE-REFUSE-INTEGRATOR</code></a></td><td>The integrator is not <code>IMEX32L</code> or <code>IMEX42L</code>, including the default <code>RK2</code></td><td><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a></td><td>Yes, for <code>RK4</code>, unset, and <code>IMEX122</code></td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SIGMA-NONFINITE" title="Refuses the run when conductivity_sigma is not finite; set it to a finite non-negative value."><code>RESISTIVE-REFUSE-SIGMA-NONFINITE</code></a></td><td>The conductivity is not finite</td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></td><td>No. Cactus rejected <code>-1</code> and <code>nan</code> first with a range error.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-EOS" title="Refuses the run when evolution_eos is not IdealGas; set evolution_eos to IdealGas."><code>RESISTIVE-REFUSE-EOS</code></a></td><td>The EOSX evolution equation of state is not IdealGas</td><td>EOSX <code>evolution_eos</code></td><td>Yes, for Hybrid</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GAMMA" title="Refuses the run when the IdealGas gl_gamma is outside (1, 2]; set gl_gamma to a value in that range."><code>RESISTIVE-REFUSE-GAMMA</code></a></td><td>IdealGas with an index outside $(1,2]$</td><td>EOSX <code>gl_gamma</code></td><td>Yes, for 2.5 and 1.0. At 0.9 an EOSX assertion stopped the run first, with no tag.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTERP-FAILED-C2P" title="Refuses the run when interpolate_failed_c2p is yes; set it to no."><code>RESISTIVE-REFUSE-INTERP-FAILED-C2P</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-interpolate_failed_c2p" title="Interpolate those grid points where c2p failed."><code>interpolate_<wbr>failed_<wbr>c2p</code></a> is yes</td><td>Set it to no</td><td>Yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-ENTROPY" title="Refuses the run when c2p_prime or c2p_second is an entropy option or use_entropy_fix is on; use non-entropy choices and turn the fix off."><code>RESISTIVE-REFUSE-ENTROPY</code></a></td><td>An entropy-based primitive recovery is selected, or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_entropy_fix" title="Shall we use inversion based on entropy as a backup?"><code>use_entropy_fix</code></a> is yes</td><td>The recovery choice in Con2PrimFactory, or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_entropy_fix" title="Shall we use inversion based on entropy as a backup?"><code>use_entropy_fix</code></a></td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND" title="Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."><code>RESISTIVE-REFUSE-UCT-2ND</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> is yes without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></td><td>Set <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> to no</td><td>Yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT" title="Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."><code>RESISTIVE-REFUSE-HOFV-NO-UCT</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> is yes without <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a></td><td>Set <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_uct" title="Shall we use the Upwind-CT method to compute the electric field (instead of the fluxCT approach)?"><code>use_uct</code></a> to yes</td><td>Yes</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-LOWORDER-FLUX" title="Refuses the run when loworder_flux is yes; set it to no."><code>RESISTIVE-REFUSE-LOWORDER-FLUX</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-loworder_flux" title="Fall back to Lax-Friedrichs flux on flagged points?"><code>loworder_flux</code></a> is yes</td><td>Set it to no</td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV" title="Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."><code>RESISTIVE-REFUSE-RECON-EPPM-HOFV</code></a></td><td><code>eppm</code> reconstruction with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></td><td>Another ReconX reconstruction</td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS" title="Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."><code>RESISTIVE-REFUSE-GHOSTS</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> with fewer than three ghost zones</td><td><a class="ref ref-param" href="ref-parameters.html#param-CarpetX-ghost_size" title="Number of ghost zones"><code>CarpetX::<wbr>ghost_<wbr>size</code></a></td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-SPEEDSWITCH" title="Refuses the run when resistive_speed_switch_p or resistive_speed_switch_pi0 is zero or negative; set it to a positive value."><code>RESISTIVE-REFUSE-SPEEDSWITCH</code></a></td><td>A speed-switch shape value is zero or less</td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_p" title="Exponent p of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>p</code></a>, <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_speed_switch_pi0" title="Scale Pi_0 of the speed switch; zero or below is refused at startup and on each steered change."><code>resistive_<wbr>speed_<wbr>switch_<wbr>pi0</code></a></td><td>No</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-CAP-HOFV" title="Refuses the run when a cap ceiling is set with use_ho_fv; turn the cap off or run at second order."><code>RESISTIVE-REFUSE-CAP-HOFV</code></a></td><td>A magnetization ceiling is set together with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></td><td>Leave <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_sigma_max" title="Ceiling on b^2/rho that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>sigma_<wbr>max</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_inv_beta_max" title="Ceiling on b^2/(2 p) that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>inv_<wbr>beta_<wbr>max</code></a> at their defaults, or turn the fourth-order option off</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+<p>Each refusal prints an error block from thorn AsterX that names the parameter-check file and line, followed by the tagged message. The launcher then exits with status 1. <a class="ref ref-param" href="ref-parameters.html#param-AsterX-flux_type" title="Flux solver"><code>flux_type</code></a> set to <code>LxF</code> is not refused: the run prints an info line saying the setting is ignored, because resistive fluxes use a light-cone HLLE solver.</p>
+<h2 id="stops-during-run">Stops during a run<a class="hlink" href="#stops-during-run" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Message</th><th>Trigger</th><th>What to change</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-RECOVERY-FAILED" title="Stops the run under resistive_imp_fallback = abort: cells failed the implicit stage solve, or the recovery after a regrid or restriction; prints the count and where in the step."><code>RESISTIVE-RECOVERY-FAILED</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_imp_fallback" title="Action when recovery fails in a stage: abort stops the run; backup_chain keeps predictor E and re-recovers failed cells at step end."><code>resistive_<wbr>imp_<wbr>fallback</code></a> is <code>abort</code> and a stage solve failed in some cell, or a recovery failed during the repair after a regrid or a restriction</td><td>Read the counters before the stop. A smaller <a class="ref ref-param" href="ref-parameters.html#param-CarpetX-dtfac" title="The standard timestep condition dt = dtfac*min(delta_space)"><code>CarpetX::dtfac</code></a> shortens the stage.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-FAIL-STREAK" title="Stops the run because a cell failed too many steps in a row; gives the count, one cell&#x27;s position, and its |E| and |B|."><code>RESISTIVE-FAIL-STREAK</code></a></td><td>A cell reached <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_limit" title="Consecutive failing steps for one cell that trigger the fail-streak action; the default is 8."><code>resistive_<wbr>fail_<wbr>streak_<wbr>limit</code></a> failing steps in a row. The message gives the number of such cells and the position, $|E|$ and $|B|$ of one of them.</td><td>Look at the initial data and the atmosphere near that position.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-GLM-BOUND" title="Refuses the run when evolved-charge alpha (K + kappa_E) dt exceeds 2.50 (IMEX32L) or 2.75 (IMEX42L); lower the time step or kappa_E."><code>RESISTIVE-REFUSE-GLM-BOUND</code></a></td><td>Evolved charge mode, bound above 2.50 (<code>IMEX32L</code>) or 2.75 (<code>IMEX42L</code>), at startup or after a regrid</td><td>See <a class="ref ref-page" href="use-charge.html#glm-bound">The bound an evolved run checks</a>.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-STEER-SHOCK" title="Refuses a steered change of use_deriv_shock_detector during a run with use_ho_fv and shock_pv_fallback on; set the detector before the run starts."><code>RESISTIVE-REFUSE-STEER-SHOCK</code></a></td><td>With <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-AsterX-shock_pv_fallback" title="In HO FV scheme, disable 4th order cell/face averaging when shocks are detected?"><code>shock_pv_fallback</code></a> on, <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_deriv_shock_detector" title="Use shock detection measure (see Berta+ 2025, Kiuchi 2025)?"><code>use_<wbr>deriv_<wbr>shock_<wbr>detector</code></a> changed from its startup value</td><td>Keep the detector setting fixed.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-STAGE-MISMATCH" title="Stops the run: the implicit stage index after a step does not equal the method&#x27;s stage count of 3 or 4."><code>RESISTIVE-STAGE-MISMATCH</code></a></td><td>After a step other than the first, the stage index is not 3 (<code>IMEX32L</code>) or 4 (<code>IMEX42L</code>)</td><td>Check that the integrator did not change during the run.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-NOT-IMPLEMENTED" title="Stops the run because relax_E_to_ohm is not implemented; set resistive_fail_streak_action to abort instead."><code>RESISTIVE-NOT-IMPLEMENTED</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_action" title="Action at the fail-streak limit: abort stops the run; relax_E_to_ohm is not implemented and also stops the run."><code>resistive_<wbr>fail_<wbr>streak_<wbr>action</code></a> is <code>relax_E_to_ohm</code>. The stop comes at the first end-of-step repair, whether or not any cell failed.</td><td>Use <code>abort</code>.</td></tr>
+</tbody>
+</table></div>
+<p>One more stop has no tag: the stage solve reports a stage index outside the stages of the integrator. It points to the same kind of problem as <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-STAGE-MISMATCH" title="Stops the run: the implicit stage index after a step does not equal the method&#x27;s stage count of 3 or 4."><code>RESISTIVE-STAGE-MISMATCH</code></a>.</p>
+<h2 id="failure-settings">Failure settings<a class="hlink" href="#failure-settings" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>Allowed values</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_imp_fallback" title="Action when recovery fails in a stage: abort stops the run; backup_chain keeps predictor E and re-recovers failed cells at step end."><code>resistive_<wbr>imp_<wbr>fallback</code></a></td><td>backup_chain</td><td>backup_chain, abort</td><td>Both values run the full solve chain first. With <code>abort</code> a cell that still fails stops the run at the end of that stage. With <code>backup_chain</code> the cell keeps the stage's explicit field and the end-of-step repair deals with it.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_limit" title="Consecutive failing steps for one cell that trigger the fail-streak action; the default is 8."><code>resistive_<wbr>fail_<wbr>streak_<wbr>limit</code></a></td><td>8</td><td>1 or more</td><td>Failing steps in a row that stop the run.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_action" title="Action at the fail-streak limit: abort stops the run; relax_E_to_ohm is not implemented and also stops the run."><code>resistive_<wbr>fail_<wbr>streak_<wbr>action</code></a></td><td>abort</td><td>abort, relax_E_to_ohm</td><td><code>abort</code> stops the run at the limit. <code>relax_E_to_ohm</code> is not implemented and stops every run that sets it.</td></tr>
+</tbody>
+</table></div>
+<aside class="not-run"><p class="callout-title">Not run</p>
+<pre class="parfile">
+AsterX::resistive_imp_fallback = "abort"
+AsterX::resistive_fail_streak_limit = 8
+AsterX::resistive_fail_streak_action = "abort"
+</pre>
+<p>With <code>abort</code> the run stops at the first stage with a failed cell, which shows where a new setup goes wrong. The checks behind this site ran no failing run.</p>
+</aside>
+<h2 id="stage-chain">What the stage solve tries<a class="hlink" href="#stage-chain" aria-label="Link to this heading">#</a></h2>
+<p>For each cell the stage solve first checks whether the stage's explicit state admits a recovery at fixed field. If it does not, and an ideal-MHD recovery of the same totals also fails, the cell fails at once. Otherwise the solve tries a Newton solve from the grid value, a Newton solve seeded from the ideal-MHD state, and, if <a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_stiffness_continuation" title="Enables continuation in the stiffness for the implicit stage Newton solve; set it to no to skip the continuation."><code>resistive_<wbr>stiffness_<wbr>continuation</code></a> is on and the stiffness is positive, a continuation in stiffness. A cell that fails every attempt is marked failed and keeps the stage's explicit field, not the ideal-MHD value. Its flag bit for that stage is set in <a class="ref ref-var" href="ref-variables.html#var-AsterX-resistive_step_flagged" title="Per-cell flag bits for the stages of the current step (cell-centred, diagnostic); bit 2^stage marks a failed solve; cleared each step."><code>resistive_<wbr>step_<wbr>flagged</code></a> and it is counted in the <code>flagged</code> field of <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a>.</p>
+<h2 id="repair-rule">Which cells the end-of-step repair touches<a class="hlink" href="#repair-rule" aria-label="Link to this heading">#</a></h2>
+<p>The repair looks at a cell when its density is below the atmosphere cut and its recovery did not close, when its recovery failed, when the recovery left it at atmosphere density, or when a stage flagged it during the step. For cells above the cut it runs the recovery again at the stored electric field. It resets a cell to the graded atmosphere when the cell is below the cut, when that recovery fails, or when the result sits at atmosphere density. Otherwise the cell keeps the recovered primitives. A reset keeps the electric and magnetic fields: the repair never writes the densitized field, and it reports the reset cells and the change in the totals with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR" title="Reports cells reset by the end-of-step repair, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR</code></a>.</p>
+<h2 id="cap">Magnetization ceilings<a class="hlink" href="#cap" aria-label="Link to this heading">#</a></h2>
+<p>The end-of-step repair can cap two ratios in every cell: $b^2/\rho$ and $b^2/(2p)$, where $b^2$ is the comoving magnetic field strength. A cell above a ceiling has its density or its pressure raised until it meets the ceiling, and its velocity along the magnetic field is adjusted. The fields are not changed. <a class="ref ref-page" href="methods-repair.html#cap">Magnetization cap</a> gives the equations.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>Allowed values</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_sigma_max" title="Ceiling on b^2/rho that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>sigma_<wbr>max</code></a></td><td>1e100 (off)</td><td>above 0</td><td>Ceiling on $b^2/\rho$. A capped cell gets $\rho=b^2/\sigma_{\max}$.</td></tr>
+<tr><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_inv_beta_max" title="Ceiling on b^2/(2 p) that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>inv_<wbr>beta_<wbr>max</code></a></td><td>1e100 (off)</td><td>above 0</td><td>Ceiling on $b^2/(2p)$. A capped cell gets $p=b^2/(2\beta^{-1}_{\max})$.</td></tr>
+</tbody>
+</table></div>
+<pre class="parfile">
+AsterX::resistive_sigma_max = 100.0
+AsterX::resistive_inv_beta_max = 10.0
+</pre>
+<p>The cap is on when either value is below 1e100. Four things follow from how it is built:</p>
+<ul>
+<li>It acts once per step, at the end, on every cell and not only on the cells the repair selects. The stage solves and the recoveries inside a step do not see it.</li>
+<li>It adds rest mass or internal energy to the cells it changes. With the cap on, every step prints <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP" title="Reports the cells changed by the magnetization cap at the end of the step, with the summed changes in D, tau and S for recovered cells and for reset cells; printed every step while a ceiling is set."><code>RESISTIVE-CAP</code></a> with the number of capped cells and the amounts added (<a class="ref ref-page" href="use-output.html#counters">Read the counters line</a>).</li>
+<li>It cannot be combined with the fourth-order option. A run with both stops with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-CAP-HOFV" title="Refuses the run when a cap ceiling is set with use_ho_fv; turn the cap off or run at second order."><code>RESISTIVE-REFUSE-CAP-HOFV</code></a>.</li>
+<li>The ceilings of the stock recovery, <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-sigma_max" title="Maximum allowed magnetisation: sigma=b^2/rho"><code>Con2PrimFactory::<wbr>sigma_<wbr>max</code></a> and <a class="ref ref-param" href="ref-parameters.html#param-Con2PrimFactory-inv_beta_max" title="Maximum allowed inverse plasma beta: inv_beta=b^2/(2*press)"><code>Con2PrimFactory::<wbr>inv_<wbr>beta_<wbr>max</code></a>, do nothing in a resistive run. A parameter file converted from an ideal setup that still sets one of them prints <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-C2P-CEILINGS" title="Warns at startup when Con2PrimFactory::sigma_max or Con2PrimFactory::inv_beta_max is set in a resistive run: they do nothing there; set the two AsterX cap ceilings instead."><code>RESISTIVE-WARN-C2P-CEILINGS</code></a> at startup and runs without a ceiling.</li>
+</ul>
+<p>Two short runs on the test machine tried the ceilings on the Balsara 1 file at conductivity 1e6. On the right side of that problem $b^2/\rho$ starts at 10 and $b^2/(2p)$ at 6.25.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Line added</th><th>First step</th><th>Later steps</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>AsterX::<wbr>resistive_<wbr>sigma_<wbr>max = 5.0</code></td><td>100 cells capped, the right half of the 50 × 2 × 2 grid</td><td>12 to 44 cells per step</td><td>The density on the right rose from 0.125 to 0.25</td></tr>
+<tr><td><code>AsterX::<wbr>resistive_<wbr>inv_<wbr>beta_<wbr>max = 3.0</code></td><td>96 cells capped</td><td>12 to 60 cells per step</td><td>The pressure on the right rose from 0.1 to 0.208</td></tr>
+</tbody>
+</table></div>
+<p>Both runs finished all 80 steps with exit status 0, printed one <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP" title="Reports the cells changed by the magnetization cap at the end of the step, with the summed changes in D, tau and S for recovered cells and for reset cells; printed every step while a ceiling is set."><code>RESISTIVE-CAP</code></a> line per step, and reset no cell. The first line of the first run:</p>
+<pre class="output">
+INFO (AsterX): RESISTIVE-CAP it=1 n_cap=100 dD=0.059983966359446354 dT=-9.4354948639074921e-07 dS=(2.6648053748969474e-06, 1.2778287131616104e-06, 0) n_cap_reset=0 dD_reset=0 dT_reset=0 dS_reset=(0, 0, 0)
+</pre>
+<p>A third run set <code>Con2PrimFactory::<wbr>sigma_<wbr>max = 100.0</code> instead. It printed <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-C2P-CEILINGS" title="Warns at startup when Con2PrimFactory::sigma_max or Con2PrimFactory::inv_beta_max is set in a resistive run: they do nothing there; set the two AsterX cap ceilings instead."><code>RESISTIVE-WARN-C2P-CEILINGS</code></a> once, and its output files are the same, byte for byte, as those of the run without the line. A fourth run added the fourth-order option to the first one and stopped at startup with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-CAP-HOFV" title="Refuses the run when a cap ceiling is set with use_ho_fv; turn the cap off or run at second order."><code>RESISTIVE-REFUSE-CAP-HOFV</code></a>.</p>
+<aside class="not-run"><p class="callout-title">Not run</p>
+<p>Not run: both ceilings together, a reset cell that takes the drifting state, the cap with mesh refinement or on more than one rank, and a change of either ceiling at a restart.</p>
+</aside>
+
+<h2 id="fail-streak">How the fail streak counts<a class="hlink" href="#fail-streak" aria-label="Link to this heading">#</a></h2>
+<p>Only the end-of-step repair updates the streak. A cell's streak rises by one when its flag for stage index 0 is set or its repair recovery failed, and otherwise returns to zero. With <code>IMEX32L</code> stage index 0 is the first implicit solve, so a failure at the later stages does not count. With <code>IMEX42L</code> stage index 0 has no solve, so only failed repair recoveries count. The streak is checkpointed.</p>
+<h2 id="warnings">Messages that do not stop the run<a class="hlink" href="#warnings" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Message</th><th>What it reports</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-SIGMA-LARGE" title="Warns at startup when conductivity_sigma is above 1e8; the run continues."><code>RESISTIVE-WARN-SIGMA-LARGE</code></a></td><td>Conductivity above 1e8, once at startup. Seen in the first-run check at 1e9.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-GLM-BOUND" title="Warns when an evolved-charge level&#x27;s alpha (K + kappa_E) dt exceeds 1.70 (IMEX32L) or 1.95 (IMEX42L); the run continues."><code>RESISTIVE-WARN-GLM-BOUND</code></a></td><td>Evolved-charge bound above 1.70 (<code>IMEX32L</code>) or 1.95 (<code>IMEX42L</code>)</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-PROJ-WEAKLY-STIFF" title="Warns once if the first IMEX32L step with the output projection active is weakly stiff (minimum alpha sigma dt below 1); the run continues."><code>RESISTIVE-WARN-PROJ-WEAKLY-STIFF</code></a></td><td>Weak stiffness on the first projected step</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CFL" title="Reports the resistive CFL maximum for each refinement level at the end of initialisation and after each regrid; the run continues."><code>RESISTIVE-CFL</code></a></td><td>The light-cone CFL number per level</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REPAIR" title="Reports cells reset by the end-of-step repair, with the summed changes in D, tau and S."><code>RESISTIVE-REPAIR</code></a></td><td>Cells reset by the repair, with a regrid or restrict suffix where it applies</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-CAP" title="Reports the cells changed by the magnetization cap at the end of the step, with the summed changes in D, tau and S for recovered cells and for reset cells; printed every step while a ceiling is set."><code>RESISTIVE-CAP</code></a></td><td>Cells changed by the magnetization cap and the amounts it added, with a regrid or restrict suffix where it applies. Printed only while a ceiling is set.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-WARN-C2P-CEILINGS" title="Warns at startup when Con2PrimFactory::sigma_max or Con2PrimFactory::inv_beta_max is set in a resistive run: they do nothing there; set the two AsterX cap ceilings instead."><code>RESISTIVE-WARN-C2P-CEILINGS</code></a></td><td>A ceiling of the stock recovery is set, once at startup. It has no effect in a resistive run.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-COUNTERS" title="Prints the implicit-stage counters: flagged and adjusted cells and solves that hit the iteration cap, at each stage end and after repair."><code>RESISTIVE-COUNTERS</code></a></td><td>Stage and end-of-step counts. See <a class="ref ref-page" href="use-output.html#counters">Read the counters line</a>.</td></tr>
+<tr><td><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-PROJ" title="Reports how many cells the output projection fell back on; printed only when that count is above zero."><code>RESISTIVE-PROJ</code></a></td><td>Projection fallbacks</td></tr>
+</tbody>
+</table></div>
+<p>Two alerts carry no tag: one about the CarpetX reflux register in multi-level runs (see <a class="ref ref-page" href="use-amr.html">Mesh refinement</a>), and one that positivity is not guaranteed when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_pplim" title="Use positivity preserving limiter?"><code>use_pplim</code></a> is on with <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a>.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_imp_fallback" title="Action when recovery fails in a stage: abort stops the run; backup_chain keeps predictor E and re-recovers failed cells at step end."><code>resistive_<wbr>imp_<wbr>fallback</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_limit" title="Consecutive failing steps for one cell that trigger the fail-streak action; the default is 8."><code>resistive_<wbr>fail_<wbr>streak_<wbr>limit</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_fail_streak_action" title="Action at the fail-streak limit: abort stops the run; relax_E_to_ohm is not implemented and also stops the run."><code>resistive_<wbr>fail_<wbr>streak_<wbr>action</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_sigma_max" title="Ceiling on b^2/rho that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>sigma_<wbr>max</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-resistive_inv_beta_max" title="Ceiling on b^2/(2 p) that the end-of-step repair applies; the default 1e100 turns it off."><code>resistive_<wbr>inv_<wbr>beta_<wbr>max</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairCells" title="Re-runs recovery at the stored E in flagged and failed cells and resets those that still fail, or lie below the atmosphere cut, to the graded atmosphere, keeping E and B."><code>AsterX_<wbr>Resistive_<wbr>RepairCells</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_RepairReport" title="Reduces and prints the repair totals and counters, and stops the run when the fail streak reaches its limit."><code>AsterX_<wbr>Resistive_<wbr>RepairReport</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-magnetization_cap" title="Raises the density and the pressure of a recovered cell until b^2/rho and b^2/(2 p) are at or under the two ceilings, updates the velocity along B with the drift-frame formula and limits the speed; returns true when it changed the cell"><code>magnetization_cap</code></a> <span class="where-line">resistive_c2p.hxx lines 166&ndash;236</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-check_refusals" title="Stops the run on unsupported resistive settings, and warns at startup about a very large conductivity"><code>check_refusals</code></a> <span class="where-line">resistive_params.cxx lines 59&ndash;140</span></li><li><a class="ref ref-fn" href="ref-functions.html#fn-stage_solve" title="Solves one implicit stage through the fallback chain: grid seed, ideal-MHD seed, continuation, then failure"><code>stage_solve</code></a> <span class="where-line">resistive_implicit.hxx lines 215&ndash;278</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-hxx.html" title="Stage solver declarations: Newton iteration with stiffness continuation, the closed-form E update and the cell-average operator A_d."><code>resistive_<wbr>implicit.hxx</code></a></li><li><a class="ref ref-file" href="src-resistive_repair-cxx.html" title="End-of-step repair: resets cells that failed or fell below the atmosphere cut, keeps E and B, counts the fail streak, and reports totals."><code>resistive_<wbr>repair.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_diagnostics-cxx.html" title="Diagnostics: electric field and Joule heating from the conduction current, the stage-index check, and the output projection and its report."><code>resistive_<wbr>diagnostics.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="use-restart.html"><span>Previous</span>Checkpoints and restarts</a><a class="pager-next" rel="next" href="ref-parameters.html"><span>Next</span>Parameters</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

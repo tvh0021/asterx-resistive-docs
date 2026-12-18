@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes in stock AsterX | AsterX resistive mode</title>
+<meta name="description" content="Which changes to stock AsterX, CarpetX, ODESolvers and PDESolvers sit behind the resistive setting, and which reach a run with the mode off.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="fit-stock">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details open><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock" aria-current="page">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it fits into AsterX</p><h1>What changes in stock AsterX <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Which changes to stock AsterX, CarpetX, ODESolvers and PDESolvers sit behind the resistive setting, and which reach a run with the mode off.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#build">In every build</a></li><li class="toc-2"><a href="#behind-the-setting">Behind the setting</a></li><li class="toc-2"><a href="#clauses">Schedule clauses outside the branches</a></li><li class="toc-2"><a href="#other-thorns">CarpetX, ODESolvers and PDESolvers</a></li><li class="toc-2"><a href="#ideal-check">What has been compared</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">Most of what resistive mode changes in AsterX sits behind <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a>. Some changes do not: the resistive sources compile into every AsterX build, six schedule clauses name resistive routines in every run, the ghost exchange after a restriction gives shared points one value, and the CarpetX and ODESolvers changes apply to any run that takes their code path, and the PDESolvers change to any run that uses that thorn. In the one comparison made, at the earlier pair, an ideal run was bit for bit identical to the pre-resistive build.</p>
+<ul class="glance">
+<li>The mode adds no thorn. The setting turns it on.</li>
+<li>Its sources and headers compile into every AsterX build, with the setting on or off.</li>
+<li>Six ordering clauses in the schedule name resistive routines outside any branch on the setting.</li>
+<li>Twelve files in CarpetX, ODESolvers and PDESolvers changed, and none of those changes checks the setting.</li>
+<li>At the earlier pair, an ideal Balsara 1 shock tube with <code>RK4</code> gave output identical in all 135 files to the build before the mode was added.</li>
+</ul>
+<figure class="figure" id="fig-fit-stock-changes"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" class="fig" role="img" aria-labelledby="fit-stock-changes-t fit-stock-changes-d">
+  <title id="fit-stock-changes-t">Stock code changes sorted by whether the resistive setting guards them</title>
+  <desc id="fit-stock-changes-d">Three columns sort changes to stock code. On the left, filled boxes list the AsterX schedule blocks and eight source files guarded behind the resistive setting. In the middle, outlined boxes with warning marks show what reaches every AsterX build or run: two build entries and six schedule clauses attached to stock routines. On the right, dashed boxes list the six changes in CarpetX, ODESolvers and PDESolvers, and in AsterX's ghost exchange, that apply on any matching run path, above a footer noting that, at the earlier pair, an RK4 Balsara 1 ideal run matched the pre-resistive build across all 135 output files.</desc>
+
+  
+  <text x="104" y="21" text-anchor="middle" class="f-head">Behind</text>
+  <text x="104" y="36" text-anchor="middle" class="f-code">use_resistive</text>
+
+  <rect x="12" y="48" width="184" height="36" rx="4" class="f-box-explicit"/>
+  <text x="104" y="63" text-anchor="middle" class="f-code f-on-explicit">schedule.ccl</text>
+  <text x="104" y="77" text-anchor="middle" class="f-small f-on-explicit">guarded blocks</text>
+
+  <rect x="12" y="90" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="108" text-anchor="middle" class="f-code f-on-explicit">fluxes.cxx</text>
+
+  <rect x="12" y="124" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="142" text-anchor="middle" class="f-code f-on-explicit">con2prim.cxx</text>
+
+  <rect x="12" y="158" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="176" text-anchor="middle" class="f-code f-on-explicit">prim2con.cxx</text>
+
+  <rect x="12" y="192" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="210" text-anchor="middle" class="f-code f-on-explicit">rhs.cxx</text>
+
+  <rect x="12" y="226" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="244" text-anchor="middle" class="f-code f-on-explicit">source.cxx</text>
+
+  <rect x="12" y="260" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="278" text-anchor="middle" class="f-code f-on-explicit">tmunu.cxx</text>
+
+  <rect x="12" y="294" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="312" text-anchor="middle" class="f-code f-on-explicit">sync.cxx</text>
+
+  <rect x="12" y="328" width="184" height="28" rx="4" class="f-box-explicit"/>
+  <text x="104" y="346" text-anchor="middle" class="f-code f-on-explicit">ca_pv_conversions.cxx</text>
+
+  
+  <text x="352" y="21" text-anchor="middle" class="f-head">In every run or build</text>
+  <text x="352" y="36" text-anchor="middle" class="f-code">AsterX</text>
+
+  
+  <rect x="208" y="48" width="288" height="38" rx="4" class="f-box"/>
+  <text x="218" y="63" class="f-small">build: <tspan class="f-code">src/make.code.defn</tspan></text>
+  <text x="218" y="78" class="f-small">adds the resistive directory</text>
+  <polygon points="481,53 488,65 474,65" class="f-line"/>
+  <text x="481" y="64" text-anchor="middle" class="f-small">!</text>
+
+  
+  <rect x="208" y="92" width="288" height="38" rx="4" class="f-box"/>
+  <text x="218" y="107" class="f-small">build: <tspan class="f-code">interface.ccl</tspan></text>
+  <text x="218" y="122" class="f-small">include-header lines</text>
+  <polygon points="481,97 488,109 474,109" class="f-line"/>
+  <text x="481" y="108" text-anchor="middle" class="f-small">!</text>
+
+  
+  <rect x="208" y="136" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="150" class="f-small">schedule clause</text>
+  <text x="218" y="165" class="f-code">TmunuBaseX_SetTmunuVars</text>
+  <polygon points="481,141 488,153 474,153" class="f-line"/>
+  <text x="481" y="152" text-anchor="middle" class="f-small">!</text>
+
+  <rect x="208" y="178" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="192" class="f-small">schedule clause</text>
+  <text x="218" y="207" class="f-code">AsterX_SetCellAverage_Initial</text>
+  <polygon points="481,183 488,195 474,195" class="f-line"/>
+  <text x="481" y="194" text-anchor="middle" class="f-small">!</text>
+
+  <rect x="208" y="220" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="234" class="f-small">schedule clause</text>
+  <text x="218" y="249" class="f-code">AsterX_PsiZero_Initial</text>
+  <polygon points="481,225 488,237 474,237" class="f-line"/>
+  <text x="481" y="236" text-anchor="middle" class="f-small">!</text>
+
+  <rect x="208" y="262" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="276" class="f-small">schedule clause</text>
+  <text x="218" y="291" class="f-code">AsterX_InitFaceAvgB</text>
+  <polygon points="481,267 488,279 474,279" class="f-line"/>
+  <text x="481" y="278" text-anchor="middle" class="f-small">!</text>
+
+  <rect x="208" y="304" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="318" class="f-small">schedule clause</text>
+  <text x="218" y="333" class="f-code">AsterX_CalcAuxTermsForAvecPsiRHS</text>
+  <polygon points="481,309 488,321 474,321" class="f-line"/>
+  <text x="481" y="320" text-anchor="middle" class="f-small">!</text>
+
+  <rect x="208" y="346" width="288" height="36" rx="4" class="f-box"/>
+  <text x="218" y="360" class="f-small">schedule clause</text>
+  <text x="218" y="375" class="f-code">AsterX_SourceTerms</text>
+  <polygon points="481,351 488,363 474,363" class="f-line"/>
+  <text x="481" y="362" text-anchor="middle" class="f-small">!</text>
+
+  
+  <text x="608" y="21" text-anchor="middle" class="f-head">Every run on their path</text>
+  <text x="608" y="36" text-anchor="middle" class="f-code" textLength="198" lengthAdjust="spacingAndGlyphs">CarpetX, ODESolvers, PDESolvers</text>
+
+  <rect x="508" y="48" width="200" height="42" rx="4" class="f-box-ghost"/>
+  <text x="608" y="65" text-anchor="middle" class="f-label">Start time</text>
+  <text x="608" y="81" text-anchor="middle" class="f-small">set to Cactus initial time</text>
+
+  <rect x="508" y="98" width="200" height="42" rx="4" class="f-box-ghost"/>
+  <text x="608" y="115" text-anchor="middle" class="f-label">Regrid groups</text>
+  <text x="608" y="131" text-anchor="middle" class="f-small">PreRegrid and PostRegrid</text>
+
+  <rect x="508" y="148" width="200" height="42" rx="4" class="f-box-ghost"/>
+  <text x="608" y="165" text-anchor="middle" class="f-label">Periodic ghost refill</text>
+  <text x="608" y="181" text-anchor="middle" class="f-small">after prolongation</text>
+
+  <rect x="508" y="198" width="200" height="54" rx="4" class="f-box-ghost"/>
+  <text x="608" y="215" text-anchor="middle" class="f-label">Skip groups without storage</text>
+  <text x="608" y="231" text-anchor="middle" class="f-small">checkpoint, output,</text>
+  <text x="608" y="245" text-anchor="middle" class="f-small">solver loops</text>
+
+  <rect x="508" y="260" width="200" height="44" rx="4" class="f-box-ghost"/>
+  <text x="608" y="277" text-anchor="middle" class="f-label">Two-step implicit RHS</text>
+  <text x="608" y="293" text-anchor="middle" class="f-small">subtract first, scale second</text>
+
+  <rect x="508" y="312" width="200" height="56" rx="4" class="f-box-ghost"/>
+  <text x="608" y="329" text-anchor="middle" class="f-label">One value per shared point</text>
+  <text x="608" y="345" text-anchor="middle" class="f-small">in SYNC, prolongation and</text>
+  <text x="608" y="359" text-anchor="middle" class="f-small">AsterX's ghost exchange</text>
+
+  
+  <rect x="12" y="396" width="696" height="46" rx="5" class="f-box"/>
+  <text x="360" y="415" text-anchor="middle" class="f-label">Ideal Balsara 1 shock tube, <tspan class="f-code">RK4</tspan>, one level</text>
+  <text x="360" y="433" text-anchor="middle" class="f-small">At the earlier pair, 135 of 135 output files identical to the pre-resistive build</text>
+</svg></div><figcaption>Changes to stock code, sorted by whether the setting guards them.</figcaption></figure>
+<h2 id="build">In every build<a class="hlink" href="#build" aria-label="Link to this heading">#</a></h2>
+<p><a class="ref ref-file" href="ref-files.html#file-AsterX-src-make-code-defn" title="Build list for AsterX source; it always compiles the resistive subdirectory, and the resistive code runs only when use_resistive is set."><code>make.code.defn</code></a> lists <code>resistive</code> as a subdirectory with no condition, and <a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a> declares the resistive headers and the stock headers they include. Every AsterX build therefore compiles the resistive sources, and a compile error in one of them stops an ideal build too. With the setting off, none of their routines is scheduled and none of their variables gets storage.</p>
+<p>On the Mac, the pinned build needed an extra include path for the CarpetX header <code>schedule.hxx</code>, which two resistive sources include and <a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a> does not declare. Builds that did not need it may have had the header from another thorn. See <a class="ref ref-page" href="start-build.html">Get the code and build</a>.</p>
+<h2 id="behind-the-setting">Behind the setting<a class="hlink" href="#behind-the-setting" aria-label="Link to this heading">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Where</th><th>How the setting chooses</th><th>Run with the mode off</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-AsterX-schedule-ccl" title="Schedules AsterX; resistive entries add the E and charge steps, the implicit solve and the end-of-step repair, and order stock groups."><code>schedule.ccl</code></a></td><td>One block under <code>if (use_<wbr>resistive)</code>; stock entries for flux, stress-energy, right-hand side, recovery and initial conversion moved into <code>if (!use_<wbr>resistive)</code> branches, while the other branch schedules the resistive versions under <code>AsterX_Resistive_</code> aliases</td><td>Schedules the stock routines</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-AsterX-src-fluxes-cxx" title="Drives the hydro flux calculation; ideal and resistive flux routines share one body, and the resistive case adds the field fluxes."><code>fluxes.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-AsterX-src-source-cxx" title="Source-term driver; the resistive branch calls the stress-energy source with the electromagnetic part included."><code>source.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-AsterX-src-tmunu-cxx" title="Stress-energy driver; the resistive branch adds the electromagnetic part using E and the total stress-energy tail."><code>tmunu.cxx</code></a></td><td>The loop bodies moved to included files that compile twice, once for each mode; the resistive flux tail exists only in the resistive copy</td><td>Runs the stock copy</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-AsterX-src-con2prim-cxx" title="Recovers primitives from conserved variables; the resistive branch uses the stored E and does not write the conserved variables back."><code>con2prim.cxx</code></a></td><td>A compile-time flag on the recovery template</td><td>Runs the stock recovery</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-AsterX-src-prim2con-cxx" title="Computes conserved variables from primitives at initial time; the resistive branch adds the electromagnetic part of the conserved variables."><code>prim2con.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-AsterX-src-rhs-cxx" title="Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, and freezing zeroes the E RHS and the evolved charge RHS."><code>rhs.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-AsterX-src-sync-cxx" title="Synchronization code; the resistive branches restrict the E and charge fluxes, apply outer boundaries to Evec, sync edge EMF ghosts, and give the shared points of the vector potential, Psi and IG one value with the fourth-order option. The ghost exchange after restriction also gives faces shared by two boxes one value."><code>sync.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-AsterX-src-ca_pv_conversions-cxx" title="Converts fluid cell averages and point values for the high-order scheme; in resistive runs it also adds the E, charge and GLM point values to the iteration sync."><code>ca_<wbr>pv_<wbr>conversions.cxx</code></a></td><td>Run-time checks of <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a></td><td>Skips the added blocks</td></tr>
+</tbody>
+</table></div>
+<p>The flux restriction keeps its stock condition: it runs when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-restrict_fluxes" title="Restricts the face fluxes from fine to coarse levels at every RHS stage when subcycling is off. The description in the code calls CarpetX::do_reflux off by default; at the pinned commit its default is yes."><code>restrict_fluxes</code></a> is on and subcycling is off, in both modes. The stock ghost exchange that follows a restriction in <a class="ref ref-file" href="ref-files.html#file-AsterX-src-sync-cxx" title="Synchronization code; the resistive branches restrict the E and charge fluxes, apply outer boundaries to Evec, sync edge EMF ghosts, and give the shared points of the vector potential, Psi and IG one value with the fourth-order option. The ghost exchange after restriction also gives faces shared by two boxes one value."><code>sync.cxx</code></a> changed in both modes: on each level with a finer level, it now gives each point shared by two boxes one value, including the two copies at a periodic boundary, instead of filling ghost points only. With subcycling off, it runs for the fluxes when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-restrict_fluxes" title="Restricts the face fluxes from fine to coarse levels at every RHS stage when subcycling is off. The description in the code calls CarpetX::do_reflux off by default; at the pinned commit its default is yes."><code>restrict_fluxes</code></a> is on and either the fourth-order option is on or <a class="ref ref-param" href="ref-parameters.html#param-AsterX-hydro_correction_order" title="Order of accuracy for higher order corrections to hydrodynamic fluxes"><code>hydro_<wbr>correction_<wbr>order</code></a> is above 2, and for G when <a class="ref ref-param" href="ref-parameters.html#param-AsterX-restrict_aux_terms" title="Restrict the auxiliary gauge term G for the Avec RHS fine-to-coarse at every RHS stage before the coarse RHS uses it. The edge electric field E is not restricted: it only enters the Avec RHS on the fine-covered coarse edges themselves, which the driver&#x27;s restriction of Avec overwrites. Only scheduled without subcycling, where every level is at the same time inside ODESolvers_RHS; under subcycling nothing is restricted and the parameter has no effect"><code>restrict_<wbr>aux_<wbr>terms</code></a> is on, <a class="ref ref-param" href="ref-parameters.html#param-AsterX-mag_correction_order" title="Order of accuracy for higher order corrections to magnetic field evolution"><code>mag_<wbr>correction_<wbr>order</code></a> is above 2 and the gauge is the generalized Lorenz gauge.</p>
+<h2 id="clauses">Schedule clauses outside the branches<a class="hlink" href="#clauses" aria-label="Link to this heading">#</a></h2>
+<p>Six stock schedule entries had a resistive routine added to their ordering clause. None sits inside a branch on the setting. With the mode off the named resistive routine is not scheduled.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Stock entry</th><th>Its clause now also names</th><th>Scheduled when</th></tr></thead>
+<tbody>
+<tr><td><code>TmunuBaseX_<wbr>SetTmunuVars</code> in the post-step adjust group</td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PostStepGroup" title="Runs the resistive post-step in order: E and charge sync, point-value solve and face masks with the fourth-order option (zeroing otherwise), fixed-E recovery, the repair with a test-only repair setting, and outer boundary conditions."><code>AsterX_<wbr>Resistive_<wbr>PostStepGroup</code></a></td><td>Fourth order with the shock fallback and the shock detector</td></tr>
+<tr><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SetCellAverage_Initial" title="With the fourth-order option, sets the initial conserved cell averages from the point values."><code>AsterX_<wbr>SetCellAverage_<wbr>Initial</code></a></td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Prim2Con_Initial" title="Computes initial conserved variables from primitives and adds the electromagnetic part, for resistive runs."><code>AsterX_<wbr>Resistive_<wbr>Prim2Con_<wbr>Initial</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_ho_fv" title="HO FV terms"><code>use_ho_fv</code></a></td></tr>
+<tr><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_PsiZero_Initial" title="Sets the gauge scalar Psi to zero at start-up when zero_psi is on."><code>AsterX_<wbr>PsiZero_<wbr>Initial</code></a></td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Prim2Con_Initial" title="Computes initial conserved variables from primitives and adds the electromagnetic part, for resistive runs."><code>AsterX_<wbr>Resistive_<wbr>Prim2Con_<wbr>Initial</code></a></td><td><a class="ref ref-param" href="ref-parameters.html#param-AsterX-zero_psi" title="Set Psi, time component of 4-vector potential, to zero initially?"><code>zero_psi</code></a></td></tr>
+<tr><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_InitFaceAvgB" title="Zeroes the face-averaged staggered magnetic field before the fluxes when use_ho_fv is off."><code>AsterX_<wbr>InitFaceAvgB</code></a></td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Fluxes" title="Computes the light-cone HLLE fluxes of the fluid, B and E, and of the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>Fluxes</code></a></td><td>Second order</td></tr>
+<tr><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_CalcAuxTermsForAvecPsiRHS" title="Builds the edge electric field Ex, Ey, Ez and the gauge terms for the right-hand sides of the vector potential and Psi, after the fluxes."><code>AsterX_<wbr>CalcAuxTermsForAvecPsiRHS</code></a></td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_Fluxes" title="Computes the light-cone HLLE fluxes of the fluid, B and E, and of the charge and GLM scalar when the charge is evolved."><code>AsterX_<wbr>Resistive_<wbr>Fluxes</code></a></td><td>Every run</td></tr>
+<tr><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_SourceTerms" title="Adds the geometric source terms to the right-hand side of the fluid variables."><code>AsterX_<wbr>SourceTerms</code></a></td><td><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_TmunuSource" title="Computes the total fluid and electromagnetic stress-energy used by the right-hand-side source terms."><code>AsterX_<wbr>Resistive_<wbr>TmunuSource</code></a></td><td>Every run</td></tr>
+</tbody>
+</table></div>
+<h2 id="other-thorns">CarpetX, ODESolvers and PDESolvers<a class="hlink" href="#other-thorns" aria-label="Link to this heading">#</a></h2>
+<p>None of these changes reads <a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a>. Each applies to every run that takes its code path.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>File</th><th>Change</th><th>Runs it reaches</th></tr></thead>
+<tbody>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-schedule-cxx" title="Schedule driver; runs the PreRegrid and PostRegrid groups around each regrid and sets the time to the initial time after setup."><code>schedule.cxx</code></a></td><td>After the grid setup resets the time to 0, the time is set to the Cactus initial time</td><td>Every run. A run starting at time 0 is unchanged.</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-CarpetX-schedule-ccl" title="CarpetX schedule; adds the CarpetX_PreRegrid and CarpetX_PostRegrid groups, which exist in every run, not only resistive ones."><code>schedule.ccl</code></a>, <a class="ref ref-file" href="ref-files.html#file-CarpetX-src-schedule-cxx" title="Schedule driver; runs the PreRegrid and PostRegrid groups around each regrid and sets the time to the initial time after setup."><code>schedule.cxx</code></a></td><td>Two empty groups, <code>CarpetX_PreRegrid</code> and <code>CarpetX_<wbr>PostRegrid</code>, traversed before and after each regrid</td><td>Every run that regrids. AsterX, CarpetX and ODESolvers schedule nothing in them.</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-fillpatch-cxx" title="Fill-patch routines. A same-level sync gives each point shared by two boxes one value, the copy of the lowest-numbered box, except the two copies on a periodic boundary; prolongation refills periodic ghosts after the coarse-to-fine copy. Both reach every run, not only resistive ones."><code>fillpatch.cxx</code></a></td><td>After prolongation, ghosts across a periodic face are refilled from their periodic images instead of keeping interpolated coarse data</td><td>Refined runs with periodic faces</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-fillpatch-cxx" title="Fill-patch routines. A same-level sync gives each point shared by two boxes one value, the copy of the lowest-numbered box, except the two copies on a periodic boundary; prolongation refills periodic ghosts after the coarse-to-fine copy. Both reach every run, not only resistive ones."><code>fillpatch.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-CarpetX-src-fillpatch-hxx" title="Declarations of the fill-patch routines; the prolongation routines now run in three phases and take a third task manager, and the sync inside them gives shared points one value, in every run."><code>fillpatch.hxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-CarpetX-src-sync_restrict-cxx" title="Synchronization and restriction entry points; each prolongating sync runs one more task batch, which finishes the copy into the fine level, in every run."><code>sync_restrict.cxx</code></a></td><td>Sync and prolongation give each point shared by two boxes one value, the copy of the lowest-numbered box, except the two copies of a point on a periodic boundary. Prolongation runs in three phases so that each level reads a coarse level that is already reconciled.</td><td>Runs with more than one box on a level and vertex-, edge- or face-centred variables change wherever the two copies of a shared point still differ when SYNC runs. Cell-centred variables are unaffected.</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-io-cxx" title="Checkpoint, recovery and output; skips groups with no storage, in every run."><code>io.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-CarpetX-src-io_openpmd-cxx" title="openPMD output; skips groups with no storage, in every run."><code>io_openpmd.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-CarpetX-src-io_silo-cxx" title="Silo output; skips groups with no storage, in every run."><code>io_silo.cxx</code></a></td><td>Checkpoint, recovery and output skip groups that have no storage</td><td>Runs that checkpoint or write openPMD or Silo output</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx" title="ODE solver driver; skips empty groups, and in the implicit increment subtracts before scaling, in every run."><code>odesolvers_<wbr>solve.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve_subcycling-cxx" title="Subcycling ODE driver; skips empty groups and applies the same implicit-increment order, in every run."><code>odesolvers_<wbr>solve_<wbr>subcycling.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-solve-hxx" title="Solver header; the mark_invalid routine skips empty groups, in every run."><code>solve.hxx</code></a></td><td>The solver loops skip groups that have no storage</td><td>Every ODESolvers run</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx" title="ODE solver driver; skips empty groups, and in the implicit increment subtracts before scaling, in every run."><code>odesolvers_<wbr>solve.cxx</code></a>, <a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve_subcycling-cxx" title="Subcycling ODE driver; skips empty groups and applies the same implicit-increment order, in every run."><code>odesolvers_<wbr>solve_<wbr>subcycling.cxx</code></a></td><td>The effective implicit right-hand side subtracts the stage base first and scales second, instead of scaling both terms</td><td>IMEX runs, ideal or resistive. Results can change in the last bits.</td></tr>
+<tr><td><a class="ref ref-file" href="ref-files.html#file-PDESolvers-src-solve-cxx" title="Nonlinear solver of PDESolvers; the two syncs that classify and number grid points fill ghosts only, so a point shared by two boxes keeps one index per box, and the prolongation call takes the added task manager. Reaches PDESolvers runs only."><code>solve.cxx</code></a></td><td>The two syncs that classify and number grid points fill ghosts only, so that the new sync does not merge the copies of a shared point into one unknown</td><td>Runs that use PDESolvers</td></tr>
+</tbody>
+</table></div>
+<h2 id="ideal-check">What has been compared<a class="hlink" href="#ideal-check" aria-label="Link to this heading">#</a></h2>
+<p>The first-run check ran the ideal Balsara 1 shock tube from AsterX's test set (50 cells, 80 iterations, <code>RK4</code>, one level, one rank) with a build of the mode and with a build of the commits just before the mode was added. All 135 output files were bit for bit identical. That run takes the stock branches, the two unconditional clauses and the solver-loop change, but no IMEX method, refinement, periodic prolongation, checkpoint, openPMD or Silo output, or fourth-order option. Those paths have not been compared. The comparison was first made at an earlier pair. On 18 December 2026 the same run with a build of the pair this site describes, which adds the shared-point correction in the table above, gave the same 135 files.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-use_resistive" title="Turns on resistive GRMHD, which evolves the electric field; requires IMEX32L or IMEX42L and is off by default."><code>use_resistive</code></a></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="ref-files.html#file-AsterX-schedule-ccl" title="Schedules AsterX; resistive entries add the E and charge steps, the implicit solve and the end-of-step repair, and order stock groups."><code>schedule.ccl</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-src-make-code-defn" title="Build list for AsterX source; it always compiles the resistive subdirectory, and the resistive code runs only when use_resistive is set."><code>make.code.defn</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-schedule-cxx" title="Schedule driver; runs the PreRegrid and PostRegrid groups around each regrid and sets the time to the initial time after setup."><code>schedule.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-fillpatch-cxx" title="Fill-patch routines. A same-level sync gives each point shared by two boxes one value, the copy of the lowest-numbered box, except the two copies on a periodic boundary; prolongation refills periodic ghosts after the coarse-to-fine copy. Both reach every run, not only resistive ones."><code>fillpatch.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-CarpetX-src-io-cxx" title="Checkpoint, recovery and output; skips groups with no storage, in every run."><code>io.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx" title="ODE solver driver; skips empty groups, and in the implicit increment subtracts before scaling, in every run."><code>odesolvers_<wbr>solve.cxx</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="fit-files.html"><span>Previous</span>Files</a><a class="pager-next" rel="next" href="use-conductivity.html"><span>Next</span>Conductivity and the time step</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>

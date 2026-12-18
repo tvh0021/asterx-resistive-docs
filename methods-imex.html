@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stiffness and the IMEX split | AsterX resistive mode</title>
+<meta name="description" content="The conduction term of the electric field equation is advanced implicitly and every other term explicitly, with one of two additive Runge-Kutta tableaux.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/figures.css">
+
+<script src="assets/theme-init.js"></script>
+</head>
+<body data-slug="methods-imex">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="sr">Pages</span></button>
+<a class="brand" href="index.html">AsterX resistive mode</a>
+<div class="search" role="search">
+<label class="sr" for="q">Search the documentation</label>
+<input id="q" type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false">
+<ol id="results" class="results" hidden></ol>
+</div>
+<button class="theme-btn" type="button" aria-label="Dark theme"><span class="t-opt t-light" aria-hidden="true">Light</span><span class="t-opt t-dark" aria-hidden="true">Dark</span></button>
+</header>
+
+<div class="layout">
+<nav id="sidebar" class="nav" aria-label="Pages">
+<ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details open><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp" open><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp" open><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex" aria-current="page">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
+<div class="strip"><span class="strip-ver">v1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>d3d27309</code></span><span>CarpetX <code>803889437</code></span></div>
+</nav>
+<main id="main" class="article" tabindex="-1">
+<div class="art-head" id="page-head">
+<p class="crumb">How it is built</p><h1>Stiffness and the IMEX split <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">The conduction term of the electric field equation is advanced implicitly and every other term explicitly, with one of two additive Runge-Kutta tableaux.</p>
+</div>
+<aside class="rail" id="page-toc">
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#stiff-term">The stiff term</a></li><li class="toc-2"><a href="#stage">Stage and update as implemented</a></li><li class="toc-2"><a href="#tableaux">The two tableaux</a></li><li class="toc-3"><a href="#imex32l">IMEX32L</a></li><li class="toc-3"><a href="#imex42l">IMEX42L</a></li><li class="toc-2"><a href="#hooks">Hooks</a></li></ul></nav></details>
+</aside>
+<div class="art-body" id="page-body">
+
+<p class="lead">At large conductivity the conduction term relaxes the electric field on the time scale $1/(\alpha\sigma)$, far shorter than the light-crossing time of a cell. A resistive run advances that term implicitly and all other terms explicitly, with an additive implicit-explicit Runge-Kutta method in which the ODE solver forms every stage and the resistive mode supplies the implicit operator.</p>
+<ul class="glance">
+<li>The only implicit term is the conduction source $-\alpha\sqrt\gamma\,\sigma W r^i$ of the densitized electric field. In evolved charge mode the charge follows it through a current flux.</li>
+<li><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a> must be <code>IMEX32L</code> or <code>IMEX42L</code>; any other method is refused at start-up.</li>
+<li><code>IMEX32L</code> has three stages, each with an implicit solve of length $\gamma_{\rm IMEX}\Delta t$. <code>IMEX42L</code> has four stages; the first evaluates the stiff term without a solve and the other three solve with lengths $\Delta t/4$, $\Delta t/3$ and $\Delta t/6$.</li>
+<li>The implicit contribution of a solved stage is the increment of the solve divided by its length, taken before the recovery runs.</li>
+</ul>
+<figure class="figure" id="fig-methods-imex-stages"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" class="fig" role="img" aria-labelledby="methods-imex-stages-t methods-imex-stages-d">
+  <title id="methods-imex-stages-t">Stage abscissae and solve lengths of IMEX32L and IMEX42L</title>
+  <desc id="methods-imex-stages-d">Two horizontal timelines from t^n to t^n plus dt compare IMEX32L and IMEX42L. Open blue circles above each line mark explicit abscissae and filled magenta circles below mark implicit abscissae. IMEX32L runs three implicit solves of length gamma_IMEX dt; IMEX42L evaluates R at the base in stage 1 with no solve, then runs three solves of lengths dt/4, dt/3, and dt/6. Boxes on the right show the final update formula and weights for each tableau.</desc>
+
+  
+  <circle cx="90" cy="18" r="5" class="f-box-explicit"/>
+  <text x="102" y="22" class="f-small">explicit abscissa <tspan class="f-math">c<tspan baseline-shift="super" font-size="9">ex</tspan></tspan></text>
+
+  <circle cx="242" cy="18" r="5" class="f-fill-implicit"/>
+  <text x="254" y="22" class="f-small">implicit abscissa <tspan class="f-math">c<tspan baseline-shift="super" font-size="9">im</tspan></tspan></text>
+
+  <rect x="394" y="12" width="24" height="12" rx="3" class="f-box-implicit"/>
+  <text x="424" y="22" class="f-small">implicit solve (length <tspan class="f-math">h</tspan>)</text>
+
+  
+  <text x="14" y="56" class="f-code">IMEX32L</text>
+  <text x="90" y="56" class="f-small"><tspan class="f-math">&#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan></tspan> = 1 &#x2212; 1/&#x221A;2 &#x2248; 0.2929</text>
+
+  
+  <line x1="72" y1="100" x2="420" y2="100" class="f-line"/>
+  <line x1="72" y1="92" x2="72" y2="108" class="f-line"/>
+  <line x1="246" y1="95" x2="246" y2="105" class="f-grid"/>
+  <line x1="420" y1="92" x2="420" y2="108" class="f-line"/>
+  <text x="60" y="104" text-anchor="end" class="f-math">t<tspan baseline-shift="super" font-size="10">n</tspan></text>
+  <text x="428" y="104" class="f-math">t<tspan baseline-shift="super" font-size="10">n</tspan>+&#x0394;t</text>
+
+  
+  <circle cx="72" cy="84" r="5" class="f-box-explicit"/>
+  <text x="72" y="74" text-anchor="middle" class="f-small f-on-explicit">0</text>
+
+  <circle cx="246" cy="84" r="5" class="f-box-explicit"/>
+  <text x="246" y="74" text-anchor="middle" class="f-small f-on-explicit">1/2</text>
+
+  <circle cx="420" cy="84" r="5" class="f-box-explicit"/>
+  <text x="420" y="74" text-anchor="middle" class="f-small f-on-explicit">1</text>
+
+  
+  <circle cx="174" cy="116" r="5" class="f-fill-implicit"/>
+  <text x="174" y="133" text-anchor="middle" class="f-math f-on-implicit">&#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan></text>
+
+  <circle cx="246" cy="116" r="5" class="f-fill-implicit"/>
+  <text x="246" y="133" text-anchor="middle" class="f-small f-on-implicit">1/2</text>
+
+  <circle cx="318" cy="116" r="5" class="f-fill-implicit"/>
+  <text x="318" y="133" text-anchor="middle" class="f-math f-on-implicit">1&#x2212;&#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan></text>
+
+  
+  <rect x="108" y="142" width="126" height="22" rx="4" class="f-box-implicit"/>
+  <text x="171" y="157" text-anchor="middle" class="f-small f-on-implicit">solve, <tspan class="f-math f-on-implicit">h = &#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan>&#x0394;t</tspan></text>
+
+  <rect x="183" y="170" width="126" height="22" rx="4" class="f-box-implicit"/>
+  <text x="246" y="185" text-anchor="middle" class="f-small f-on-implicit">solve, <tspan class="f-math f-on-implicit">h = &#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan>&#x0394;t</tspan></text>
+
+  <rect x="258" y="142" width="126" height="22" rx="4" class="f-box-implicit"/>
+  <text x="321" y="157" text-anchor="middle" class="f-small f-on-implicit">solve, <tspan class="f-math f-on-implicit">h = &#x03B3;<tspan baseline-shift="sub" font-size="9">IMEX</tspan>&#x0394;t</tspan></text>
+
+  
+  <rect x="480" y="66" width="228" height="84" rx="5" class="f-box"/>
+  <text x="594" y="88" text-anchor="middle" class="f-math">U<tspan baseline-shift="super" font-size="10">n+1</tspan> = U<tspan baseline-shift="super" font-size="10">n</tspan> + &#x0394;t &#x2211;(b<tspan baseline-shift="super" font-size="9">ex</tspan>F + b<tspan baseline-shift="super" font-size="9">im</tspan>g)</text>
+  <text x="594" y="114" text-anchor="middle" class="f-small"><tspan class="f-math">b<tspan baseline-shift="super" font-size="9">ex</tspan> = b<tspan baseline-shift="super" font-size="9">im</tspan></tspan> = (1/6, 1/6, 2/3)</text>
+  <text x="594" y="135" text-anchor="middle" class="f-small">3 solves; stages 1, 2, 3</text>
+
+  
+  <line x1="14" y1="208" x2="708" y2="208" class="f-grid"/>
+
+  
+  <text x="14" y="232" class="f-code">IMEX42L</text>
+
+  
+  <line x1="72" y1="276" x2="420" y2="276" class="f-line"/>
+  <line x1="72" y1="268" x2="72" y2="284" class="f-line"/>
+  <line x1="246" y1="268" x2="246" y2="284" class="f-line"/>
+  <line x1="420" y1="268" x2="420" y2="284" class="f-line"/>
+  <text x="60" y="280" text-anchor="end" class="f-math">t<tspan baseline-shift="super" font-size="10">n</tspan></text>
+  <text x="428" y="280" class="f-math">t<tspan baseline-shift="super" font-size="10">n</tspan>+&#x0394;t</text>
+
+  
+  <circle cx="72" cy="260" r="5" class="f-box-explicit"/>
+  <text x="72" y="250" text-anchor="middle" class="f-small f-on-explicit">0</text>
+
+  <circle cx="235" cy="260" r="5" class="f-box-explicit"/>
+  <circle cx="257" cy="260" r="5" class="f-box-explicit"/>
+  <text x="246" y="250" text-anchor="middle" class="f-small f-on-explicit">1/2, 1/2</text>
+
+  <circle cx="420" cy="260" r="5" class="f-box-explicit"/>
+  <text x="420" y="250" text-anchor="middle" class="f-small f-on-explicit">1</text>
+
+  
+  <circle cx="72" cy="292" r="5" class="f-fill-implicit"/>
+  <text x="72" y="309" text-anchor="middle" class="f-small f-on-implicit">0</text>
+
+  <circle cx="235" cy="292" r="5" class="f-fill-implicit"/>
+  <circle cx="257" cy="292" r="5" class="f-fill-implicit"/>
+  <text x="246" y="309" text-anchor="middle" class="f-small f-on-implicit">1/2, 1/2</text>
+
+  <circle cx="420" cy="292" r="5" class="f-fill-implicit"/>
+  <text x="420" y="309" text-anchor="middle" class="f-small f-on-implicit">1</text>
+
+  
+  <rect x="14" y="320" width="124" height="24" rx="4" class="f-box"/>
+  <text x="76" y="336" text-anchor="middle" class="f-small"><tspan class="f-math">R</tspan> at base, no solve</text>
+
+  
+  <rect x="158" y="320" width="84" height="24" rx="4" class="f-box-implicit"/>
+  <text x="200" y="336" text-anchor="middle" class="f-small f-on-implicit"><tspan class="f-math f-on-implicit">h = &#x0394;t</tspan>/4</text>
+
+  <rect x="250" y="320" width="84" height="24" rx="4" class="f-box-implicit"/>
+  <text x="292" y="336" text-anchor="middle" class="f-small f-on-implicit"><tspan class="f-math f-on-implicit">h = &#x0394;t</tspan>/3</text>
+
+  
+  <rect x="378" y="320" width="84" height="24" rx="4" class="f-box-implicit"/>
+  <text x="420" y="336" text-anchor="middle" class="f-small f-on-implicit"><tspan class="f-math f-on-implicit">h = &#x0394;t</tspan>/6</text>
+
+  
+  <rect x="480" y="242" width="228" height="84" rx="5" class="f-box"/>
+  <text x="594" y="264" text-anchor="middle" class="f-math">U<tspan baseline-shift="super" font-size="10">n+1</tspan> = U<tspan baseline-shift="super" font-size="10">n</tspan> + &#x0394;t &#x2211;(b<tspan baseline-shift="super" font-size="9">ex</tspan>F + b<tspan baseline-shift="super" font-size="9">im</tspan>g)</text>
+  <text x="594" y="290" text-anchor="middle" class="f-small"><tspan class="f-math">b<tspan baseline-shift="super" font-size="9">ex</tspan> = b<tspan baseline-shift="super" font-size="9">im</tspan></tspan> = (1/6, 1/3, 1/3, 1/6)</text>
+  <text x="594" y="311" text-anchor="middle" class="f-small">1 eval + 3 solves; stages 1&#x2013;4</text>
+</svg></div><figcaption>Stage times of the two accepted tableaux. Each filled bar is one implicit solve of the conduction term; the explicit right-hand side is evaluated at the open circles.</figcaption></figure>
+<h2 id="stiff-term">The stiff term<a class="hlink" href="#stiff-term" aria-label="Link to this heading">#</a></h2>
+<p>The evolved electric field is the densitized field $\tilde E^i=\sqrt\gamma E^i$ in <a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a>. Its right-hand side is split into an explicit part and the conduction part, with the Ohm bracket $r^i$ of <a class="ref ref-eq" href="methods-ohm.html#eq-ohm-current">Eq. (3)</a>:</p>
+<div class="eq" id="eq-imex-split"><div class="eq-body">$$
+\partial_t\tilde E^i = F^i_{\rm ex} + R^i,
+\qquad
+R^i = -\alpha\sqrt\gamma\,\sigma W\,r^i .
+$$</div><span class="eqno">(16)</span></div>
+<p>$R^i$ is the electric field component of the <a class="ref ref-symname" href="ref-notation.html#sym-stiff" title="implicit source vector: Only the electric components contain the local conduction source.">implicit source vector</a>. It is the conduction term of <a class="ref ref-eq" href="methods-maxwell.html#eq-ampere">Eq. (4)</a> and is evaluated by <a class="ref ref-fn" href="ref-functions.html#fn-implicit_rhs_E" title="Returns the stiff source of the densitized electric field: minus alpha sqrt(gamma) times the conduction current"><code>implicit_rhs_E</code></a>. $F^i_{\rm ex}$ holds the flux divergence, the convection current, the shift-derivative source and, in evolved charge mode, the cleaning source; <a class="ref ref-page" href="methods-riemann.html">Reconstruction, Riemann solver and wave speeds</a> and <a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a> give their discrete forms. The fluid, the vector potential and the scalar potential have no implicit part. In evolved charge mode the implicit part of the charge equation is the divergence of the conduction flux, applied with the same stage weights (<a class="ref ref-page" href="methods-charge-discrete.html">Discretising the charge equation</a>); the cleaning scalar has none.</p>
+<section class="bridge" data-from="beaudoin2026"><p class="bridge-title">From <a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a> to this code</p>
+<ol>
+<li><a class="ref ref-cite" href="project-references.html#ref-palenzuela2009" title="Beyond ideal MHD: towards a more realistic modeling of relativistic astrophysical plasmas">Palenzuela et al. 2009</a>, Eq. (37), and <a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a>, Eq. (33), write a relaxation system as $\partial_t\mathbf U=F(\mathbf U)+\varepsilon^{-1}R(\mathbf U)$. <a class="ref ref-cite" href="project-references.html#ref-dionysopoulou2013" title="General-relativistic resistive magnetohydrodynamics in three dimensions: Formulation and tests">Dionysopoulou et al. 2013</a>, Eq. (31), uses the same form with $\varepsilon=1/\sigma$.</li>
+<li>Take $\mathbf U$ to be the full evolved state and absorb $\varepsilon^{-1}$ into $R$, so that $R$ carries the factor $\sigma$. Its electric component is <a class="ref ref-eq" href="methods-imex.html#eq-imex-split">Eq. (16)</a>. In evolved charge mode the same conduction term supplies the implicit charge flux of <a class="ref ref-eq" href="methods-charge-discrete.html#eq-charge-stage-flux">Eq. (42)</a>. Every other component of $R$ is zero.</li>
+<li><a class="ref ref-cite" href="project-references.html#ref-beaudoin2026" title="Extending the infrastructure of the BAM code towards resistive general-relativistic magnetohydrodynamics: tests and first applications">Beaudoin et al. 2026</a>, Eqs. (34) and (35), give the stage and final update of an additive Runge-Kutta method, with the implicit term of stage $i$ evaluated at the unknown stage state.</li>
+<li>Write the implicit stage as a solve of $\mathbf U^{(i)}=\mathbf U_*^{(i)}+a_{ii}\Delta t\,\mathbf R(\mathbf U^{(i)})$ about a base $\mathbf U_*^{(i)}$ that collects all earlier contributions. The code carries out that solve with the implicit hook $\mathcal S_h$ and, in later stages, replaces $\mathbf R(\mathbf U^{(i)})$ by the increment of the hook divided by $a_{ii}\Delta t$. This is <a class="ref ref-eq" href="methods-imex.html#eq-imex-stage">Eq. (17)</a>. The two forms agree wherever the hook solves the local equation exactly.</li>
+</ol>
+</section>
+<h2 id="stage">Stage and update as implemented<a class="hlink" href="#stage" aria-label="Link to this heading">#</a></h2>
+<p>The ODE solver holds the old state $\mathbf U^n$, the explicit right-hand sides $\mathbf F_{\rm ex}^{(j)}$ and the implicit contributions $\mathbf g^{(j)}$ of the completed stages. Stage $i$ is formed as</p>
+<div class="eq" id="eq-imex-stage"><div class="eq-body">$$
+\begin{aligned}
+\mathbf U_*^{(i)} &amp;= \mathbf U^n + \Delta t\sum_{j&lt;i}\Big(a^{\rm ex}_{ij}\,\mathbf F_{\rm ex}^{(j)} + a_{ij}\,\mathbf g^{(j)}\Big),\\
+a_{ii}=0:&amp;\quad \mathbf U^{(i)}=\mathbf U_*^{(i)},\qquad \mathbf g^{(i)}=\mathbf R\big(\mathbf U_*^{(i)}\big),\\
+a_{ii}\neq0:&amp;\quad \mathbf U^{(i)}=\mathcal S_h\big(\mathbf U_*^{(i)}\big),\quad h=a_{ii}\Delta t,\qquad
+\mathbf g^{(i)}=\frac{\mathbf U^{(i)}-\mathbf U_*^{(i)}}{h},\\
+&amp;\quad \mathbf F_{\rm ex}^{(i)}=\mathbf F_{\rm ex}\big(\mathbf U^{(i)}\big).
+\end{aligned}
+$$</div><span class="eqno">(17)</span></div>
+<p>Here $\mathbf U_*^{(i)}$ is the <a class="ref ref-symname" href="ref-notation.html#sym-stage-base" title="stage base: State built from the step start and the explicit and implicit increments of earlier stages, before the implicit solve of stage i.">stage base</a>, $\mathbf U^{(i)}$ the <a class="ref ref-symname" href="ref-notation.html#sym-stage-state" title="stage state: State at stage i of the IMEX step, after the implicit solve of that stage.">stage state</a>, $\mathbf F_{\rm ex}$ the <a class="ref ref-symname" href="ref-notation.html#sym-rhs-ex" title="explicit right-hand side: Flux divergence and explicit sources; the electric part carries no conduction term.">explicit right-hand side</a> and $\mathbf g^{(i)}$ the <a class="ref ref-symname" href="ref-notation.html#sym-imp-increment" title="implicit increment: Implicit right-hand side of stage i, the change of the implicit solve divided by the stage length.">implicit increment</a>. $a^{\rm ex}_{ij}$ are the <a class="ref ref-symname" href="ref-notation.html#sym-explicit-tableau" title="explicit coefficients: These weights combine earlier explicit stage derivatives.">explicit coefficients</a>, $a_{ij}$ the <a class="ref ref-symname" href="ref-notation.html#sym-imp-tableau" title="implicit coefficients: These tableau entries weight implicit stage derivatives.">implicit coefficients</a> and $h$ the <a class="ref ref-symname" href="ref-notation.html#sym-h" title="stage length: The implicit update uses the diagonal coefficient times the full time step.">stage length</a>. $\mathcal S_h$ is the <a class="ref ref-symname" href="ref-notation.html#sym-stage-hook" title="implicit hook: The operator the mode supplies for a diagonal stage. In every cell it attempts the solve of the conduction term over the stage length, and in evolved charge mode it applies the matching charge update.">implicit hook</a>: in every cell it attempts the solve $\tilde E^i=\tilde E_*^i+h\,R^i$, with $R^i$ at the solved state (<a class="ref ref-page" href="methods-implicit-stage.html">The implicit stage</a>), and in evolved charge mode it updates the charge with the divergence of the conduction flux (<a class="ref ref-eq" href="methods-charge-discrete.html#eq-charge-stage-flux">Eq. (42)</a>). $\mathbf F_{\rm ex}^{(i)}$ is evaluated at the explicit stage time, after a recovery has refreshed the primitives and the ghost zones. The final state is</p>
+<div class="eq" id="eq-imex-update"><div class="eq-body">$$
+\mathbf U^{n+1} = \mathbf U^n + \Delta t\sum_{i}\Big(b^{\rm ex}_i\,\mathbf F_{\rm ex}^{(i)} + b^{\rm im}_i\,\mathbf g^{(i)}\Big),
+$$</div><span class="eqno">(18)</span></div>
+<p>with the <a class="ref ref-symname" href="ref-notation.html#sym-weights-ex" title="explicit weights: These coefficients combine explicit stage derivatives in the final update.">explicit weights</a> $b^{\rm ex}_i$ and <a class="ref ref-symname" href="ref-notation.html#sym-weights-imp" title="implicit weights: These coefficients combine implicit stage derivatives in the final update.">implicit weights</a> $b^{\rm im}_i$, followed by one more recovery.</p>
+<p>Four properties of the implemented form matter for the resistive mode:</p>
+<ul>
+<li>The hook runs the per-cell problem of <a class="ref ref-page" href="methods-implicit-stage.html">The implicit stage</a>. During it the solver sets the time step seen by the hook to $h$. Only $\tilde E^i$ (and, in evolved charge mode, $\tilde q$) change; the other components of $\mathbf g^{(i)}$ are zero.</li>
+<li>$\mathbf g^{(i)}$ is extracted from the state immediately after the hook, before the recovery. A cell whose solve fails contributes no increment of its own. At second order its electric field keeps $\tilde E_*^i$. With the fourth-order option it can still receive part of its neighbours' increments through the cell average (<a class="ref ref-page" href="methods-fourth-order.html">Fourth-order finite-volume option</a>), and in evolved charge mode its charge changes with the divergence of the neighbouring face currents.</li>
+<li>The implicit part is evaluated at the time $t^n+c^{\rm im}_i\Delta t$ and the explicit part at $t^n+c^{\rm ex}_i\Delta t$, with the <a class="ref ref-symname" href="ref-notation.html#sym-stage-im" title="implicit abscissa: The implicit tableau sets the time of each implicit stage relative to the start of the step.">implicit abscissa</a> and <a class="ref ref-symname" href="ref-notation.html#sym-stage-ex" title="explicit abscissa: The explicit tableau sets the time of each explicit stage relative to the start of the step.">explicit abscissa</a> of the tableau. A recovery runs before every solve, except before the first stage of <code>IMEX42L</code>, and again before every explicit right-hand side that follows a solve or a change of stage time.</li>
+<li>Every stage adds $b^{\rm im}_i$ times its conduction current $\sigma W r^i$ to <a class="ref ref-var" href="ref-variables.html#var-AsterX-Jbar_cond" title="Conduction-current accumulator per component (cell-centred), summed over the stages of a step and reset at each step start."><code>Jbar_cond</code></a>, the <a class="ref ref-symname" href="ref-notation.html#sym-Jbar" title="stage-weighted conduction current: The diagnostic sums conduction currents with the implicit stage weights.">stage-weighted conduction current</a> used by <a class="ref ref-page" href="methods-diagnostics.html">Diagnostics</a>. A cell whose solve fails adds nothing for that stage.</li>
+</ul>
+<h2 id="tableaux">The two tableaux<a class="hlink" href="#tableaux" aria-label="Link to this heading">#</a></h2>
+<h3 id="imex32l">IMEX32L<a class="hlink" href="#imex32l" aria-label="Link to this heading">#</a></h3>
+<p>The tableau is the IMEX-SSP3(3,3,2) scheme <a class="ref ref-cite" href="project-references.html#ref-pareschi2005" title="Implicit-explicit Runge-Kutta schemes and applications to hyperbolic systems with relaxation">Pareschi and Russo 2005</a>, with $\gamma_{\rm IMEX}=1-1/\sqrt2$ (<a class="ref ref-symname" href="ref-notation.html#sym-imex-gamma" title="three-stage diagonal coefficient: The recommended three-stage method uses the same diagonal coefficient at each stage.">three-stage diagonal coefficient</a>):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Stage $i$</th><th>$c^{\rm ex}_i$</th><th>$a^{\rm ex}_{i1},a^{\rm ex}_{i2},a^{\rm ex}_{i3}$</th><th>$c^{\rm im}_i$</th><th>$a_{i1},a_{i2},a_{i3}$</th><th>$b^{\rm ex}_i=b^{\rm im}_i$</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>0, 0, 0</td><td>$\gamma_{\rm IMEX}$</td><td>$\gamma_{\rm IMEX}$, 0, 0</td><td>1/6</td></tr>
+<tr><td>2</td><td>1</td><td>1, 0, 0</td><td>$1-\gamma_{\rm IMEX}$</td><td>$1-2\gamma_{\rm IMEX}$, $\gamma_{\rm IMEX}$, 0</td><td>1/6</td></tr>
+<tr><td>3</td><td>1/2</td><td>1/4, 1/4, 0</td><td>1/2</td><td>$1/2-\gamma_{\rm IMEX}$, 0, $\gamma_{\rm IMEX}$</td><td>2/3</td></tr>
+</tbody>
+</table></div>
+<p>Every diagonal entry equals $\gamma_{\rm IMEX}$, so each step runs three solves of length $h=\gamma_{\rm IMEX}\Delta t$. Because $c^{\rm im}_1\neq0$, the first stage also solves, and a recovery runs before it.</p>
+<h3 id="imex42l">IMEX42L<a class="hlink" href="#imex42l" aria-label="Link to this heading">#</a></h3>
+<p>The explicit part is the classical fourth-order Runge-Kutta method and the implicit part is the L-stable tableau of <a class="ref ref-cite" href="project-references.html#ref-izquierdo2023" title="Global high-order numerical schemes for the time evolution of the general relativistic radiation magneto-hydrodynamics equations">Izquierdo et al. 2023</a>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Stage $i$</th><th>$c^{\rm ex}_i=c^{\rm im}_i$</th><th>$a^{\rm ex}_{i1},\dots,a^{\rm ex}_{i4}$</th><th>$a_{i1},\dots,a_{i4}$</th><th>$b^{\rm ex}_i=b^{\rm im}_i$</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>0, 0, 0, 0</td><td>0, 0, 0, 0</td><td>1/6</td></tr>
+<tr><td>2</td><td>1/2</td><td>1/2, 0, 0, 0</td><td>1/4, 1/4, 0, 0</td><td>1/3</td></tr>
+<tr><td>3</td><td>1/2</td><td>0, 1/2, 0, 0</td><td>0, 1/6, 1/3, 0</td><td>1/3</td></tr>
+<tr><td>4</td><td>1</td><td>0, 0, 1, 0</td><td>1/6, 1/3, 1/3, 1/6</td><td>1/6</td></tr>
+</tbody>
+</table></div>
+<p>The first diagonal entry is zero. Stage 1 evaluates $\mathbf R$ at the base state through <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitRHS_Eval" title="Evaluates the stiff E source at the stage state, filling the E RHS and adding the stage conduction current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitRHS_<wbr>Eval</code></a> and has no solve; stages 2, 3 and 4 solve with $h=\Delta t/4$, $\Delta t/3$ and $\Delta t/6$.</p>
+<aside class="limit"><p class="callout-title">Known limit</p>The tableau header states that the implicit part is L-stable and that this does not imply uniform damping in the mixed stiff limit. No order for the coupled scheme in the stiff limit is claimed here.</aside>
+<p>Compile-time checks in the tableau header verify, for both tableaux, that each row of $a^{\rm ex}$ and $a$ sums to its abscissa, that each weight vector sums to one, and the second-order coupling conditions between the explicit and implicit parts.</p>
+<h2 id="hooks">Hooks<a class="hlink" href="#hooks" aria-label="Link to this heading">#</a></h2>
+<p>The solver owns the tableau, the stage times, the bases and the final update. The resistive mode fills two schedule groups. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitRHSGroup" title="Runs the stiff right-hand side at the first stage of the IMEX42L step: the stiff E source and charge RHS, with ghost refills and restriction."><code>AsterX_<wbr>Resistive_<wbr>ImplicitRHSGroup</code></a> runs for a stage with $a_{ii}=0$; its routine <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitRHS_Eval" title="Evaluates the stiff E source at the stage state, filling the E RHS and adding the stage conduction current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitRHS_<wbr>Eval</code></a> writes $R^i$. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStepGroup" title="Runs the implicit stage solve for E, the charge update, and the ghost refills and restrictions around them."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStepGroup</code></a> runs for a stage with $a_{ii}\neq0$; its routine <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Solve" title="Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStep_<wbr>Solve</code></a> writes the solved $\tilde E^i$. In both groups <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_AdvanceStage" title="Prints the stage counters, stops if flagged cells remain under abort, resets the counters, and advances the stage index."><code>AsterX_<wbr>Resistive_<wbr>AdvanceStage</code></a> then reduces the stage counters and advances the stage index. <a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PreStep" title="Restarts the conduction accumulator and the per-step flags at the start of each step."><code>AsterX_<wbr>Resistive_<wbr>PreStep</code></a> clears <a class="ref ref-var" href="ref-variables.html#var-AsterX-Jbar_cond" title="Conduction-current accumulator per component (cell-centred), summed over the stages of a step and reset at each step start."><code>Jbar_cond</code></a> and the per-step flags before each step. <a class="ref ref-page" href="methods-step.html">One time step</a> gives the order of all routines in one step.</p>
+<p>A method other than the two above stops the run at parameter checking with <a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR" title="Refuses the run unless the ODESolvers method is IMEX32L or IMEX42L; set the method to one of them."><code>RESISTIVE-REFUSE-INTEGRATOR</code></a>. The examples in this guide use <code>IMEX32L</code> because the first-run check used it.</p>
+<aside class="where"><p class="where-title">Where this lives</p><dl><dt>Settings</dt><dd><ul><li><a class="ref ref-param" href="ref-parameters.html#param-AsterX-conductivity_sigma" title="Constant electrical conductivity; zero gives no conduction current, values above 1e8 warn at startup, and non-finite values are refused."><code>conductivity_<wbr>sigma</code></a></li><li><a class="ref ref-param" href="ref-parameters.html#param-ODESolvers-method" title="ODE solver method"><code>ODESolvers::<wbr>method</code></a></li></ul></dd><dt>Variables</dt><dd><ul><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-dEvec" title="Densitized electric field sqrt(gamma) E^i (cell-centred, evolved); the main electric-field variable, checkpointed."><code>dEvec</code></a></li><li><a class="ref ref-var" href="ref-variables.html#var-AsterX-Jbar_cond" title="Conduction-current accumulator per component (cell-centred), summed over the stages of a step and reset at each step start."><code>Jbar_cond</code></a></li></ul></dd><dt>Routines</dt><dd><ul><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitRHS_Eval" title="Evaluates the stiff E source at the stage state, filling the E RHS and adding the stage conduction current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitRHS_<wbr>Eval</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Solve" title="Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current."><code>AsterX_<wbr>Resistive_<wbr>ImplicitStep_<wbr>Solve</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_AdvanceStage" title="Prints the stage counters, stops if flagged cells remain under abort, resets the counters, and advances the stage index."><code>AsterX_<wbr>Resistive_<wbr>AdvanceStage</code></a></li><li><a class="ref ref-routine" href="ref-schedule.html#sched-AsterX_Resistive_PreStep" title="Restarts the conduction accumulator and the per-step flags at the start of each step."><code>AsterX_<wbr>Resistive_<wbr>PreStep</code></a></li></ul></dd><dt>Functions</dt><dd><ul><li><a class="ref ref-fn" href="ref-functions.html#fn-implicit_rhs_E" title="Returns the stiff source of the densitized electric field: minus alpha sqrt(gamma) times the conduction current"><code>implicit_rhs_E</code></a> <span class="where-line">resistive_implicit.hxx lines 297&ndash;301</span></li></ul></dd><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx" title="ODE solver driver; skips empty groups, and in the implicit increment subtracts before scaling, in every run."><code>odesolvers_<wbr>solve.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-cxx.html" title="Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping."><code>resistive_<wbr>implicit.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_implicit-hxx.html" title="Stage solver declarations: Newton iteration with stiffness continuation, the closed-form E update and the cell-average operator A_d."><code>resistive_<wbr>implicit.hxx</code></a></li></ul></dd><dt>Messages</dt><dd><ul><li><a class="ref ref-msg" href="ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR" title="Refuses the run unless the ODESolvers method is IMEX32L or IMEX42L; set the method to one of them."><code>RESISTIVE-REFUSE-INTEGRATOR</code></a></li></ul></dd></dl></aside>
+
+</div>
+<div class="art-foot" id="page-pager">
+<nav class="pager" aria-label="Previous and next page"><a class="pager-prev" rel="prev" href="methods-grid.html"><span>Previous</span>Grid placement</a><a class="pager-next" rel="next" href="methods-implicit-stage.html"><span>Next</span>The implicit stage</a></nav>
+</div>
+</main>
+</div>
+<div class="scrim" hidden></div>
+<script src="assets/search-index.js"></script>
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
+
+<script defer src="assets/theme.js"></script>
+</body>
+</html>
