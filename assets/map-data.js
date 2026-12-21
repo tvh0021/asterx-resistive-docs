@@ -2,8 +2,8 @@
 window.MAP_DATA = {
  "pin": {
   "branch": "resistive/v1",
-  "asterx": "d3d27309",
-  "carpetx": "803889437"
+  "asterx": "fe9d7afc",
+  "carpetx": "9433113c7"
  },
  "switches": [
   {
@@ -197,7 +197,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Defines the AsterX parameters; the resistive mode adds conductivity, implicit-solver, charge, repair, speed-switch and projection settings.",
+   "summary": "Defines the AsterX parameters; the resistive mode adds conductivity, implicit-solver, charge, repair, speed-switch, projection and second-order upwind settings.",
    "href": "ref-files.html#file-AsterX-param-ccl"
   },
   {
@@ -224,7 +224,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, and freezing zeroes the E RHS and the evolved charge RHS.",
+   "summary": "Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, sets the GLM RHS to zero in excised cells, and freezing zeroes the E RHS and the evolved charge RHS.",
    "href": "ref-files.html#file-AsterX-src-rhs-cxx"
   },
   {
@@ -233,7 +233,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Recovers primitives from conserved variables; the resistive branch uses the stored E and does not write the conserved variables back.",
+   "summary": "Recovers primitives from conserved variables; the resistive branch uses the stored E, sets excised cells to the black-hole interior state, and does not write the conserved variables back.",
    "href": "ref-files.html#file-AsterX-src-con2prim-cxx"
   },
   {
@@ -319,7 +319,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, and the stage bookkeeping.",
+   "summary": "Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, excised cells, and the stage bookkeeping.",
    "href": "src-resistive_implicit-cxx.html"
   },
   {
@@ -342,7 +342,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Fixed-E conservative-to-primitive recovery: the c2p_fixedE solver and its closed, adjusted and failed outcomes; IdealGas only.",
+   "summary": "Fixed-E conservative-to-primitive recovery: the c2p_fixedE solver and its closed, adjusted and failed outcomes, and the black-hole interior state of excised cells; IdealGas only.",
    "href": "src-resistive_c2p-hxx.html"
   },
   {
@@ -394,7 +394,7 @@ window.MAP_DATA = {
     "resistive": "yes",
     "hofv": "yes"
    },
-   "summary": "Upwind constrained-transport edge EMF of the induction equation under the high-order scheme; overwrites the edge values Ex, Ey and Ez.",
+   "summary": "Upwind constrained-transport edge EMF of the induction equation, under the high-order scheme and, with resistive_upwind_ct_2nd, at second order; overwrites the edge values Ex, Ey and Ez.",
    "href": "src-resistive_edge_emf-cxx.html"
   },
   {
@@ -406,7 +406,7 @@ window.MAP_DATA = {
     "resistive": "yes",
     "hofv": "yes"
    },
-   "summary": "One-dimensional and symmetrised two-dimensional reconstruction used by the edge EMF.",
+   "summary": "One-dimensional and symmetrised two-dimensional reconstruction used by the edge EMF, on six-point stencils for the high-order scheme and four-point stencils at second order.",
    "href": "src-resistive_recon1d-hxx.html"
   },
   {
@@ -417,7 +417,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Parameter checks: refuses unsupported setting combinations, warns on large conductivity, and checks the CFL and GLM bounds on each level.",
+   "summary": "Parameter checks: refuses unsupported setting combinations, including refined-mesh, excision and second-order upwind settings, warns on large conductivity, and checks the CFL and GLM bounds on each level.",
    "href": "src-resistive_params-cxx.html"
   },
   {
@@ -1937,6 +1937,11 @@ window.MAP_DATA = {
      "bin": "CCTK_POSTREGRID",
      "key": "AsterX_Resistive_RegridResetFlags",
      "condition": "use_resistive"
+    },
+    {
+     "bin": "CCTK_POST_RECOVER_VARIABLES",
+     "key": "AsterX_Resistive_RecoverResetFlags",
+     "condition": "use_resistive"
     }
    ],
    "binsAt": [
@@ -1946,12 +1951,14 @@ window.MAP_DATA = {
      },
      "bins": [
       "CCTK_PRESTEP",
-      "CCTK_POSTREGRID"
+      "CCTK_POSTREGRID",
+      "CCTK_POST_RECOVER_VARIABLES"
      ]
     }
    ],
    "absorbs": [
-    "AsterX_Resistive_RegridResetFlags"
+    "AsterX_Resistive_RegridResetFlags",
+    "AsterX_Resistive_RecoverResetFlags"
    ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_PreStep"
@@ -2251,6 +2258,51 @@ window.MAP_DATA = {
    "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF"
+  },
+  {
+   "id": "r_edgeemf2",
+   "name": "AsterX_Resistive_CalcEdgeEMF2nd",
+   "stage": "explicit",
+   "layer": "efield",
+   "kind": "explicit",
+   "origin": "added",
+   "when": {
+    "resistive": "yes",
+    "hofv": "no"
+   },
+   "reads": [
+    "v_metric",
+    "v_Evec",
+    "v_prim",
+    "v_bstag",
+    "v_emf"
+   ],
+   "writes": [
+    "v_emf"
+   ],
+   "needs": [
+    "use_resistive && !use_ho_fv && resistive_upwind_ct_2nd"
+   ],
+   "file": "f_redge_c",
+   "summary": "With resistive_upwind_ct_2nd at second order, replaces the flux-CT edge EMF on every interior edge with the upwind constrained-transport EMF built from the evolved E.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_CalcEdgeEMF2nd",
+     "bin": "AsterX_FluxGroup",
+     "condition": "!freeze_evolution && use_resistive && !use_ho_fv && resistive_upwind_ct_2nd"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_RHS",
+     "key": "AsterX_Resistive_CalcEdgeEMF2nd",
+     "condition": "!freeze_evolution && use_resistive && !use_ho_fv && resistive_upwind_ct_2nd"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF2nd"
   },
   {
    "id": "r_sources",
@@ -2724,7 +2776,7 @@ window.MAP_DATA = {
     }
    ],
    "file": "f_rimp_c",
-   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current.",
+   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current; with IMEX42L a failed cell takes the field at its starting velocity, and an excised cell the field at the black-hole interior velocity.",
    "schedule": [
     {
      "key": "AsterX_Resistive_ImplicitStep_Solve",
@@ -3331,7 +3383,7 @@ window.MAP_DATA = {
     "v_outcome"
    ],
    "file": "f_rc2p",
-   "summary": "Recovers primitives at the stored E (fixed-E recovery) in every post-step call of a step and after each regrid, restriction and recovery; leaves the conserved variables unchanged.",
+   "summary": "Recovers primitives at the stored E (fixed-E recovery) in every post-step call of a step and after each regrid, restriction and recovery; sets excised cells to the black-hole interior state; leaves the conserved variables unchanged.",
    "schedule": [
     {
      "key": "AsterX_Resistive_Con2Prim",
@@ -3580,7 +3632,7 @@ window.MAP_DATA = {
     "v_Evec"
    ],
    "file": "f_rrepair",
-   "summary": "Re-runs recovery at the stored E in flagged and failed cells and resets those that still fail, or lie below the atmosphere cut, to the graded atmosphere, keeping E and B.",
+   "summary": "Re-runs recovery at the stored E in flagged and failed cells and resets those that still fail, or lie below the atmosphere cut, to the graded atmosphere, keeping E and B; excised cells are set to the black-hole interior state.",
    "schedule": [
     {
      "key": "AsterX_Resistive_RepairCells",
@@ -3730,7 +3782,7 @@ window.MAP_DATA = {
    "reads": [],
    "writes": [],
    "file": "f_rparams",
-   "summary": "Reports the resistive CFL number per level once at the end of initialisation and after each regrid; with evolved charge, refuses a level whose cleaning damping per step is over the bound.",
+   "summary": "Reports the resistive CFL number per level once at the end of initialisation and after each regrid; with evolved charge, logs the cleaning damping per step after every step and refuses a level over the bound at those checks.",
    "schedule": [
     {
      "key": "AsterX_Resistive_CheckMeshBounds",

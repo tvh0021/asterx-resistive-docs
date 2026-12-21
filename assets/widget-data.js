@@ -141,7 +141,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTEGRATOR",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 69,
+    "line": 99,
     "if": {
      "mode": "yes",
      "method": {
@@ -172,7 +172,7 @@ window.WIDGET_DATA = {
     "kind": "warning",
     "tag": "RESISTIVE-WARN-SIGMA-LARGE",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 76,
+    "line": 106,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -197,7 +197,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-HOFV-NO-UCT",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 92,
+    "line": 122,
     "check": {
      "when": {
       "mode": "yes",
@@ -213,7 +213,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GHOSTS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 106,
+    "line": 155,
     "check": {
      "when": {
       "mode": "yes",
@@ -229,7 +229,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-UCT-2ND",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 90,
+    "line": 120,
     "check": {
      "when": {
       "mode": "yes",
@@ -245,7 +245,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-RECON-EPPM-HOFV",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 96,
+    "line": 145,
     "check": {
      "when": {
       "mode": "yes",
@@ -259,7 +259,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTERP-FAILED-C2P",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 83,
+    "line": 113,
     "check": {
      "when": {
       "mode": "yes"
@@ -274,7 +274,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-ENTROPY",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 86,
+    "line": 116,
     "check": {
      "when": {
       "mode": "yes"
@@ -289,7 +289,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-LOWORDER-FLUX",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 94,
+    "line": 124,
     "check": {
      "when": {
       "mode": "yes"
@@ -304,7 +304,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 148,
+    "line": 208,
     "check": {
      "when": {
       "mode": "yes"
@@ -317,7 +317,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GAMMA",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 80,
+    "line": 110,
     "check": {
      "when": {
       "mode": "yes"
@@ -333,7 +333,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_resistive",
     "file": "AsterX/param.ccl",
-    "line": 242
+    "line": 246
    },
    "AsterX::conductivity_sigma": {
     "type": "REAL",
@@ -375,7 +375,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-resistive_charge_mode",
     "file": "AsterX/param.ccl",
-    "line": 253
+    "line": 257
    },
    "AsterX::use_ho_fv": {
     "type": "BOOLEAN",
@@ -383,7 +383,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_ho_fv",
     "file": "AsterX/param.ccl",
-    "line": 259
+    "line": 263
    },
    "AsterX::use_uct": {
     "type": "BOOLEAN",
@@ -410,7 +410,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-interpolate_failed_c2p",
     "file": "AsterX/param.ccl",
-    "line": 299
+    "line": 303
    },
    "AsterX::use_entropy_fix": {
     "type": "BOOLEAN",
@@ -504,7 +504,7 @@ window.WIDGET_DATA = {
    "IMEX42L"
   ],
   "accepted_file": "AsterX/src/resistive/resistive_params.cxx",
-  "accepted_line": 68,
+  "accepted_line": 98,
   "tableau_file": "ODESolvers/src/imex_tableaux.hxx",
   "solve_file": "ODESolvers/src/odesolvers_solve.cxx",
   "rules_ok": true,
@@ -964,6 +964,7 @@ window.WIDGET_DATA = {
    "resistive_charge_mode": "derived",
    "resistive_output_projection": "no",
    "resistive_repair_mode": "final",
+   "resistive_upwind_ct_2nd": "no",
    "restrict_fluxes": "yes",
    "shock_pv_fallback": "no",
    "update_tmunu": "yes",
