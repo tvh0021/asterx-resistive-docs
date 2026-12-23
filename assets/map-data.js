@@ -2,8 +2,8 @@
 window.MAP_DATA = {
  "pin": {
   "branch": "resistive/v1",
-  "asterx": "5936ea69",
-  "carpetx": "b2f9a221d"
+  "asterx": "3578f504",
+  "carpetx": "f869a64ce"
  },
  "switches": [
   {
