@@ -2,8 +2,8 @@
 window.MAP_DATA = {
  "pin": {
   "branch": "resistive/v1",
-  "asterx": "fe9d7afc",
-  "carpetx": "9433113c7"
+  "asterx": "5936ea69",
+  "carpetx": "b2f9a221d"
  },
  "switches": [
   {
@@ -164,7 +164,7 @@ window.MAP_DATA = {
    "id": "recover",
    "label": "Primitive recovery",
    "group": "ODESolvers_PostStep",
-   "repeats": "before and after each implicit solve and once after the last stage: seven times a step with either integrator",
+   "repeats": "before and after each implicit solve and once after the last stage: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA with full preparation",
    "summary": "Primitive variables are recovered from the conserved ones with E held fixed.",
    "header": "around each implicit solve"
   },
@@ -242,7 +242,7 @@ window.MAP_DATA = {
    "layer": "driver",
    "origin": "stock",
    "when": {},
-   "summary": "ODE solver driver; skips empty groups, and in the implicit increment subtracts before scaling, in every run.",
+   "summary": "Skips empty groups, subtracts before scaling the implicit increment and selects full or light stage preparation.",
    "href": "ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx"
   },
   {
@@ -521,6 +521,28 @@ window.MAP_DATA = {
    "when": {},
    "summary": "Synchronization code; the resistive branches restrict the E and charge fluxes, apply outer boundaries to Evec, sync edge EMF ghosts, and give the shared points of the vector potential, Psi and IG one value with the fourth-order option. The ghost exchange after restriction also gives faces shared by two boxes one value.",
    "href": "ref-files.html#file-AsterX-src-sync-cxx"
+  },
+  {
+   "id": "f_ghostsync",
+   "path": "AsterX/src/hofv_ghost_sync.cxx",
+   "layer": "hofv",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Synchronizes physical ghost values across boxes.",
+   "href": "ref-files.html#file-AsterX-src-hofv_ghost_sync-cxx"
+  },
+  {
+   "id": "f_imexcheck",
+   "path": "CarpetX/ODESolvers/src/odesolvers_paramcheck.cxx",
+   "layer": "stock",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Rejects light IMEX preparation with an explicit integrator.",
+   "href": "ref-files.html#file-ODESolvers-src-odesolvers_paramcheck-cxx"
   }
  ],
  "variables": [
@@ -1469,9 +1491,127 @@ window.MAP_DATA = {
     "AsterX::resistive_output_projection = yes"
    ],
    "href": "ref-variables.html#var-AsterX-vel_proj"
+  },
+  {
+   "id": "v_srcpv",
+   "name": "hofv_src_pv",
+   "tex": "",
+   "centering": "cell",
+   "placement": [
+    {
+     "group": "hofv_src_pv",
+     "thorn": "AsterX",
+     "centering": "ccc",
+     "where": "cell"
+    }
+   ],
+   "layer": "hofv",
+   "origin": "added",
+   "when": {},
+   "checkpointed": false,
+   "summary": "Pointwise geometric source densities for momentum and energy.",
+   "refs": [
+    "hofv_src_pv"
+   ],
+   "optional": [
+    {
+     "groups": [
+      "hofv_src_pv"
+     ],
+     "needs": [
+      "AsterX::hofv_source_quadrature = \"pointwise\""
+     ]
+    }
+   ],
+   "needs": [
+    "AsterX::hofv_source_quadrature = \"pointwise\""
+   ],
+   "href": "ref-variables.html#var-AsterX-hofv_src_pv"
   }
  ],
  "routines": [
+  {
+   "id": "r_imexcheck",
+   "name": "ODESolvers_CheckImexParams",
+   "stage": "startup",
+   "layer": "stock",
+   "kind": "check",
+   "origin": "added",
+   "when": {},
+   "reads": [],
+   "writes": [],
+   "needs": [
+    "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+   ],
+   "file": "f_imexcheck",
+   "summary": "Checks that light stage preparation is used with an IMEX method.",
+   "schedule": [
+    {
+     "key": "ODESolvers_CheckImexParams",
+     "bin": "CCTK_PARAMCHECK",
+     "condition": "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "CCTK_PARAMCHECK",
+     "key": "ODESolvers_CheckImexParams",
+     "condition": "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-ODESolvers_CheckImexParams"
+  },
+  {
+   "id": "r_CheckGpu4Params",
+   "name": "AsterX_CheckGpu4Params",
+   "stage": "startup",
+   "layer": "diag",
+   "kind": "check",
+   "origin": "added",
+   "when": {},
+   "reads": [],
+   "writes": [],
+   "file": "f_rparams",
+   "summary": "Checks the source quadrature and warns about the limits of fourth-order metric interpolation.",
+   "schedule": [
+    {
+     "key": "AsterX_CheckGpu4Params",
+     "bin": "CCTK_PARAMCHECK",
+     "condition": "metric_interp_order != 2"
+    },
+    {
+     "key": "AsterX_CheckGpu4Params",
+     "bin": "CCTK_PARAMCHECK",
+     "condition": "!(metric_interp_order != 2) && !CCTK_EQUALS(hofv_source_quadrature, \"product\")"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "CCTK_PARAMCHECK",
+     "key": "AsterX_CheckGpu4Params",
+     "condition": "metric_interp_order != 2"
+    },
+    {
+     "bin": "CCTK_PARAMCHECK",
+     "key": "AsterX_CheckGpu4Params",
+     "condition": "!(metric_interp_order != 2) && !CCTK_EQUALS(hofv_source_quadrature, \"product\")"
+    }
+   ],
+   "binsAt": [
+    {
+     "when": {},
+     "bins": [
+      "CCTK_PARAMCHECK"
+     ]
+    }
+   ],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_CheckGpu4Params"
+  },
   {
    "id": "r_checkparams",
    "name": "AsterX_CheckResistiveParams",
@@ -1581,6 +1721,11 @@ window.MAP_DATA = {
      "bin": "ODESolvers_PostStep",
      "key": "AsterX_Resistive_InitPointValues",
      "condition": "use_resistive && !(use_ho_fv)"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_Resistive_InitPointValuesLight",
+     "condition": "use_resistive && !(use_ho_fv)"
     }
    ],
    "binsAt": [
@@ -1591,7 +1736,8 @@ window.MAP_DATA = {
      },
      "bins": [
       "ODESolvers_Initial",
-      "ODESolvers_PostStep"
+      "ODESolvers_PostStep",
+      "ODESolvers_PreImplicitStep"
      ]
     },
     {
@@ -1604,7 +1750,9 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [],
+   "absorbs": [
+    "AsterX_Resistive_InitPointValuesLight"
+   ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_InitPointValues"
   },
@@ -2305,6 +2453,44 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF2nd"
   },
   {
+   "id": "r_SourceDensity",
+   "name": "AsterX_SourceDensity",
+   "stage": "explicit",
+   "layer": "hofv",
+   "kind": "explicit",
+   "origin": "added",
+   "when": {},
+   "reads": [
+    "v_metric"
+   ],
+   "writes": [
+    "v_srcpv"
+   ],
+   "needs": [
+    "AsterX::hofv_source_quadrature = \"pointwise\""
+   ],
+   "file": "f_source",
+   "summary": "Computes pointwise momentum and energy source densities before averaging.",
+   "schedule": [
+    {
+     "key": "AsterX_SourceDensity",
+     "bin": "AsterX_RHSGroup",
+     "condition": "!freeze_evolution && CCTK_EQUALS(hofv_source_quadrature, \"pointwise\")"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_RHS",
+     "key": "AsterX_SourceDensity",
+     "condition": "!freeze_evolution && CCTK_EQUALS(hofv_source_quadrature, \"pointwise\")"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_SourceDensity"
+  },
+  {
    "id": "r_sources",
    "name": "AsterX_TmunuSource",
    "stage": "explicit",
@@ -2699,6 +2885,89 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_WriteStage0RQ"
   },
   {
+   "id": "r_StageDiag",
+   "name": "AsterX_Resistive_StageDiag",
+   "stage": "implicit",
+   "layer": "diag",
+   "kind": "implicit",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [
+    "v_metric",
+    "v_cons",
+    "v_dEvec",
+    "v_dEpv",
+    "v_prim",
+    "v_bvec",
+    "v_stage",
+    "v_outcome"
+   ],
+   "writes": [],
+   "needs": [
+    "AsterX::resistive_stage_diag = yes"
+   ],
+   "file": "f_rimp_c",
+   "summary": "Measures the departure from the ideal electric field and counts recovery and admissibility outcomes before each implicit solve.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_StageDiag",
+     "bin": "AsterX_Resistive_ImplicitStepGroup",
+     "condition": "use_resistive && !freeze_evolution && resistive_stage_diag"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_ImplicitStep",
+     "key": "AsterX_Resistive_StageDiag",
+     "condition": "use_resistive && !freeze_evolution && resistive_stage_diag"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_StageDiag"
+  },
+  {
+   "id": "r_StageDiagReport",
+   "name": "AsterX_Resistive_StageDiagReport",
+   "stage": "implicit",
+   "layer": "diag",
+   "kind": "implicit",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [
+    "v_stage"
+   ],
+   "writes": [],
+   "needs": [
+    "AsterX::resistive_stage_diag = yes"
+   ],
+   "file": "f_rimp_c",
+   "summary": "Reduces the stage diagnostics across ranks and prints the result.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_StageDiagReport",
+     "bin": "AsterX_Resistive_ImplicitStepGroup",
+     "condition": "use_resistive && !freeze_evolution && resistive_stage_diag"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_ImplicitStep",
+     "key": "AsterX_Resistive_StageDiagReport",
+     "condition": "use_resistive && !freeze_evolution && resistive_stage_diag"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_StageDiagReport"
+  },
+  {
    "id": "r_impsolve",
    "name": "AsterX_Resistive_ImplicitStep_Solve",
    "stage": "implicit",
@@ -2776,7 +3045,7 @@ window.MAP_DATA = {
     }
    ],
    "file": "f_rimp_c",
-   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current; with IMEX42L a failed cell takes the field at its starting velocity, and an excised cell the field at the black-hole interior velocity.",
+   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current; with IMEX42L or ARK436L2SA a failed cell takes the field at its starting velocity, and an excised cell the field at the black-hole interior velocity.",
    "schedule": [
     {
      "key": "AsterX_Resistive_ImplicitStep_Solve",
@@ -2835,7 +3104,8 @@ window.MAP_DATA = {
    },
    "reads": [
     "v_imptmp",
-    "v_dEvec"
+    "v_dEvec",
+    "v_Qflux"
    ],
    "writes": [
     "v_dEvec",
@@ -2864,7 +3134,8 @@ window.MAP_DATA = {
      },
      "reads": [
       "v_imptmp",
-      "v_dEvec"
+      "v_dEvec",
+      "v_Qflux"
      ],
      "writes": [
       "v_dEvec",
@@ -3026,6 +3297,57 @@ window.MAP_DATA = {
    "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_AdvanceStage"
+  },
+  {
+   "id": "r_SyncPhysicaldB",
+   "name": "AsterX_SyncPhysicaldB",
+   "stage": "recover",
+   "layer": "hofv",
+   "kind": "recovery",
+   "origin": "added",
+   "when": {
+    "hofv": "yes"
+   },
+   "reads": [],
+   "writes": [],
+   "needs": [
+    "use_ho_fv && hofv_ghost_faceB_pv"
+   ],
+   "file": "f_ghostsync",
+   "summary": "Gives boxes that share a physical ghost point the same magnetic field there.",
+   "schedule": [
+    {
+     "key": "AsterX_SyncPhysicaldB",
+     "bin": "AsterX_InitialGroup",
+     "condition": "use_ho_fv && hofv_ghost_faceB_pv"
+    },
+    {
+     "key": "AsterX_SyncPhysicaldB",
+     "bin": "AsterX_Con2PrimGroup",
+     "condition": "use_ho_fv && hofv_ghost_faceB_pv"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_Initial",
+     "key": "AsterX_SyncPhysicaldB",
+     "condition": "use_ho_fv && hofv_ghost_faceB_pv"
+    },
+    {
+     "bin": "ODESolvers_PostStep",
+     "key": "AsterX_SyncPhysicaldB",
+     "condition": "use_ho_fv && hofv_ghost_faceB_pv"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_SyncPhysicaldB",
+     "condition": "use_ho_fv && hofv_ghost_faceB_pv && use_resistive"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_SyncPhysicaldB"
   },
   {
    "id": "r_c2p",
@@ -3269,6 +3591,11 @@ window.MAP_DATA = {
      "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
     },
     {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_Resistive_SetPVnMinus1",
+     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
+    },
+    {
      "bin": "CCTK_EVOL",
      "key": "AsterX_Resistive_SetPVnMinus1",
      "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && use_deriv_shock_detector && shock_pv_fallback"
@@ -3282,6 +3609,11 @@ window.MAP_DATA = {
      "bin": "ODESolvers_PostStep",
      "key": "AsterX_Resistive_SetPVnMinus1",
      "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_Resistive_SetPVnMinus1",
+     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
     }
    ],
    "binsAt": [
@@ -3291,7 +3623,8 @@ window.MAP_DATA = {
       "hofv": "yes"
      },
      "bins": [
-      "ODESolvers_PostStep"
+      "ODESolvers_PostStep",
+      "ODESolvers_PreImplicitStep"
      ]
     }
    ],
@@ -3343,6 +3676,11 @@ window.MAP_DATA = {
      "bin": "ODESolvers_PostStep",
      "key": "AsterX_Resistive_SetQfaceLow",
      "condition": "use_resistive && use_ho_fv"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_Resistive_SetQfaceLowLight",
+     "condition": "use_resistive && use_ho_fv"
     }
    ],
    "binsAt": [
@@ -3352,11 +3690,14 @@ window.MAP_DATA = {
       "hofv": "yes"
      },
      "bins": [
-      "ODESolvers_PostStep"
+      "ODESolvers_PostStep",
+      "ODESolvers_PreImplicitStep"
      ]
     }
    ],
-   "absorbs": [],
+   "absorbs": [
+    "AsterX_Resistive_SetQfaceLowLight"
+   ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_SetQfaceLow"
   },
@@ -3416,6 +3757,16 @@ window.MAP_DATA = {
      "bin": "post_recover_variables",
      "key": "AsterX_Resistive_Sync",
      "condition": "use_resistive"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_LightSync",
+     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
+    },
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_LightSync",
+     "condition": "use_resistive && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
     }
    ],
    "binsAt": [
@@ -3426,13 +3777,15 @@ window.MAP_DATA = {
      "bins": [
       "ODESolvers_PostStep",
       "postregrid",
-      "post_recover_variables"
+      "post_recover_variables",
+      "ODESolvers_PreImplicitStep"
      ]
     }
    ],
    "absorbs": [
     "AsterX_Resistive_Sync",
-    "AsterX_Resistive_ApplyOuterBC"
+    "AsterX_Resistive_ApplyOuterBC",
+    "AsterX_LightSync"
    ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_Con2Prim"
@@ -3947,7 +4300,7 @@ window.MAP_DATA = {
   }
  ],
  "notes": [
-  "The explicit stage and the implicit stage repeat once per integrator stage: three times for IMEX32L, four for IMEX42L. The recovery runs before and after each implicit solve and once after the last stage: seven times a step with either integrator.",
+  "The explicit stage and the implicit stage repeat once per integrator stage: three times for IMEX32L, four for IMEX42L, six for ARK436L2SA. The recovery runs before and after each implicit solve and once after the last stage: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA with full preparation.",
   "Only the conduction term is implicit. Fluxes and geometric sources are explicit.",
   "The repair never changes E or B."
  ]

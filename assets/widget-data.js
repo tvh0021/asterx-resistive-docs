@@ -36,6 +36,7 @@ window.WIDGET_DATA = {
     "shown": [
      "IMEX32L",
      "IMEX42L",
+     "ARK436L2SA",
      "RK2",
      "RK4",
      "SSPRK3",
@@ -44,6 +45,7 @@ window.WIDGET_DATA = {
     "values": [
      "IMEX32L",
      "IMEX42L",
+     "ARK436L2SA",
      "RK2",
      "RK4",
      "SSPRK3",
@@ -87,7 +89,7 @@ window.WIDGET_DATA = {
     },
     "param": "ODESolvers::method",
     "value": "$method",
-    "why": "The integrator. A resistive run accepts only the two IMEX methods. An ideal file usually sets this line already: change it, do not add a second one."
+    "why": "The integrator. A resistive run accepts only three IMEX methods. An ideal file usually sets this line already: change it, do not add a second one."
    },
    {
     "when": {
@@ -141,24 +143,25 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTEGRATOR",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 99,
+    "line": 100,
     "if": {
      "mode": "yes",
      "method": {
       "not_in": [
        "IMEX32L",
-       "IMEX42L"
+       "IMEX42L",
+       "ARK436L2SA"
       ]
      }
     },
-    "says": "The run stops at the parameter check: a resistive run needs IMEX32L or IMEX42L."
+    "says": "The run stops at the parameter check: a resistive run needs IMEX32L, IMEX42L or ARK436L2SA."
    },
    {
     "id": "sigma-negative",
     "kind": "range",
     "param": "AsterX::conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 146,
+    "line": 268,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -172,7 +175,7 @@ window.WIDGET_DATA = {
     "kind": "warning",
     "tag": "RESISTIVE-WARN-SIGMA-LARGE",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 106,
+    "line": 123,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -197,7 +200,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-HOFV-NO-UCT",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 122,
+    "line": 139,
     "check": {
      "when": {
       "mode": "yes",
@@ -213,7 +216,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GHOSTS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 155,
+    "line": 172,
     "check": {
      "when": {
       "mode": "yes",
@@ -229,7 +232,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-UCT-2ND",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 120,
+    "line": 137,
     "check": {
      "when": {
       "mode": "yes",
@@ -245,7 +248,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-RECON-EPPM-HOFV",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 145,
+    "line": 162,
     "check": {
      "when": {
       "mode": "yes",
@@ -259,7 +262,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTERP-FAILED-C2P",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 113,
+    "line": 130,
     "check": {
      "when": {
       "mode": "yes"
@@ -274,7 +277,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-ENTROPY",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 116,
+    "line": 133,
     "check": {
      "when": {
       "mode": "yes"
@@ -289,7 +292,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-LOWORDER-FLUX",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 124,
+    "line": 141,
     "check": {
      "when": {
       "mode": "yes"
@@ -304,7 +307,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 208,
+    "line": 225,
     "check": {
      "when": {
       "mode": "yes"
@@ -317,7 +320,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GAMMA",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 110,
+    "line": 127,
     "check": {
      "when": {
       "mode": "yes"
@@ -333,7 +336,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_resistive",
     "file": "AsterX/param.ccl",
-    "line": 246
+    "line": 264
    },
    "AsterX::conductivity_sigma": {
     "type": "REAL",
@@ -343,7 +346,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 146
+    "line": 268
    },
    "ODESolvers::method": {
     "type": "KEYWORD",
@@ -360,6 +363,7 @@ window.WIDGET_DATA = {
      "IMEX42L",
      "IMEX32L",
      "IMEX122",
+     "ARK436L2SA",
      "Implicit Euler"
     ],
     "href": "ref-parameters.html#param-ODESolvers-method",
@@ -375,7 +379,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-resistive_charge_mode",
     "file": "AsterX/param.ccl",
-    "line": 257
+    "line": 280
    },
    "AsterX::use_ho_fv": {
     "type": "BOOLEAN",
@@ -383,7 +387,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_ho_fv",
     "file": "AsterX/param.ccl",
-    "line": 263
+    "line": 286
    },
    "AsterX::use_uct": {
     "type": "BOOLEAN",
@@ -402,7 +406,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-CarpetX-ghost_size",
     "file": "CarpetX/param.ccl",
-    "line": 420
+    "line": 416
    },
    "AsterX::interpolate_failed_c2p": {
     "type": "BOOLEAN",
@@ -410,7 +414,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-interpolate_failed_c2p",
     "file": "AsterX/param.ccl",
-    "line": 303
+    "line": 332
    },
    "AsterX::use_entropy_fix": {
     "type": "BOOLEAN",
@@ -433,8 +437,8 @@ window.WIDGET_DATA = {
    "RESISTIVE-REFUSE-INTEGRATOR": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR",
-    "text": "RESISTIVE-REFUSE-INTEGRATOR: ODESolvers::method = \"%s\"; use_resistive needs IMEX32L or IMEX42L",
-    "summary": "Refuses the run unless the ODESolvers method is IMEX32L or IMEX42L; set the method to one of them."
+    "text": "RESISTIVE-REFUSE-INTEGRATOR: ODESolvers::method = \"%s\"; use_resistive needs IMEX32L, IMEX42L or ARK436L2SA",
+    "summary": "Refuses the run unless the ODESolvers method is IMEX32L, IMEX42L or ARK436L2SA; set the method to one of them."
    },
    "RESISTIVE-WARN-SIGMA-LARGE": {
     "kind": "warning",
@@ -501,7 +505,8 @@ window.WIDGET_DATA = {
  "steps": {
   "accepted": [
    "IMEX32L",
-   "IMEX42L"
+   "IMEX42L",
+   "ARK436L2SA"
   ],
   "accepted_file": "AsterX/src/resistive/resistive_params.cxx",
   "accepted_line": 98,
@@ -511,7 +516,7 @@ window.WIDGET_DATA = {
   "integrators": [
    {
     "tableau": "imex42l",
-    "line": 22,
+    "line": 29,
     "nstages": 4,
     "c_exp": [
      0.0,
@@ -660,7 +665,7 @@ window.WIDGET_DATA = {
    },
    {
     "tableau": "imex32l",
-    "line": 38,
+    "line": 45,
     "nstages": 3,
     "c_exp": [
      0.0,
@@ -786,7 +791,7 @@ window.WIDGET_DATA = {
    },
    {
     "tableau": "imex122",
-    "line": 51,
+    "line": 58,
     "nstages": 2,
     "c_exp": [
      0.0,
@@ -871,7 +876,7 @@ window.WIDGET_DATA = {
    },
    {
     "tableau": "imex122",
-    "line": 51,
+    "line": 58,
     "nstages": 2,
     "c_exp": [
      0.0,
@@ -953,17 +958,235 @@ window.WIDGET_DATA = {
       "why": "final"
      }
     ]
+   },
+   {
+    "tableau": "imex_ark436l2sa",
+    "line": 84,
+    "nstages": 6,
+    "c_exp": [
+     0.0,
+     0.5,
+     0.332,
+     0.62,
+     0.85,
+     1.0
+    ],
+    "c_imp": [
+     0.0,
+     0.5,
+     0.332,
+     0.62,
+     0.85,
+     1.0
+    ],
+    "diag": [
+     0.0,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "diag_label": [
+     "0",
+     "1/4",
+     "1/4",
+     "1/4",
+     "1/4",
+     "1/4"
+    ],
+    "b_exp": [
+     0.15791629516167136,
+     0.0,
+     0.18675894052400077,
+     0.6805652953093346,
+     -0.27524053099500667,
+     0.25
+    ],
+    "b_imp": [
+     0.15791629516167136,
+     0.0,
+     0.18675894052400077,
+     0.6805652953093346,
+     -0.27524053099500667,
+     0.25
+    ],
+    "gamma": 0.2928932188134525,
+    "name": "ARK436L2SA",
+    "accepted": true,
+    "implicit_solves": 5,
+    "implicit_rhs_calls": 1,
+    "stages": [
+     {
+      "index": 0,
+      "c_imp": 0.0,
+      "c_exp": 0.0,
+      "diag": 0.0,
+      "diag_label": "0",
+      "calls": [
+       {
+        "group": "ODESolvers_ImplicitRHS",
+        "why": "hook"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "c_imp": 0.5,
+      "c_exp": 0.5,
+      "diag": 0.25,
+      "diag_label": "1/4",
+      "calls": [
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "pre"
+       },
+       {
+        "group": "ODESolvers_ImplicitStep",
+        "why": "hook",
+        "length": "1/4"
+       },
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "post"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "c_imp": 0.332,
+      "c_exp": 0.332,
+      "diag": 0.25,
+      "diag_label": "1/4",
+      "calls": [
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "pre"
+       },
+       {
+        "group": "ODESolvers_ImplicitStep",
+        "why": "hook",
+        "length": "1/4"
+       },
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "post"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "c_imp": 0.62,
+      "c_exp": 0.62,
+      "diag": 0.25,
+      "diag_label": "1/4",
+      "calls": [
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "pre"
+       },
+       {
+        "group": "ODESolvers_ImplicitStep",
+        "why": "hook",
+        "length": "1/4"
+       },
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "post"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "c_imp": 0.85,
+      "c_exp": 0.85,
+      "diag": 0.25,
+      "diag_label": "1/4",
+      "calls": [
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "pre"
+       },
+       {
+        "group": "ODESolvers_ImplicitStep",
+        "why": "hook",
+        "length": "1/4"
+       },
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "post"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "c_imp": 1.0,
+      "c_exp": 1.0,
+      "diag": 0.25,
+      "diag_label": "1/4",
+      "calls": [
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "pre"
+       },
+       {
+        "group": "ODESolvers_ImplicitStep",
+        "why": "hook",
+        "length": "1/4"
+       },
+       {
+        "group": "ODESolvers_PostStep",
+        "why": "post"
+       },
+       {
+        "group": "ODESolvers_RHS",
+        "why": "rhs"
+       }
+      ]
+     }
+    ],
+    "final": [
+     {
+      "group": "ODESolvers_PostStep",
+      "why": "final"
+     }
+    ]
    }
   ],
   "method_href": "ref-parameters.html#param-ODESolvers-method",
   "refusal": "RESISTIVE-REFUSE-INTEGRATOR",
   "defaults": {
    "freeze_evolution": "no",
+   "hofv_ghost_faceB_pv": "no",
+   "hofv_source_quadrature": "product",
+   "imex_stage_base_poststep": "full",
    "initial_E_type": "ideal",
+   "metric_interp_order": "2",
    "resistive_charge_diag_arrays": "no",
    "resistive_charge_mode": "derived",
    "resistive_output_projection": "no",
    "resistive_repair_mode": "final",
+   "resistive_stage_diag": "no",
    "resistive_upwind_ct_2nd": "no",
    "restrict_fluxes": "yes",
    "shock_pv_fallback": "no",

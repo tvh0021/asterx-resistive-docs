@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get the code and build | AsterX resistive mode</title>
-<meta name="description" content="Put the AsterX and CarpetX checkouts at the pinned commits into one Cactus tree, add one include path to the option list, and build the executable.">
+<meta name="description" content="Put AsterX, CarpetX and SpacetimeX at the release commits in one Cactus tree and build the executable.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/figures.css">
@@ -27,31 +27,33 @@
 <div class="layout">
 <nav id="sidebar" class="nav" aria-label="Pages">
 <ul class="nav-root"><li><a href="index.html" data-slug="index">Home</a></li><li class="nav-sec"><details open><summary>Get started</summary><ul><li><a href="start-asterx.html" data-slug="start-asterx">AsterX for Einstein Toolkit users</a></li><li><a href="start-build.html" data-slug="start-build" aria-current="page">Get the code and build</a></li><li><a href="start-enable.html" data-slug="start-enable">Turn it on</a></li><li><a href="start-convert.html" data-slug="start-convert">Convert an ideal parfile</a></li><li><a href="start-first-run.html" data-slug="start-first-run">Run a first problem</a></li></ul></details></li><li class="nav-sec"><details><summary>How it is built</summary><ul><li><a href="methods-overview.html" data-slug="methods-overview">Overview</a></li></ul><details class="nav-grp"><summary>Formulation</summary><ul><li><a href="methods-conventions.html" data-slug="methods-conventions">Conventions, units and notation</a></li><li><a href="methods-fields.html" data-slug="methods-fields">Electromagnetic fields in 3+1</a></li><li><a href="methods-ohm.html" data-slug="methods-ohm">Ohm&#x27;s law and the conductivity model</a></li><li><a href="methods-maxwell.html" data-slug="methods-maxwell">Ampère and Faraday for the evolved fields</a></li><li><a href="methods-charge.html" data-slug="methods-charge">Charge density: derived and evolved</a></li><li><a href="methods-vector-potential.html" data-slug="methods-vector-potential">Magnetic field from the vector potential</a></li><li><a href="methods-stress-energy.html" data-slug="methods-stress-energy">Stress-energy and conserved variables</a></li><li><a href="methods-system.html" data-slug="methods-system">The full evolved system</a></li></ul></details><details class="nav-grp"><summary>Numerical implementation</summary><ul><li><a href="methods-grid.html" data-slug="methods-grid">Grid placement</a></li><li><a href="methods-imex.html" data-slug="methods-imex">Stiffness and the IMEX split</a></li><li><a href="methods-implicit-stage.html" data-slug="methods-implicit-stage">The implicit stage</a></li><li><a href="methods-recovery.html" data-slug="methods-recovery">Primitive recovery at fixed E</a></li><li><a href="methods-riemann.html" data-slug="methods-riemann">Reconstruction, Riemann solver and wave speeds</a></li><li><a href="methods-edge-emf.html" data-slug="methods-edge-emf">Edge EMF and constrained transport</a></li><li><a href="methods-charge-discrete.html" data-slug="methods-charge-discrete">Discretising the charge equation</a></li><li><a href="methods-fourth-order.html" data-slug="methods-fourth-order">Fourth-order finite-volume option</a></li><li><a href="methods-amr.html" data-slug="methods-amr">Mesh refinement</a></li><li><a href="methods-repair.html" data-slug="methods-repair">Atmosphere and end-of-step repair</a></li><li><a href="methods-initial-e.html" data-slug="methods-initial-e">Initial electric field</a></li><li><a href="methods-boundaries.html" data-slug="methods-boundaries">Boundary conditions</a></li><li><a href="methods-checks.html" data-slug="methods-checks">Parameter checks, mesh bounds and counters</a></li><li><a href="methods-diagnostics.html" data-slug="methods-diagnostics">Diagnostics</a></li><li><a href="methods-step.html" data-slug="methods-step">One time step</a></li></ul></details></details></li><li class="nav-sec"><details><summary>How it fits into AsterX</summary><ul><li><a href="fit-map.html" data-slug="fit-map">Module map</a></li><li><a href="fit-step.html" data-slug="fit-step">One step, call by call</a></li><li><a href="fit-files.html" data-slug="fit-files">Files</a></li><li><a href="fit-stock.html" data-slug="fit-stock">What changes in stock AsterX</a></li></ul></details></li><li class="nav-sec"><details><summary>Using it</summary><ul><li><a href="use-conductivity.html" data-slug="use-conductivity">Conductivity and the time step</a></li><li><a href="use-charge.html" data-slug="use-charge">Charge mode</a></li><li><a href="use-initial-e.html" data-slug="use-initial-e">Initial electric field</a></li><li><a href="use-output.html" data-slug="use-output">Output and diagnostics</a></li><li><a href="use-fourth-order.html" data-slug="use-fourth-order">Fourth-order option</a></li><li><a href="use-amr.html" data-slug="use-amr">Mesh refinement</a></li><li><a href="use-restart.html" data-slug="use-restart">Checkpoints and restarts</a></li><li><a href="use-failures.html" data-slug="use-failures">When a run stops</a></li><li><a href="use-excision.html" data-slug="use-excision">Black holes and excision</a></li></ul></details></li><li class="nav-sec"><details><summary>Reference</summary><ul><li><a href="ref-parameters.html" data-slug="ref-parameters">Parameters</a></li><li><a href="ref-variables.html" data-slug="ref-variables">Variables</a></li><li><a href="ref-schedule.html" data-slug="ref-schedule">Schedule</a></li><li><a href="ref-functions.html" data-slug="ref-functions">Functions</a></li><li><a href="ref-files.html" data-slug="ref-files">Files</a></li><li><a href="ref-messages.html" data-slug="ref-messages">Messages</a></li><li><a href="ref-notation.html" data-slug="ref-notation">Notation</a></li></ul><details class="nav-grp"><summary>Source listings</summary><ul><li><a href="src-make-code-defn.html" data-slug="src-make-code-defn">make.code.defn</a></li><li><a href="src-resistive_c2p-hxx.html" data-slug="src-resistive_c2p-hxx">resistive_c2p.hxx</a></li><li><a href="src-resistive_charge-hxx.html" data-slug="src-resistive_charge-hxx">resistive_charge.hxx</a></li><li><a href="src-resistive_charge_evolved-cxx.html" data-slug="src-resistive_charge_evolved-cxx">resistive_charge_evolved.cxx</a></li><li><a href="src-resistive_diagnostics-cxx.html" data-slug="src-resistive_diagnostics-cxx">resistive_diagnostics.cxx</a></li><li><a href="src-resistive_edge_emf-cxx.html" data-slug="src-resistive_edge_emf-cxx">resistive_edge_emf.cxx</a></li><li><a href="src-resistive_edge_emf-hxx.html" data-slug="src-resistive_edge_emf-hxx">resistive_edge_emf.hxx</a></li><li><a href="src-resistive_em-hxx.html" data-slug="src-resistive_em-hxx">resistive_em.hxx</a></li><li><a href="src-resistive_fd-hxx.html" data-slug="src-resistive_fd-hxx">resistive_fd.hxx</a></li><li><a href="src-resistive_flux-hxx.html" data-slug="src-resistive_flux-hxx">resistive_flux.hxx</a></li><li><a href="src-resistive_grid-hxx.html" data-slug="src-resistive_grid-hxx">resistive_grid.hxx</a></li><li><a href="src-resistive_implicit-cxx.html" data-slug="src-resistive_implicit-cxx">resistive_implicit.cxx</a></li><li><a href="src-resistive_implicit-hxx.html" data-slug="src-resistive_implicit-hxx">resistive_implicit.hxx</a></li><li><a href="src-resistive_init-cxx.html" data-slug="src-resistive_init-cxx">resistive_init.cxx</a></li><li><a href="src-resistive_ohm-hxx.html" data-slug="src-resistive_ohm-hxx">resistive_ohm.hxx</a></li><li><a href="src-resistive_params-cxx.html" data-slug="src-resistive_params-cxx">resistive_params.cxx</a></li><li><a href="src-resistive_projection-hxx.html" data-slug="src-resistive_projection-hxx">resistive_projection.hxx</a></li><li><a href="src-resistive_recon1d-hxx.html" data-slug="src-resistive_recon1d-hxx">resistive_recon1d.hxx</a></li><li><a href="src-resistive_repair-cxx.html" data-slug="src-resistive_repair-cxx">resistive_repair.cxx</a></li><li><a href="src-resistive_sources-hxx.html" data-slug="src-resistive_sources-hxx">resistive_sources.hxx</a></li><li><a href="src-resistive_speed_switch-hxx.html" data-slug="src-resistive_speed_switch-hxx">resistive_speed_switch.hxx</a></li><li><a href="src-resistive_types-hxx.html" data-slug="src-resistive_types-hxx">resistive_types.hxx</a></li></ul></details></details></li><li class="nav-sec"><details><summary>Project</summary><ul><li><a href="project-limits.html" data-slug="project-limits">Known limits</a></li><li><a href="project-versions.html" data-slug="project-versions">Versions</a></li><li><a href="project-references.html" data-slug="project-references">References</a></li></ul></details></li></ul>
-<div class="strip"><span class="strip-ver">v1.1</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>fe9d7afc</code></span><span>CarpetX <code>9433113c7</code></span></div>
+<div class="strip"><span class="strip-ver">v1.2</span><span>branch <code>resistive/v1</code></span><span>AsterX <code>5936ea69</code></span><span>CarpetX <code>b2f9a221d</code></span></div>
 </nav>
 <main id="main" class="article" tabindex="-1">
 <div class="art-head" id="page-head">
-<p class="crumb">Get started</p><h1>Get the code and build <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Put the AsterX and CarpetX checkouts at the pinned commits into one Cactus tree, add one include path to the option list, and build the executable.</p>
+<p class="crumb">Get started</p><h1>Get the code and build <span class="added-in" title="Added in v1">added in v1</span></h1><p class="page-summary">Put AsterX, CarpetX and SpacetimeX at the release commits in one Cactus tree and build the executable.</p>
 </div>
 <aside class="rail" id="page-toc">
-<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#tools">What the build used</a></li><li class="toc-2"><a href="#tree">Make the Cactus tree</a></li><li class="toc-2"><a href="#get-code">Get the two checkouts</a></li><li class="toc-3"><a href="#spacetimex">SpacetimeX, for an evolving spacetime added in v1.1</a></li><li class="toc-2"><a href="#thornlist">Write the thornlist</a></li><li class="toc-2"><a href="#options">Write the option list</a></li><li class="toc-3"><a href="#include-path">Why the build needs the include path</a></li><li class="toc-2"><a href="#build">Build</a></li></ul></nav></details>
+<details class="toc" open><summary>On this page</summary><nav aria-label="On this page"><ul><li class="toc-2"><a href="#tools">What the build used</a></li><li class="toc-2"><a href="#tree">Make the Cactus tree</a></li><li class="toc-2"><a href="#get-code">Get the three checkouts</a></li><li class="toc-3"><a href="#spacetimex">SpacetimeX for an evolving spacetime added in v1.1</a></li><li class="toc-2"><a href="#thornlist">Write the thornlist</a></li><li class="toc-2"><a href="#options">Write the option list</a></li><li class="toc-3"><a href="#include-path">CarpetX headers added in v1.2</a></li><li class="toc-2"><a href="#build">Build</a></li></ul></nav></details>
 </aside>
 <div class="art-body" id="page-body">
 
-<p class="lead">A resistive run uses one Cactus executable built from two checkouts, AsterX and CarpetX, each at the commit pinned on this site. The build is the usual Cactus build with a thornlist, an option list and one <code>gmake</code> command, plus one extra include path that the branch needs. This page gives the build as it ran on the test machine and marks what was not checked.</p>
+<p class="lead">Use the same release of all three repositories. AsterX reads the stage coefficients from ODESolvers in CarpetX. With an older CarpetX the run can stop before the first step. The SpacetimeX fork supplies Z4cow for evolving spacetimes.</p>
 
 <ul class="glance">
-<li>Two checkouts, AsterX and CarpetX, at the branch and commits shown in the version strip at the foot of the sidebar. <span class="added-in" title="Added in v1.1">added in v1.1</span> A run with an evolving spacetime also needs the SpacetimeX fork (<a class="ref ref-page" href="start-build.html#spacetimex">SpacetimeX, for an evolving spacetime v1.1</a>).</li>
-<li>The branch needs one extra <code>-I</code> path in <code>CXXFLAGS</code>. Without it the compile stops at <code>schedule.hxx: No such file or directory</code>.</li>
-<li>The build was checked on 8 jobs in an existing Cactus tree (716 seconds) and in a tree downloaded with GetComponents (620 seconds at the first commits, and 649 seconds at the commits this page describes).</li>
+<li>Use GetComponents to make the tree, then fetch all three pinned commits.</li>
+<li><span class="added-in" title="Added in v1.2">added in v1.2</span> AsterX declares the CarpetX headers it uses. Remove the extra CarpetX include path from older option lists.</li>
+<li>For an evolving spacetime, add the Z4cow thorn and check its arrangement link (<a class="ref ref-page" href="start-build.html#spacetimex">SpacetimeX for an evolving spacetime v1.1</a>).</li>
+
 <li>The check used an AMReX install built with the same compiler. Letting the build make AMReX (<code>AMREX_DIR = BUILD</code>) was not checked.</li>
 <li>Checked on macOS on Apple silicon with Homebrew GCC 15.3.0 only.</li>
 </ul>
-<p class="checked-on">Checked on 21 December 2026 at AsterX <code>fe9d7afc</code> and CarpetX <code>9433113c7</code>, on macOS on Apple silicon.</p>
+<p class="checked-on">Checked on 23 December 2026 at AsterX <code>5936ea69</code>, CarpetX <code>b2f9a221d</code> and SpacetimeX <code>442396fc</code>, on macOS on Apple silicon.</p>
 
 <figure class="figure" id="fig-start-build-tree"><div class="figure-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" class="fig" role="img" aria-labelledby="start-build-tree-t start-build-tree-d">
-  <title id="start-build-tree-t">Cactus build tree and added include path</title>
-  <desc id="start-build-tree-d">On the left, thornlist and option list feed gmake, which writes the configuration and executable inside the Cactus tree. Inside Cactus, four folders sit left to right: repos holding the AsterX and CarpetX checkouts at pinned commits, arrangements holding three symlink entries pointing left into repos, configs holding the build configuration, and exe holding the cactus executable. A dashed magenta arrow carries the extra CXXFLAGS include path from the option list into the CarpetX src folder.</desc>
+  <title id="start-build-tree-t">Cactus build tree</title>
+  <desc id="start-build-tree-d">Three pinned repositories provide thorns through arrangement links. Z4cow is optional. The thornlist and option list feed gmake, which writes a configuration and executable.</desc>
+
 
   
   <rect x="8" y="24" width="78" height="32" rx="4" class="f-box"/>
@@ -97,7 +99,7 @@
   <text x="231" y="188" text-anchor="middle" class="f-code f-on-explicit">AsterX</text>
 
   
-  <rect x="172" y="214" width="118" height="212" rx="4" class="f-box"/>
+  <rect x="172" y="214" width="118" height="126" rx="4" class="f-box"/>
   <text x="180" y="231" class="f-code">CarpetX</text>
   <text x="180" y="245" class="f-small">checkout at</text>
   <text x="180" y="258" class="f-small">pinned commit</text>
@@ -105,23 +107,16 @@
   <rect x="180" y="266" width="102" height="28" rx="4" class="f-box-ghost"/>
   <text x="231" y="284" text-anchor="middle" class="f-code">ODESolvers</text>
 
-  <rect x="180" y="302" width="102" height="116" rx="4" class="f-box-ghost"/>
+  <rect x="180" y="302" width="102" height="30" rx="4" class="f-box-ghost"/>
   <text x="188" y="319" class="f-code">CarpetX</text>
 
-  <rect x="188" y="328" width="86" height="82" rx="4" class="f-box-implicit"/>
-  <text x="231" y="348" text-anchor="middle" class="f-code f-on-implicit">src</text>
-  <text x="231" y="370" text-anchor="middle" class="f-small f-on-implicit">added</text>
-  <text x="231" y="384" text-anchor="middle" class="f-small f-on-implicit">include</text>
-  <text x="231" y="398" text-anchor="middle" class="f-small f-on-implicit">path</text>
-
+  <rect x="172" y="350" width="118" height="76" rx="4" class="f-box"/>
+  <text x="180" y="367" class="f-code">SpacetimeX</text>
+  <text x="180" y="381" class="f-small">pinned commit</text>
+  <rect x="180" y="388" width="102" height="28" rx="4" class="f-box-ghost"/>
+  <text x="231" y="406" text-anchor="middle" class="f-code">Z4cow</text>
   
-  <line x1="92" y1="368" x2="180" y2="368" class="f-line-implicit f-line-dash"/>
-  <path class="f-fill-implicit" d="M 188,368 L 179,364.5 L 179,371.5 Z"/>
-  <text x="150" y="348" text-anchor="end" class="f-code f-on-implicit">CXXFLAGS</text>
-  <text x="150" y="362" text-anchor="end" class="f-code f-on-implicit">-I</text>
-
-  
-  <rect x="332" y="92" width="162" height="260" rx="5" class="f-box"/>
+  <rect x="332" y="92" width="162" height="342" rx="5" class="f-box"/>
   <text x="342" y="110" class="f-code">arrangements</text>
 
   <rect x="340" y="170" width="146" height="28" rx="4" class="f-box"/>
@@ -172,10 +167,13 @@
   <path class="f-fill-ink" d="M 546,308 L 539,305 L 539,311 Z"/>
   <text x="552" y="312" class="f-small">arrangement symlink</text>
 
-  <line x1="514" y1="332" x2="540" y2="332" class="f-line-implicit f-line-dash"/>
-  <path class="f-fill-implicit" d="M 546,332 L 539,329 L 539,335 Z"/>
-  <text x="552" y="336" class="f-small f-on-implicit">added include path</text>
-</svg></div><figcaption>The build tree. Both checkouts sit under <code>repos</code>, the arrangement links point at the thorn folders inside them, and the added include path points into the CarpetX source folder. <code>gmake</code> reads the thornlist and the option list and writes the configuration and the executable.</figcaption></figure>
+  <text x="413" y="380" text-anchor="middle" class="f-small">optional</text>
+  <rect x="340" y="388" width="146" height="28" rx="4" class="f-box"/>
+  <text x="413" y="406" text-anchor="middle" class="f-code">SpacetimeX/Z4cow</text>
+  <line x1="340" y1="402" x2="290" y2="402" class="f-line f-line-dash"/>
+  <path class="f-fill-ink" d="M 282,402 L 291,398.5 L 291,405.5 Z"/>
+  <text x="315" y="396" text-anchor="middle" class="f-small">link</text>
+</svg></div><figcaption>Each link in <code>arrangements</code> points into a checkout under <code>repos</code>. The Z4cow link is optional. The thornlist and option list tell <code>gmake</code> what to build.</figcaption></figure>
 
 <h2 id="tools">What the build used<a class="hlink" href="#tools" aria-label="Link to this heading">#</a></h2>
 
@@ -204,62 +202,53 @@ chmod a+x GetComponents
 export CACTUS="$PWD/Cactus"
 </pre>
 
-<p>The list names the upstream AsterX and CarpetX repositories, which do not hold resistive mode, so after this step <code>repos/AsterX</code> and <code>repos/CarpetX</code> hold upstream code. The next section moves them to the pinned commits. If you already have a Cactus tree that builds AsterX on CarpetX, skip the download and set <code>CACTUS</code> to that tree.</p>
+<p>The download uses upstream repositories. If you already have a tree that builds AsterX on CarpetX, set <code>CACTUS</code> to that tree and start with the checkouts below. The fork's <a class="ref ref-file" href="ref-files.html#file-scripts-asterx-th" title="Thornlist of the AsterX continuous integration; takes CarpetX from the resistive branch and adds CarpetX/Subcycling."><code>asterx.th</code></a> skips AsterX itself, takes CarpetX from a moving branch and downloads SpacetimeX without Z4cow. If you used that list, first put AsterX under <code>$CACTUS/<wbr>repos/<wbr>AsterX</code> and link its thorns under <code>arrangements/<wbr>AsterX</code> as <a class="ref ref-file" href="ref-files.html#file-scripts-download-sh" title="Checkout script of the continuous integration; pins SpacetimeX to one commit."><code>download.sh</code></a> does.</p>
 
 <p>Both routes were checked. On 15 December 2026 the build reused the flesh, utilities and other thorns of an existing Cactus tree. On 16 December 2026 the four lines above ran as written in an empty folder: GetComponents checked out 81 components in 14 seconds with exit status 0, and the tree it made built and ran (see <a href="#build">Build</a>). GetComponents takes every repository at its newest commit, so a later download can differ from the one checked.</p>
 
-<h2 id="get-code">Get the two checkouts<a class="hlink" href="#get-code" aria-label="Link to this heading">#</a></h2>
+<h2 id="get-code">Get the three checkouts<a class="hlink" href="#get-code" aria-label="Link to this heading">#</a></h2>
 
-<p>Resistive mode lives on the branch <a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/AsterX/tree/resistive/v1"><code>resistive/v1</code></a> of two repositories. This site describes them at one commit each:</p>
+<p>Each commit below is the release tag in its repository. The sidebar shows the AsterX and CarpetX commits.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr><th>Repository</th><th>Address</th><th>Branch</th><th>Commit</th></tr>
 </thead>
 <tbody>
-<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>AsterX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/AsterX"><code>https://github.com/tvh0021/AsterX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/AsterX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/AsterX/commit/fe9d7afca953131a88450f780be09e0b581dfe8e"><code>fe9d7afc</code></a></td></tr>
-<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>CarpetX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/CarpetX"><code>https://github.com/tvh0021/CarpetX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/CarpetX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/CarpetX/commit/9433113c75a2c6ccda49de6788315ded85f49cb0"><code>9433113c7</code></a></td></tr>
+<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>AsterX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/AsterX"><code>https://github.com/tvh0021/AsterX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/AsterX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/AsterX/commit/5936ea697db9073cb33e4a64f4423821115e3189"><code>5936ea69</code></a></td></tr>
+<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>CarpetX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/CarpetX"><code>https://github.com/tvh0021/CarpetX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/CarpetX/tree/resistive/v1"><code>resistive/v1</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/CarpetX/commit/b2f9a221d6fe04c948b22a323b42c95a64cc8f2e"><code>b2f9a221d</code></a></td></tr>
+<tr><td><span class="ref ref-repo ref-repo-name ref-unpublished"><code>SpacetimeX</code></span></td><td><a class="ref ref-repo ref-repo-address" href="https://github.com/tvh0021/SpacetimeX"><code>https://github.com/tvh0021/SpacetimeX</code></a></td><td><a class="ref ref-repo ref-repo-branch" href="https://github.com/tvh0021/SpacetimeX/tree/resistive/next"><code>resistive/next</code></a></td><td><a class="ref ref-repo ref-repo-commit" href="https://github.com/tvh0021/SpacetimeX/commit/442396fc75dbb2ca420239f7219afdf7e669080d"><code>442396fc</code></a></td></tr>
 </tbody>
 </table></div>
 
-<p>Fetch the branch into the two checkouts of the tree and check out the pinned commits:</p>
+<p>Fetch each branch and check out the exact commit. Skip a <code>git remote add</code> line if that checkout already has the <code>resistive</code> remote at the address shown.</p>
 
 <pre class="shell">
 cd "$CACTUS/repos/AsterX"
 git remote add resistive https://github.com/tvh0021/AsterX
 git fetch resistive resistive/v1
-git checkout --detach fe9d7afca953131a88450f780be09e0b581dfe8e
+git checkout --detach 5936ea697db9073cb33e4a64f4423821115e3189
 
 cd "$CACTUS/repos/CarpetX"
 git remote add resistive https://github.com/tvh0021/CarpetX
 git fetch resistive resistive/v1
-git checkout --detach 9433113c75a2c6ccda49de6788315ded85f49cb0
-</pre>
+git checkout --detach b2f9a221d6fe04c948b22a323b42c95a64cc8f2e
 
-<aside class="not-run"><p class="callout-title">Not run</p>
-<p>The two addresses were not yet published when this check was first run, so the fetch from them was not run. On 21 December 2026, at the commits this page describes, the checkouts again came from local copies; <code>git ls-remote</code> of the two public addresses lists tag <code>resistive/v1.1.0</code> at a later commit of each branch, which differs from the pinned commit only in the three release-note files (AsterX) or in one README (CarpetX). In the tree made by GetComponents the eight lines ran with two changes: the path of a local copy of each repository stood in for its address, and on 18 December 2026 the branch had another name in the local copies. Both fetches and both checkouts worked in the shallow checkouts that GetComponents makes.</p>
-</aside>
-
-<h3 id="spacetimex">SpacetimeX, for an evolving spacetime <span class="added-in" title="Added in v1.1">added in v1.1</span><a class="hlink" href="#spacetimex" aria-label="Link to this heading">#</a></h3>
-<p>Release 1.1.0 also tags a fork of SpacetimeX that holds the Z4cow thorn, the spacetime evolution the release notes report with resistive mode (<a class="ref ref-page" href="start-asterx.html#spacetime">Fixed and evolving spacetimes v1.1</a>). A run on a fixed spacetime does not need it; the build checked on this page used the upstream SpacetimeX that GetComponents downloads.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
-<thead>
-<tr><th>Repository</th><th>Address</th><th>Branch</th><th>Tag</th><th>Commit</th></tr>
-</thead>
-<tbody>
-<tr><td>SpacetimeX</td><td><code>https://github.com/tvh0021/SpacetimeX</code></td><td><code>resistive/next</code></td><td><code>resistive/v1.1.0</code></td><td><code>00ca4279</code></td></tr>
-</tbody>
-</table></div>
-<pre class="shell">
 cd "$CACTUS/repos/SpacetimeX"
 git remote add resistive https://github.com/tvh0021/SpacetimeX
 git fetch resistive resistive/next
-git checkout --detach 00ca4279bee3a15b7e9a0865f3185ca2c79c87b6
+git checkout --detach 442396fc75dbb2ca420239f7219afdf7e669080d
 </pre>
-<p>Then add the line <code>SpacetimeX/Z4cow</code> to the SpacetimeX block of the thornlist below. The release notes give the address, branch and commit, and say that a GetComponents thornlist downloads the upstream SpacetimeX, which does not hold this port of Z4cow. The fork's licence for Z4cow is the GNU General Public License, version 2, according to the same notes.</p>
-<aside class="not-run"><p class="callout-title">Not run</p>
-<p>Not checked for this site: the fetch of the fork, the thorn folder name <code>SpacetimeX/Z4cow</code>, which comes from the release notes, whether the other SpacetimeX thorns in the thornlist build at that commit, and any run with Z4cow.</p>
-</aside>
+
+<h3 id="spacetimex">SpacetimeX for an evolving spacetime <span class="added-in" title="Added in v1.1">added in v1.1</span><a class="hlink" href="#spacetimex" aria-label="Link to this heading">#</a></h3>
+<p>For Z4cow, add <code>SpacetimeX/Z4cow</code> to the SpacetimeX block of the build thornlist after the checkout. Create its link if missing and verify the target. Keep the original list for the fixed-spacetime example. Z4cow uses the GNU General Public License, version 2. See <a class="ref ref-page" href="start-asterx.html#spacetime">Fixed and evolving spacetimes v1.1</a> for the initial lapse.</p>
+<pre class="shell">
+if [ ! -e "$CACTUS/arrangements/SpacetimeX/Z4cow" ]; then
+  ln -s ../../repos/SpacetimeX/Z4cow "$CACTUS/arrangements/SpacetimeX/Z4cow"
+fi
+cd "$CACTUS/arrangements/SpacetimeX/Z4cow" &amp;&amp; pwd -P
+</pre>
+<aside class="not-run"><p class="callout-title">Not run</p><p>The fixed-spacetime build omits Z4cow. A separate executable with Z4cow and the same release code verified the startup refusal for light stage preparation. The check did not evolve a spacetime.</p></aside>
 
 <p>The links in <code>arrangements</code> point at folders, not at commits, so they stay as they are. The three this page depends on are <code>arrangements/<wbr>AsterX/<wbr>AsterX</code>, <code>arrangements/<wbr>CarpetX/<wbr>CarpetX</code> and <code>arrangements/<wbr>CarpetX/<wbr>ODESolvers</code>. Check that each resolves into your checkout:</p>
 
@@ -299,9 +288,8 @@ ln -s ../../repos/AsterX/AsterX "$CACTUS/arrangements/AsterX/AsterX"
 <summary>The thornlist of the checked build (63 thorns)</summary>
 <pre class="file" data-name="asterx-resistive.th">
 # Thornlist of the checked build: 63 thorns.
-# The download lines for AsterX and CarpetX name the public upstream
-# repositories, which do not hold resistive mode. Put the two pinned
-# checkouts in their place (see "Get the two checkouts").
+# GetComponents downloads upstream code. Then follow "Get the three checkouts"
+# to pin AsterX, CarpetX and SpacetimeX before building.
 
 !CRL_VERSION = 1.0
 
@@ -489,7 +477,7 @@ AsterX/AsterUtils
 
 <h2 id="options">Write the option list<a class="hlink" href="#options" aria-label="Link to this heading">#</a></h2>
 
-<p>These are the values of the option list the check used. The <code>/opt/homebrew</code> paths are the Homebrew defaults on Apple silicon. Replace the AMReX path and the Cactus path in <code>CXXFLAGS</code> with your own. The two <code>-Wno-error</code> flags and <code>-DHDmemcmp=memcmp</code> in <code>CFLAGS</code> are there for the Silo library that Cactus builds itself: without them it does not compile with GCC 15 against HDF5 2.</p>
+<p>Use these options on the Mac. The <code>/opt/homebrew</code> paths are the Homebrew defaults on Apple silicon. Replace the AMReX path with your own. The two <code>-Wno-error</code> flags and <code>-DHDmemcmp=memcmp</code> in <code>CFLAGS</code> are there for the Silo library that Cactus builds itself: without them it does not compile with GCC 15 against HDF5 2.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
@@ -499,7 +487,7 @@ AsterX/AsterUtils
 <tr><td><code>CC</code>, <code>CXX</code>, <code>FC</code>, <code>F90</code></td><td><code>gcc-15</code>, <code>g++-15</code>, <code>gfortran-15</code>, <code>gfortran-15</code></td></tr>
 <tr><td><code>CPP</code>, <code>FPP</code></td><td><code>cpp-15</code></td></tr>
 <tr><td><code>CFLAGS</code></td><td><code>-g -mcpu=native -pipe -std=gnu11 -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -DHDmemcmp=memcmp</code></td></tr>
-<tr><td><code>CXXFLAGS</code></td><td><code>-g -mcpu=native -pipe -std=gnu++20 -D_<wbr>Static_<wbr>assert=static_<wbr>assert -D_<wbr>DARWIN_<wbr>C_<wbr>SOURCE -I&lt;Cactus&gt;/<wbr>arrangements/<wbr>CarpetX/<wbr>CarpetX/<wbr>src</code></td></tr>
+<tr><td><code>CXXFLAGS</code></td><td><code>-g -mcpu=native -pipe -std=gnu++20 -D_<wbr>Static_<wbr>assert=static_<wbr>assert -D_<wbr>DARWIN_<wbr>C_<wbr>SOURCE</code></td></tr>
 <tr><td><code>LDFLAGS</code></td><td><code>-Wl,-rpath,/<wbr>opt/<wbr>homebrew/<wbr>lib -Wl,-no_<wbr>warn_<wbr>duplicate_<wbr>libraries -L/<wbr>opt/<wbr>homebrew/<wbr>opt/<wbr>c-blosc2/<wbr>lib -lblosc2</code></td></tr>
 <tr><td><code>OPTIMISE</code>, <code>OPENMP</code>, <code>DEBUG</code></td><td><code>yes</code>, <code>yes</code>, <code>no</code> (optimisation <code>-O3</code>)</td></tr>
 <tr><td><code>AMREX_DIR</code></td><td>Your AMReX install, built with <code>g++-15</code></td></tr>
@@ -513,7 +501,7 @@ AsterX/AsterUtils
 </tbody>
 </table></div>
 
-<p>This is the option list of the checked build. Two values are placeholders to replace: the Cactus path inside <code>CXXFLAGS</code> and <code>AMREX_DIR</code>. Save it as a file and pass its path as <code>options</code> in the build command.</p>
+<p>Replace the <code>AMREX_DIR</code> placeholder with your installation path. Save it as a file and pass its path as <code>options</code> in the build command.</p>
 
 <details class="fold">
 <summary>The option list of the checked build (macOS, Apple silicon, GCC 15)</summary>
@@ -556,7 +544,7 @@ CFLAGS = -g -mcpu=native -pipe -std=gnu11 -Wno-error=implicit-function-declarati
 # -D_DARWIN_C_SOURCE: keep quick_exit/at_quick_exit &amp; friends visible
 #   even when a source file defines _POSIX_C_SOURCE (NSIMD's memory.cpp
 #   does), since libstdc++'s &lt;cstdlib&gt; expects them unconditionally.
-CXXFLAGS = -g -mcpu=native -pipe -std=gnu++20 -D_Static_assert=static_assert -D_DARWIN_C_SOURCE -I&lt;path to your Cactus tree&gt;/arrangements/CarpetX/CarpetX/src
+CXXFLAGS = -g -mcpu=native -pipe -std=gnu++20 -D_Static_assert=static_assert -D_DARWIN_C_SOURCE
 FPPFLAGS = -traditional
 F90FLAGS = -g -mcpu=native -pipe -fcray-pointer -ffixed-line-length-none -finit-character=65 -finit-integer=42424242 -finit-real=nan
 # -no_warn_duplicate_libraries: Cactus repeats -lz (HDF5's detect.sh adds
@@ -631,20 +619,8 @@ PTHREADS_DIR = NO_BUILD
 </pre>
 </details>
 
-<h3 id="include-path">Why the build needs the include path<a class="hlink" href="#include-path" aria-label="Link to this heading">#</a></h3>
-
-<p>Two resistive sources, <a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, including refined-mesh, excision and second-order upwind settings, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> and <a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a>, include <code>schedule.hxx</code>. CarpetX offers that header in its <code>interface.ccl</code>, but Cactus copies an offered header into the build only when an active thorn declares that it uses it, and <a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a> does not. Without the declaration the compile stops:</p>
-
-<pre class="output">
-.../AsterX/AsterX/src/resistive/resistive_params.cxx:21:10: fatal error: schedule.hxx: No such file or directory
-.../AsterX/src/resistive/resistive_charge_evolved.cxx:17:10: fatal error: schedule.hxx: No such file or directory
-</pre>
-
-<p>The error was recorded at the first commits, where the include in <a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, including refined-mesh, excision and second-order upwind settings, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a> was on line 20. The build without the include path was not repeated at the pinned commits, so the block gives their line numbers: the include is on line 21 there. Running <code>gmake</code> again without a change fails the same way. The <code>-I</code> path in <code>CXXFLAGS</code> makes the CarpetX source folder searchable, and with it the same two commits build. It changes no source file. This is a known limit of the branch.</p>
-
-<aside class="not-run"><p class="callout-title">Not run</p>
-<p>Adding <code>USES INCLUDE HEADER: schedule.hxx</code> to the AsterX interface file is the other possible fix. It was not made or tested.</p>
-</aside>
+<h3 id="include-path">CarpetX headers <span class="added-in" title="Added in v1.2">added in v1.2</span><a class="hlink" href="#include-path" aria-label="Link to this heading">#</a></h3>
+<p><a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a> declares <code>schedule.hxx</code> and <code>driver.hxx</code>. Cactus supplies them to the compiler. Remove <code>-I&lt;Cactus&gt;/<wbr>arrangements/<wbr>CarpetX/<wbr>CarpetX/<wbr>src</code> from an older option list.</p>
 
 <h2 id="build">Build<a class="hlink" href="#build" aria-label="Link to this heading">#</a></h2>
 
@@ -664,28 +640,26 @@ echo "exit status: $?"
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
-<tr><th>Result</th><th>Existing tree, 15 December 2026</th><th>GetComponents tree, 16 December 2026</th></tr>
+<tr><th>Result</th><th>GetComponents tree, 23 December 2026</th></tr>
 </thead>
 <tbody>
-<tr><td>Exit status</td><td>0</td><td>0</td></tr>
-<tr><td>Wall time, 8 jobs, from an empty configuration, no ccache</td><td>716 seconds (about 12 minutes)</td><td>620 seconds (about 10 minutes)</td></tr>
-<tr><td>Executable <code>exe/<wbr>cactus_&lt;config&gt;</code></td><td>204,050,960 bytes (194.6 MiB)</td><td>246,327,392 bytes (234.9 MiB)</td></tr>
-<tr><td>Configuration folder <code>configs/&lt;config&gt;</code></td><td>3.0 GiB</td><td>3.1 GiB</td></tr>
+<tr><td>Exit status</td><td>0</td></tr>
+<tr><td>Wall time, 8 jobs, from an empty configuration, no ccache</td><td>654 seconds (about 11 minutes)</td></tr>
+<tr><td>Executable <code>exe/<wbr>cactus_&lt;config&gt;</code></td><td>247,296,768 bytes (235.8 MiB)</td></tr>
+<tr><td>Configuration folder <code>configs/&lt;config&gt;</code></td><td>3.1 GiB</td></tr>
 </tbody>
 </table></div>
 
-<p>Both builds print compiler warnings, 272 lines in the first and 182 in the second. Most come from the Silo and yaml-cpp libraries that the build compiles, and from a deprecated <code>std::iterator</code> in the yaml-cpp headers. None is an error. Both used the thornlist and the option list on this page, with the include path and the AMReX path filled in, and the same AMReX install.</p>
+<p>The two runs of <a class="ref ref-page" href="start-first-run.html">Run a first problem</a> each wrote 141 files. All 135 data files of each run matched the v1.1.0 outputs. Only timer and performance reports differed.</p>
 
-<p>The two columns were measured at the earlier commits AsterX <code>71844620</code> and CarpetX <code>9ba06e0d7</code>. On 18 December 2026 the two checkouts of the GetComponents tree were moved to AsterX <code>d3d27309</code> and CarpetX <code>803889437</code>, the commits of v1.0.1, and the tree was built again as a new configuration, with the same option list and thornlist: exit status 0, 614 seconds on 8 jobs, an executable of 246,350,624 bytes (234.9 MiB), a configuration folder of 3.0 GiB and 182 warning lines. The same was done the day before at the version in between, AsterX <code>5e2c12de</code> and CarpetX <code>8b5267d71</code>, and took 655 seconds. A build of those commits in a third tree on the same Mac took 680 seconds on 8 jobs. On 21 December 2026 the checkouts of the GetComponents tree were moved again, to the commits this page now describes, AsterX <code>fe9d7afc</code> and CarpetX <code>9433113c7</code>, and built as a new configuration: exit status 0, 649 seconds on 8 jobs, an executable of 246,418,144 bytes (235.0 MiB), a configuration folder of 3.1 GiB and 182 warning lines. The build in the existing tree of the first column was not repeated at these commits.</p>
+<p>The compiler and linker printed 183 warning lines. The build used a fresh configuration in an existing GetComponents tree, with the three checkouts at the pins above and no extra CarpetX include path.</p>
 
-<p>The executable of the GetComponents tree then ran the two files of <a class="ref ref-page" href="start-first-run.html">Run a first problem</a>, made by the commands on that page. Both runs ended with exit status 0 and an empty error stream. Each wrote 141 files. The 135 line output files of each run are the same, byte for byte, as those of the runs that page reports; the six files that differ are timer and performance reports. The executables built on 17 December 2026 (AsterX <code>5e2c12de</code>, CarpetX <code>8b5267d71</code>) and on 18 December 2026 (AsterX <code>d3d27309</code>, CarpetX <code>803889437</code>) gave the same result. On 21 December 2026 the executable built at the commits this page describes ran the same two files, and each output file was compared byte for byte with the 18 December one: in each run 135 files were the same and the six timer and performance reports differed.</p>
-
-<p>Cactus reads the option list when it creates a configuration. After a failed build, remove <code>configs/&lt;config&gt;</code> before you change the option list and build again. The checked build did that before its final run.</p>
+<p>Cactus reads the option list when it creates a configuration. After a failed build, remove <code>configs/&lt;config&gt;</code> before you change the option list and build again.</p>
 
 <p>The executable is ready when <code>exe/<wbr>cactus_&lt;config&gt;</code> exists and the exit status is 0. The first run is the real test. Go on to <a class="ref ref-page" href="start-enable.html">Turn it on</a>, then <a class="ref ref-page" href="start-convert.html">Convert an ideal parfile</a> and <a class="ref ref-page" href="start-first-run.html">Run a first problem</a>.</p>
 
 <aside class="not-run"><p class="callout-title">Not run</p>
-<p>Not checked: the fetch from the public addresses, of AsterX, CarpetX and the SpacetimeX fork; building AMReX, or an option list without a prebuilt AMReX; Linux, clusters and other platforms; clang, GCC other than 15.3.0, Open MPI other than 5.0.9, and ccache; a thornlist shorter than the 63-entry one.</p>
+<p>The check did not cover building AMReX, or an option list without a prebuilt AMReX; Linux, clusters and other platforms; clang, GCC other than 15.3.0, Open MPI other than 5.0.9, and ccache; a thornlist shorter than the 63-entry one.</p>
 </aside>
 
 <aside class="where"><p class="where-title">Where this lives</p><dl><dt>Files</dt><dd><ul><li><a class="ref ref-file" href="src-resistive_params-cxx.html" title="Parameter checks: refuses unsupported setting combinations, including refined-mesh, excision and second-order upwind settings, warns on large conductivity, and checks the CFL and GLM bounds on each level."><code>resistive_<wbr>params.cxx</code></a></li><li><a class="ref ref-file" href="src-resistive_charge_evolved-cxx.html" title="Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses."><code>resistive_<wbr>charge_<wbr>evolved.cxx</code></a></li><li><a class="ref ref-file" href="ref-files.html#file-AsterX-interface-ccl" title="Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged."><code>interface.ccl</code></a></li></ul></dd></dl></aside>
@@ -698,7 +672,7 @@ echo "exit status: $?"
 </div>
 <div class="scrim" hidden></div>
 <script src="assets/search-index.js"></script>
-
+<script src="assets/mathjax-config.js"></script><script defer src="assets/mathjax/tex-svg.js"></script>
 
 <script defer src="assets/theme.js"></script>
 </body>
