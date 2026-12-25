@@ -2,7 +2,7 @@
 window.MAP_DATA = {
  "pin": {
   "branch": "resistive/v1",
-  "asterx": "3578f504",
+  "asterx": "d631d8cb",
   "carpetx": "f869a64ce"
  },
  "switches": [
@@ -355,6 +355,17 @@ window.MAP_DATA = {
    },
    "summary": "End-of-step repair: resets cells that failed or fell below the atmosphere cut, keeps E and B, counts the fail streak, and reports totals.",
    "href": "src-resistive_repair-cxx.html"
+  },
+  {
+   "id": "f_rtauclamp",
+   "path": "AsterX/src/resistive/resistive_tau_clamp.cxx",
+   "layer": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Optional tau clamp ahead of the end-of-step repair: raises the energy variable of a dense cell that fails the admissibility test to the smallest value that passes it, and reports the energy added.",
+   "href": "src-resistive_tau_clamp-cxx.html"
   },
   {
    "id": "f_rcharge",
@@ -3947,6 +3958,65 @@ window.MAP_DATA = {
     "AsterX_Resistive_Tmunu"
    ],
    "href": "ref-schedule.html#sched-AsterX_Tmunu"
+  },
+  {
+   "id": "r_tauclamp",
+   "name": "AsterX_Resistive_TauClamp",
+   "stage": "repair",
+   "layer": "recovery",
+   "kind": "repair",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [
+    "v_metric",
+    "v_cons",
+    "v_dEvec",
+    "v_dEpv",
+    "v_prim",
+    "v_outcome",
+    "v_flagged"
+   ],
+   "writes": [
+    "v_cons"
+   ],
+   "needs": [
+    "AsterX::resistive_repair_tau_clamp = yes"
+   ],
+   "file": "f_rtauclamp",
+   "summary": "Before the end-of-step repair, raises the energy variable of dense cells that fail the admissibility test; scheduled only when the option is on.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_TauClamp",
+     "bin": "AsterX_Resistive_TauClampGroup",
+     "condition": "use_resistive && !freeze_evolution && resistive_repair_tau_clamp && use_ho_fv"
+    },
+    {
+     "key": "AsterX_Resistive_TauClamp",
+     "bin": "AsterX_Resistive_TauClampGroup",
+     "condition": "use_resistive && !freeze_evolution && resistive_repair_tau_clamp && !(use_ho_fv)"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_Resistive_TauClampSnapshot",
+     "condition": "use_resistive && !freeze_evolution && resistive_repair_tau_clamp && use_ho_fv"
+    },
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_Resistive_TauClamp",
+     "condition": "use_resistive && !freeze_evolution && resistive_repair_tau_clamp && !(use_ho_fv)"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [
+    "AsterX_Resistive_TauClampSnapshot",
+    "AsterX_Resistive_TauClampApplyHO"
+   ],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_TauClamp"
   },
   {
    "id": "r_repair",

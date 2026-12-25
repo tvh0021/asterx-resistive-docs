@@ -161,7 +161,7 @@ window.WIDGET_DATA = {
     "kind": "range",
     "param": "AsterX::conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 268,
+    "line": 272,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -307,7 +307,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 225,
+    "line": 230,
     "check": {
      "when": {
       "mode": "yes"
@@ -336,7 +336,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_resistive",
     "file": "AsterX/param.ccl",
-    "line": 264
+    "line": 268
    },
    "AsterX::conductivity_sigma": {
     "type": "REAL",
@@ -346,7 +346,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 268
+    "line": 272
    },
    "ODESolvers::method": {
     "type": "KEYWORD",
@@ -379,7 +379,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-resistive_charge_mode",
     "file": "AsterX/param.ccl",
-    "line": 280
+    "line": 284
    },
    "AsterX::use_ho_fv": {
     "type": "BOOLEAN",
@@ -387,7 +387,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_ho_fv",
     "file": "AsterX/param.ccl",
-    "line": 286
+    "line": 290
    },
    "AsterX::use_uct": {
     "type": "BOOLEAN",
@@ -414,7 +414,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-interpolate_failed_c2p",
     "file": "AsterX/param.ccl",
-    "line": 332
+    "line": 336
    },
    "AsterX::use_entropy_fix": {
     "type": "BOOLEAN",
@@ -1186,6 +1186,7 @@ window.WIDGET_DATA = {
    "resistive_charge_mode": "derived",
    "resistive_output_projection": "no",
    "resistive_repair_mode": "final",
+   "resistive_repair_tau_clamp": "no",
    "resistive_stage_diag": "no",
    "resistive_upwind_ct_2nd": "no",
    "restrict_fluxes": "yes",
