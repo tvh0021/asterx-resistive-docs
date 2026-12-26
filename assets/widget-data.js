@@ -143,7 +143,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTEGRATOR",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 100,
+    "line": 107,
     "if": {
      "mode": "yes",
      "method": {
@@ -161,7 +161,7 @@ window.WIDGET_DATA = {
     "kind": "range",
     "param": "AsterX::conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 272,
+    "line": 192,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -175,7 +175,7 @@ window.WIDGET_DATA = {
     "kind": "warning",
     "tag": "RESISTIVE-WARN-SIGMA-LARGE",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 123,
+    "line": 130,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -200,7 +200,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-HOFV-NO-UCT",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 139,
+    "line": 146,
     "check": {
      "when": {
       "mode": "yes",
@@ -216,7 +216,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GHOSTS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 172,
+    "line": 173,
     "check": {
      "when": {
       "mode": "yes",
@@ -232,7 +232,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-UCT-2ND",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 137,
+    "line": 144,
     "check": {
      "when": {
       "mode": "yes",
@@ -248,7 +248,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-RECON-EPPM-HOFV",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 162,
+    "line": 163,
     "check": {
      "when": {
       "mode": "yes",
@@ -262,7 +262,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTERP-FAILED-C2P",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 130,
+    "line": 137,
     "check": {
      "when": {
       "mode": "yes"
@@ -277,7 +277,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-ENTROPY",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 133,
+    "line": 140,
     "check": {
      "when": {
       "mode": "yes"
@@ -292,7 +292,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-LOWORDER-FLUX",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 141,
+    "line": 148,
     "check": {
      "when": {
       "mode": "yes"
@@ -307,7 +307,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 230,
+    "line": 202,
     "check": {
      "when": {
       "mode": "yes"
@@ -320,7 +320,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GAMMA",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 127,
+    "line": 134,
     "check": {
      "when": {
       "mode": "yes"
@@ -336,7 +336,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_resistive",
     "file": "AsterX/param.ccl",
-    "line": 268
+    "line": 188
    },
    "AsterX::conductivity_sigma": {
     "type": "REAL",
@@ -346,7 +346,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 272
+    "line": 192
    },
    "ODESolvers::method": {
     "type": "KEYWORD",
@@ -379,7 +379,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-resistive_charge_mode",
     "file": "AsterX/param.ccl",
-    "line": 284
+    "line": 204
    },
    "AsterX::use_ho_fv": {
     "type": "BOOLEAN",
@@ -387,7 +387,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_ho_fv",
     "file": "AsterX/param.ccl",
-    "line": 290
+    "line": 210
    },
    "AsterX::use_uct": {
     "type": "BOOLEAN",
@@ -414,7 +414,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-interpolate_failed_c2p",
     "file": "AsterX/param.ccl",
-    "line": 336
+    "line": 250
    },
    "AsterX::use_entropy_fix": {
     "type": "BOOLEAN",
@@ -509,7 +509,7 @@ window.WIDGET_DATA = {
    "ARK436L2SA"
   ],
   "accepted_file": "AsterX/src/resistive/resistive_params.cxx",
-  "accepted_line": 98,
+  "accepted_line": 105,
   "tableau_file": "ODESolvers/src/imex_tableaux.hxx",
   "solve_file": "ODESolvers/src/odesolvers_solve.cxx",
   "rules_ok": true,
@@ -1176,19 +1176,13 @@ window.WIDGET_DATA = {
   "method_href": "ref-parameters.html#param-ODESolvers-method",
   "refusal": "RESISTIVE-REFUSE-INTEGRATOR",
   "defaults": {
+   "debug_mode": "no",
    "freeze_evolution": "no",
-   "hofv_ghost_faceB_pv": "no",
-   "hofv_source_quadrature": "product",
    "imex_stage_base_poststep": "full",
    "initial_E_type": "ideal",
-   "metric_interp_order": "2",
-   "resistive_charge_diag_arrays": "no",
+   "reconstruction_method": "Godunov",
    "resistive_charge_mode": "derived",
    "resistive_output_projection": "no",
-   "resistive_repair_mode": "final",
-   "resistive_repair_tau_clamp": "no",
-   "resistive_stage_diag": "no",
-   "resistive_upwind_ct_2nd": "no",
    "restrict_fluxes": "yes",
    "shock_pv_fallback": "no",
    "update_tmunu": "yes",
@@ -1972,31 +1966,6 @@ window.WIDGET_DATA = {
    "name": "positivity weight",
    "href": "ref-notation.html#sym-theta-pp"
   },
-  "speed-pi": {
-   "tex": "\\Pi^{(k)}",
-   "name": "face stiffness number",
-   "href": "ref-notation.html#sym-speed-pi"
-  },
-  "speed-pi0": {
-   "tex": "\\Pi_0",
-   "name": "stiffness scale",
-   "href": "ref-notation.html#sym-speed-pi0"
-  },
-  "speed-nu": {
-   "tex": "\\nu",
-   "name": "switch exponent",
-   "href": "ref-notation.html#sym-speed-nu"
-  },
-  "speed-theta": {
-   "tex": "\\theta_\\Pi",
-   "name": "speed-switch weight",
-   "href": "ref-notation.html#sym-speed-theta"
-  },
-  "speed-blend": {
-   "tex": "\\tilde\\lambda_\\pm^{(k)}",
-   "name": "blended fan bounds",
-   "href": "ref-notation.html#sym-speed-blend"
-  },
   "fluid-speed-extremes": {
    "tex": "\\lambda^{\\rm f}_{\\max},\\ \\lambda^{\\rm f}_{\\min}",
    "name": "extreme fluid speeds",
@@ -2031,21 +2000,6 @@ window.WIDGET_DATA = {
    "tex": "\\bar X^k_{I-\\frac12}",
    "name": "face value",
    "href": "ref-notation.html#sym-face-value"
-  },
-  "ejump-sensor": {
-   "tex": "\\chi_f",
-   "name": "field-jump sensor",
-   "href": "ref-notation.html#sym-ejump-sensor"
-  },
-  "sensor-scale": {
-   "tex": "N_f",
-   "name": "sensor scale",
-   "href": "ref-notation.html#sym-sensor-scale"
-  },
-  "metric-norm": {
-   "tex": "|z|_f",
-   "name": "face metric norm",
-   "href": "ref-notation.html#sym-metric-norm"
   },
   "glm-face-mask": {
    "tex": "\\theta_f",

@@ -203,7 +203,7 @@
     var chips = [];
     if (stt === "changed") chips.push(["changed", "changed"]);
     if (stt === "replaced") chips.push(["replaced", "replaced"]);
-    (S.D.modifiers || []).forEach(function (x) { if (x.target === r.id && on(x.when, S.eff)) chips.push(["mod", x.id === "m_speed" ? "speed switch" : x.id === "m_hofv_pv" ? "point values" : "modified"]); });
+    (S.D.modifiers || []).forEach(function (x) { if (x.target === r.id && on(x.when, S.eff)) chips.push(["mod", x.id === "m_hofv_pv" ? "point values" : "modified"]); });
     if (r.needs && r.needs.length) chips.push(["opt", "optional"]);
     if (tr) chips.push(["trace", tr === "w" ? "writes" : tr === "r" ? "reads" : tr === "rw" ? "reads, writes" : "selected"]);
     if (chips.length) b.appendChild(el("span", { cls: "mm-chips" }, chips.map(function (c) { return el("span", { cls: "mm-chip c-" + c[0], text: c[1] }); })));
