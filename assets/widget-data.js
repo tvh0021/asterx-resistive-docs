@@ -123,7 +123,7 @@ window.WIDGET_DATA = {
     },
     "param": "AsterX::use_uct",
     "value": "yes",
-    "why": "The fourth-order option needs the upwind edge field.",
+    "why": "Must match use_ho_fv. It changes nothing that a resistive run computes.",
     "because": "hofv-no-uct"
    },
    {
@@ -241,7 +241,7 @@ window.WIDGET_DATA = {
      "param": "AsterX::use_uct",
      "value": "no"
     },
-    "says": "At second order use_uct must stay no. Remove it from the ideal file if it is set."
+    "says": "At second order use_uct must stay no. Remove it from the ideal file if it is set. The reconstruction decides whether the run uses upwind constrained transport."
    },
    {
     "id": "eppm-hofv",
