@@ -121,16 +121,6 @@ window.WIDGET_DATA = {
      "mode": "yes",
      "hofv": "yes"
     },
-    "param": "AsterX::use_uct",
-    "value": "yes",
-    "why": "Must match use_ho_fv. It changes nothing that a resistive run computes.",
-    "because": "hofv-no-uct"
-   },
-   {
-    "when": {
-     "mode": "yes",
-     "hofv": "yes"
-    },
     "param": "CarpetX::ghost_size",
     "value": "3",
     "why": "The fourth-order option needs three ghost zones.",
@@ -196,27 +186,11 @@ window.WIDGET_DATA = {
     "says": "Zero conductivity is accepted and runs without any message. It is a different physical problem from ideal MHD."
    },
    {
-    "id": "hofv-no-uct",
-    "kind": "refusal",
-    "tag": "RESISTIVE-REFUSE-HOFV-NO-UCT",
-    "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 146,
-    "check": {
-     "when": {
-      "mode": "yes",
-      "hofv": "yes"
-     },
-     "param": "AsterX::use_uct",
-     "value": "yes"
-    },
-    "says": "With the fourth-order option, use_uct must be yes; the builder adds that line."
-   },
-   {
     "id": "ghosts",
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GHOSTS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 173,
+    "line": 169,
     "check": {
      "when": {
       "mode": "yes",
@@ -228,27 +202,11 @@ window.WIDGET_DATA = {
     "says": "With the fourth-order option the grid needs at least three ghost zones; the builder sets ghost_size to 3. Larger values are fine."
    },
    {
-    "id": "uct-2nd",
-    "kind": "refusal",
-    "tag": "RESISTIVE-REFUSE-UCT-2ND",
-    "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 144,
-    "check": {
-     "when": {
-      "mode": "yes",
-      "hofv": "no"
-     },
-     "param": "AsterX::use_uct",
-     "value": "no"
-    },
-    "says": "At second order use_uct must stay no. Remove it from the ideal file if it is set. The reconstruction decides whether the run uses upwind constrained transport."
-   },
-   {
     "id": "eppm-hofv",
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-RECON-EPPM-HOFV",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 163,
+    "line": 159,
     "check": {
      "when": {
       "mode": "yes",
@@ -292,7 +250,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-LOWORDER-FLUX",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 148,
+    "line": 144,
     "check": {
      "when": {
       "mode": "yes"
@@ -307,7 +265,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 202,
+    "line": 198,
     "check": {
      "when": {
       "mode": "yes"
@@ -389,14 +347,6 @@ window.WIDGET_DATA = {
     "file": "AsterX/param.ccl",
     "line": 210
    },
-   "AsterX::use_uct": {
-    "type": "BOOLEAN",
-    "default": "no",
-    "range": [],
-    "href": "ref-parameters.html#param-AsterX-use_uct",
-    "file": "AsterX/param.ccl",
-    "line": 14
-   },
    "CarpetX::ghost_size": {
     "type": "INT",
     "default": "-1",
@@ -446,23 +396,11 @@ window.WIDGET_DATA = {
     "text": "RESISTIVE-WARN-SIGMA-LARGE: conductivity_sigma = %.17g > 1e8",
     "summary": "Warns at startup when conductivity_sigma is above 1e8; the run continues."
    },
-   "RESISTIVE-REFUSE-HOFV-NO-UCT": {
-    "kind": "refusal",
-    "href": "ref-messages.html#msg-RESISTIVE-REFUSE-HOFV-NO-UCT",
-    "text": "RESISTIVE-REFUSE-HOFV-NO-UCT: use_ho_fv = yes needs use_uct = yes",
-    "summary": "Refuses the run when use_ho_fv is on and use_uct is off; set use_uct to yes."
-   },
    "RESISTIVE-REFUSE-GHOSTS": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS",
     "text": "RESISTIVE-REFUSE-GHOSTS: %d ghost zones; use_ho_fv needs 3",
     "summary": "Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."
-   },
-   "RESISTIVE-REFUSE-UCT-2ND": {
-    "kind": "refusal",
-    "href": "ref-messages.html#msg-RESISTIVE-REFUSE-UCT-2ND",
-    "text": "RESISTIVE-REFUSE-UCT-2ND: use_uct = yes without use_ho_fv",
-    "summary": "Refuses use_uct set to yes without use_ho_fv; turn on use_ho_fv or turn off use_uct."
    },
    "RESISTIVE-REFUSE-RECON-EPPM-HOFV": {
     "kind": "refusal",
