@@ -278,7 +278,8 @@
       if (bins.length) bins.push(el("span", { cls: "mm-fsum", text: "With the settings shown and every other setting at its default. The reference entry gives each condition." }));
       row("Scheduled in", bins);
       var f = M.get("files", x.file);
-      if (f) row("File", f.href ? el("a", { href: link(f.href) }, [brk(f.path)]) : el("code", {}, [brk(f.path)]));
+      /* a stock routine may name the file of its resistive-run replacement: show that file only in the runs that use it */
+      if (f && (x.origin !== "stock" || on(f.when, S.eff))) row("File", f.href ? el("a", { href: link(f.href) }, [brk(f.path)]) : el("code", {}, [brk(f.path)]));
       var xrw = rwOf(x, S.eff);
       row("Reads", joinNodes(xrw.reads.map(function (id) { return goBtn("variables", id); })));
       row("Writes", joinNodes(xrw.writes.map(function (id) { return goBtn("variables", id); })));

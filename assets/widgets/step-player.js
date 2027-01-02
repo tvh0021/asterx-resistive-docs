@@ -70,6 +70,8 @@
     ODESolvers_RHS: { kind: "explicit", short: "E", label: "Explicit right-hand side" },
     ODESolvers_ImplicitStep: { kind: "implicit", short: "S", label: "Implicit solve" },
     ODESolvers_ImplicitRHS: { kind: "implicit", short: "H", label: "Stiff right-hand-side hook" },
+    ODESolvers_PreImplicitStep: { kind: "post", short: "p", label: "Short preparation" },
+    ODESolvers_PostImplicitStep: { kind: "post", short: "q", label: "Short follow-up" },
     ODESolvers_PostStep: { kind: "post", short: "P", label: "Post-step" }
   };
 
@@ -107,6 +109,8 @@
   }
   function routinesFor(S, m) {
     var val = S.val, st = stateOf(S);
+    /* a ghost exchange opens the group that holds it */
+    function first(r) { return r.name === "AsterX_LightSync" ? 0 : 1; }
     function last(r) { return m.mapStage === "repair" && r.stage !== "repair" ? 1 : 0; }
     return S.D.routines.filter(function (r) {
       if (!matches(r.when, st) || (r.hiddenWhen && matches(r.hiddenWhen, st))) return false;
@@ -121,7 +125,7 @@
         } else if (b.bin !== m.group) return false;
         return evalCond(b.condition, val);
       });
-    }).map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (last(a[0]) - last(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+    }).map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (first(a[0]) - first(b[0])) || (last(a[0]) - last(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
   }
   function rw(S, r) {
     /* reads and writes with the settings shown; the routine's own lists when they do not depend on them */
@@ -134,11 +138,12 @@
   function whySentence(S, m) {
     if (!m.st && m.why !== "final") return null;
     var rule = { pre: "pre", post: "post", final: "final" }[m.why] || (m.group === "ODESolvers_RHS" ? "rhs" : "hook");
+    if (m.group === "ODESolvers_PreImplicitStep" || m.group === "ODESolvers_PostImplicitStep") rule = "short";
     var code = (S.steps.rule_text || {})[rule];
     var st = m.st, parts = [];
     if (m.why === "pre") parts.push("Runs because the loop tests ", el("code", { text: code }), st.index > 0 ? " and this is stage " + (st.index + 1) + ", which the loop counts as " + st.index + "." : " and the implicit abscissa c_imp = " + num(st.c_imp) + " is not zero.");
     else if (m.why === "post") parts.push("Runs because the loop tests ", el("code", { text: code }), " and the diagonal is " + st.diag_label + (st.diag ? "" : ", with c_exp = " + num(st.c_exp) + " and c_imp = " + num(st.c_imp)) + ".");
-    else if (m.why === "final") parts.push("After the last stage the loop combines the stage results and calls ", el("code", { text: "ODESolvers_PostStep" }), " once more.");
+    else if (m.why === "final") parts.push("After the last stage the loop combines the stage results and calls ", el("code", { text: "ODESolvers_PostStep" }), ".");
     else if (m.group === "ODESolvers_ImplicitRHS") parts.push("The diagonal of this stage is 0, so the loop calls the hook ", el("code", { text: m.group }), " instead of a solve.");
     else if (m.group === "ODESolvers_ImplicitStep") parts.push("The diagonal of this stage is " + st.diag_label + (st.diag_label === "γ" ? " = " + num(st.diag) : "") + ", so the loop calls ", el("code", { text: m.group }), " with length diagonal times Δt.");
     else parts.push("Every stage ends with the explicit right-hand side, ", el("code", { text: code || "calcrhs" }), ".");
@@ -150,7 +155,6 @@
     S.integ = steps.integrators.filter(function (x) { return x.name === S.method; })[0];
     S.val = {}; for (var k in (steps.defaults || {})) S.val[k] = steps.defaults[k];
     S.val.use_resistive = "yes";
-    S.val.resistive_charge_mode = S.sw.charge;
     S.val.use_ho_fv = S.sw.hofv;
     S.ms = moments(S);
     if (S.cur >= S.ms.length) S.cur = S.ms.length - 1;
@@ -167,16 +171,17 @@
       return el("div", { cls: "sp-ctl" }, [href ? el("a", { cls: "wk-label", href: link(href), text: label }) : el("span", { cls: "wk-label", text: label }), g]);
     }
     ctr.appendChild(seg("Integrator", "method", steps.accepted, S.method, function (v) { S.method = v; S.cur = 0; S.redraw("method", v); }, steps.method_href));
-    ["charge", "hofv"].forEach(function (id) {
+    ["hofv"].forEach(function (id) {
       var sw = S.M[id]; if (!sw) return;
       ctr.appendChild(seg(sw.label, id, sw.values, S.sw[id], function (v) { S.sw[id] = v; S.redraw(id, v); }, sw.href));
     });
     root.appendChild(ctr);
 
     var I = S.integ;
-    var nPost = 0, nE = 0, nS = 0, nH = 0;
+    var nPost = 0, nE = 0, nS = 0, nH = 0, nB = 0, nA = 0;
+    S.ms.forEach(function (m) { if (m.group === "ODESolvers_PreImplicitStep") nB++; if (m.group === "ODESolvers_PostImplicitStep") nA++; });
     S.ms.forEach(function (m) { if (m.group === "ODESolvers_PostStep") nPost++; if (m.group === "ODESolvers_RHS") nE++; if (m.group === "ODESolvers_ImplicitStep") nS++; if (m.group === "ODESolvers_ImplicitRHS") nH++; });
-    root.appendChild(el("p", { cls: "wk-sentence sp-sum" }, [el("b", { text: I.name }), " has " + I.nstages + " stages with diagonal " + I.diag_label.join(", ") + ". One step calls the explicit right-hand side " + nE + " times, the implicit solve " + nS + " times, the stiff right-hand-side hook " + nH + (nH === 1 ? " time" : " times") + " and the post-step group " + nPost + " times."]));
+    root.appendChild(el("p", { cls: "wk-sentence sp-sum" }, [el("b", { text: I.name }), " has " + I.nstages + " stages with diagonal " + I.diag_label.join(", ") + ". One step calls the explicit right-hand side " + nE + " times, the implicit solve " + nS + " times, the stiff right-hand-side hook " + nH + (nH === 1 ? " time" : " times") + ", the short preparation before a solve " + nB + " times, the short follow-up after it " + nA + " times and the full post-step group " + (nPost === 1 ? "once." : nPost + " times.")]));
 
     /* transport: play, back, forward, and the row of calls */
     var playing = !!S.timer;
@@ -238,6 +243,8 @@
       el("span", {}, [el("b", { cls: "sp-lk k-implicit", text: "S" }), "implicit solve"]),
       el("span", {}, [el("b", { cls: "sp-lk k-implicit", text: "H" }), "stiff right-hand-side hook"]),
       el("span", {}, [el("b", { cls: "sp-lk k-post", text: "P" }), "post-step (recovery)"]),
+      el("span", {}, [el("b", { cls: "sp-lk k-post", text: "p" }), "short preparation"]),
+      el("span", {}, [el("b", { cls: "sp-lk k-post", text: "q" }), "short follow-up"]),
       el("span", {}, [el("b", { cls: "sp-lk k-around", text: "B" }), "before the step"]),
       el("span", {}, [el("b", { cls: "sp-lk k-around", text: "R" }), "end-of-step repair"]),
       el("span", {}, [el("b", { cls: "sp-lk k-around", text: "A" }), "diagnostics"]),

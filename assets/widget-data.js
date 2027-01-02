@@ -53,17 +53,6 @@ window.WIDGET_DATA = {
     ]
    },
    {
-    "id": "charge",
-    "param": "AsterX::resistive_charge_mode",
-    "label": "Charge mode",
-    "values_from_param": true,
-    "default": "derived",
-    "values": [
-     "derived",
-     "evolved"
-    ]
-   },
-   {
     "id": "hofv",
     "param": "AsterX::use_ho_fv",
     "label": "Fourth-order option",
@@ -101,15 +90,6 @@ window.WIDGET_DATA = {
    },
    {
     "when": {
-     "mode": "yes",
-     "charge": "evolved"
-    },
-    "param": "AsterX::resistive_charge_mode",
-    "value": "$charge",
-    "why": "Evolves the charge with a cleaning scalar instead of taking it from the divergence of E."
-   },
-   {
-    "when": {
      "hofv": "yes"
     },
     "param": "AsterX::use_ho_fv",
@@ -133,7 +113,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTEGRATOR",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 107,
+    "line": 99,
     "if": {
      "mode": "yes",
      "method": {
@@ -144,14 +124,14 @@ window.WIDGET_DATA = {
       ]
      }
     },
-    "says": "The run stops at the parameter check: a resistive run needs IMEX32L, IMEX42L or ARK436L2SA."
+    "says": "The run stops at start-up: a resistive run needs IMEX32L, IMEX42L or ARK436L2SA."
    },
    {
     "id": "sigma-negative",
     "kind": "range",
     "param": "AsterX::conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 192,
+    "line": 183,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -165,7 +145,7 @@ window.WIDGET_DATA = {
     "kind": "warning",
     "tag": "RESISTIVE-WARN-SIGMA-LARGE",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 130,
+    "line": 143,
     "if": {
      "mode": "yes",
      "sigma": {
@@ -190,7 +170,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GHOSTS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 169,
+    "line": 127,
     "check": {
      "when": {
       "mode": "yes",
@@ -206,7 +186,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-RECON-EPPM-HOFV",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 159,
+    "line": 129,
     "check": {
      "when": {
       "mode": "yes",
@@ -220,7 +200,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-INTERP-FAILED-C2P",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 137,
+    "line": 117,
     "check": {
      "when": {
       "mode": "yes"
@@ -235,7 +215,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-ENTROPY",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 140,
+    "line": 119,
     "check": {
      "when": {
       "mode": "yes"
@@ -250,7 +230,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-LOWORDER-FLUX",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 144,
+    "line": 123,
     "check": {
      "when": {
       "mode": "yes"
@@ -265,7 +245,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-EOS",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 198,
+    "line": 94,
     "check": {
      "when": {
       "mode": "yes"
@@ -278,7 +258,7 @@ window.WIDGET_DATA = {
     "kind": "refusal",
     "tag": "RESISTIVE-REFUSE-GAMMA",
     "file": "AsterX/src/resistive/resistive_params.cxx",
-    "line": 134,
+    "line": 97,
     "check": {
      "when": {
       "mode": "yes"
@@ -294,7 +274,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_resistive",
     "file": "AsterX/param.ccl",
-    "line": 188
+    "line": 179
    },
    "AsterX::conductivity_sigma": {
     "type": "REAL",
@@ -304,7 +284,7 @@ window.WIDGET_DATA = {
     ],
     "href": "ref-parameters.html#param-AsterX-conductivity_sigma",
     "file": "AsterX/param.ccl",
-    "line": 192
+    "line": 183
    },
    "ODESolvers::method": {
     "type": "KEYWORD",
@@ -328,24 +308,13 @@ window.WIDGET_DATA = {
     "file": "ODESolvers/param.ccl",
     "line": 3
    },
-   "AsterX::resistive_charge_mode": {
-    "type": "KEYWORD",
-    "default": "derived",
-    "range": [
-     "derived",
-     "evolved"
-    ],
-    "href": "ref-parameters.html#param-AsterX-resistive_charge_mode",
-    "file": "AsterX/param.ccl",
-    "line": 204
-   },
    "AsterX::use_ho_fv": {
     "type": "BOOLEAN",
     "default": "no",
     "range": [],
     "href": "ref-parameters.html#param-AsterX-use_ho_fv",
     "file": "AsterX/param.ccl",
-    "line": 210
+    "line": 195
    },
    "CarpetX::ghost_size": {
     "type": "INT",
@@ -364,7 +333,7 @@ window.WIDGET_DATA = {
     "range": [],
     "href": "ref-parameters.html#param-AsterX-interpolate_failed_c2p",
     "file": "AsterX/param.ccl",
-    "line": 250
+    "line": 235
    },
    "AsterX::use_entropy_fix": {
     "type": "BOOLEAN",
@@ -387,25 +356,25 @@ window.WIDGET_DATA = {
    "RESISTIVE-REFUSE-INTEGRATOR": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-INTEGRATOR",
-    "text": "RESISTIVE-REFUSE-INTEGRATOR: ODESolvers::method = \"%s\"; use_resistive needs IMEX32L, IMEX42L or ARK436L2SA",
+    "text": "RESISTIVE-REFUSE-INTEGRATOR: ODESolvers::method = %s; resistive runs need IMEX32L, IMEX42L or ARK436L2SA",
     "summary": "Refuses the run unless the ODESolvers method is IMEX32L, IMEX42L or ARK436L2SA; set the method to one of them."
    },
    "RESISTIVE-WARN-SIGMA-LARGE": {
     "kind": "warning",
     "href": "ref-messages.html#msg-RESISTIVE-WARN-SIGMA-LARGE",
-    "text": "RESISTIVE-WARN-SIGMA-LARGE: conductivity_sigma = %.17g > 1e8",
+    "text": "RESISTIVE-WARN-SIGMA-LARGE: conductivity_sigma = %s > 1e8",
     "summary": "Warns at startup when conductivity_sigma is above 1e8; the run continues."
    },
    "RESISTIVE-REFUSE-GHOSTS": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-GHOSTS",
-    "text": "RESISTIVE-REFUSE-GHOSTS: %d ghost zones; use_ho_fv needs 3",
+    "text": "RESISTIVE-REFUSE-GHOSTS: %s ghost zones; use_ho_fv needs 3",
     "summary": "Refuses the run when use_ho_fv is on with fewer than 3 ghost zones; set the grid to use at least 3 ghost zones."
    },
    "RESISTIVE-REFUSE-RECON-EPPM-HOFV": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-RECON-EPPM-HOFV",
-    "text": "RESISTIVE-REFUSE-RECON-EPPM-HOFV: reconstruction_method = \"eppm\" with use_ho_fv",
+    "text": "RESISTIVE-REFUSE-RECON-EPPM-HOFV: reconstruction_method = eppm with use_ho_fv = yes",
     "summary": "Refuses the run when reconstruction_method is eppm with use_ho_fv; choose another reconstruction method."
    },
    "RESISTIVE-REFUSE-INTERP-FAILED-C2P": {
@@ -417,7 +386,7 @@ window.WIDGET_DATA = {
    "RESISTIVE-REFUSE-ENTROPY": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-ENTROPY",
-    "text": "RESISTIVE-REFUSE-ENTROPY: c2p_prime = \"%s\", c2p_second = \"%s\", use_entropy_fix = %d",
+    "text": "RESISTIVE-REFUSE-ENTROPY: c2p_prime or c2p_second = Entropy, or use_entropy_fix = yes",
     "summary": "Refuses the run when c2p_prime or c2p_second is an entropy option or use_entropy_fix is on; use non-entropy choices and turn the fix off."
    },
    "RESISTIVE-REFUSE-LOWORDER-FLUX": {
@@ -429,13 +398,13 @@ window.WIDGET_DATA = {
    "RESISTIVE-REFUSE-EOS": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-EOS",
-    "text": "RESISTIVE-REFUSE-EOS: evolution_eos = \"%s\"; version 1 closes on IdealGas [label]",
+    "text": "RESISTIVE-REFUSE-EOS: evolution_eos = %s; resistive runs need IdealGas",
     "summary": "Refuses the run when evolution_eos is not IdealGas; set evolution_eos to IdealGas."
    },
    "RESISTIVE-REFUSE-GAMMA": {
     "kind": "refusal",
     "href": "ref-messages.html#msg-RESISTIVE-REFUSE-GAMMA",
-    "text": "RESISTIVE-REFUSE-GAMMA: IdealGas gl_gamma = %.17g outside (1, 2]",
+    "text": "RESISTIVE-REFUSE-GAMMA: gl_gamma = %s outside (1, 2]",
     "summary": "Refuses the run when the IdealGas gl_gamma is outside (1, 2]; set gl_gamma to a value in that range."
    }
   }
@@ -447,7 +416,7 @@ window.WIDGET_DATA = {
    "ARK436L2SA"
   ],
   "accepted_file": "AsterX/src/resistive/resistive_params.cxx",
-  "accepted_line": 105,
+  "accepted_line": 99,
   "tableau_file": "ODESolvers/src/imex_tableaux.hxx",
   "solve_file": "ODESolvers/src/odesolvers_solve.cxx",
   "rules_ok": true,
@@ -523,7 +492,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -532,7 +501,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -549,7 +518,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/3",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -558,7 +527,7 @@ window.WIDGET_DATA = {
         "length": "1/3"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -575,7 +544,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/6",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -584,7 +553,7 @@ window.WIDGET_DATA = {
         "length": "1/6"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -649,16 +618,12 @@ window.WIDGET_DATA = {
       "diag_label": "γ",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
-        "why": "pre"
-       },
-       {
         "group": "ODESolvers_ImplicitStep",
         "why": "hook",
         "length": "γ"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -675,7 +640,7 @@ window.WIDGET_DATA = {
       "diag_label": "γ",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -684,7 +649,7 @@ window.WIDGET_DATA = {
         "length": "γ"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -701,7 +666,7 @@ window.WIDGET_DATA = {
       "diag_label": "γ",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -710,7 +675,7 @@ window.WIDGET_DATA = {
         "length": "γ"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -786,7 +751,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/2",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -795,7 +760,7 @@ window.WIDGET_DATA = {
         "length": "1/2"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -871,7 +836,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/2",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -880,7 +845,7 @@ window.WIDGET_DATA = {
         "length": "1/2"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -980,7 +945,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -989,7 +954,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -1006,7 +971,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -1015,7 +980,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -1032,7 +997,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -1041,7 +1006,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -1058,7 +1023,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -1067,7 +1032,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -1084,7 +1049,7 @@ window.WIDGET_DATA = {
       "diag_label": "1/4",
       "calls": [
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PreImplicitStep",
         "why": "pre"
        },
        {
@@ -1093,7 +1058,7 @@ window.WIDGET_DATA = {
         "length": "1/4"
        },
        {
-        "group": "ODESolvers_PostStep",
+        "group": "ODESolvers_PostImplicitStep",
         "why": "post"
        },
        {
@@ -1116,11 +1081,9 @@ window.WIDGET_DATA = {
   "defaults": {
    "debug_mode": "no",
    "freeze_evolution": "no",
-   "imex_stage_base_poststep": "full",
+   "imex_stage_base_poststep": "auto",
    "initial_E_type": "ideal",
    "reconstruction_method": "Godunov",
-   "resistive_charge_mode": "derived",
-   "resistive_output_projection": "no",
    "restrict_fluxes": "yes",
    "shock_pv_fallback": "no",
    "update_tmunu": "yes",
@@ -1134,6 +1097,7 @@ window.WIDGET_DATA = {
    "hook": "if (diag == 0)",
    "post": "if (diag != 0 || c_exp != c_imp)",
    "rhs": "calcrhs(stage + 1);",
+   "short": "if (light && diag != 0)",
    "final": "CallScheduleGroup(cctkGH, \"ODESolvers_PostStep\");"
   },
   "solve_href": "ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx"
@@ -1424,45 +1388,10 @@ window.WIDGET_DATA = {
    "name": "densitized charge",
    "href": "ref-notation.html#sym-qtilde"
   },
-  "psiE": {
-   "tex": "\\psi_E",
-   "name": "electric cleaning scalar",
-   "href": "ref-notation.html#sym-psiE"
-  },
-  "PsiE": {
-   "tex": "\\Psi_E",
-   "name": "densitized cleaning scalar",
-   "href": "ref-notation.html#sym-PsiE"
-  },
-  "kappaE": {
-   "tex": "\\kappa_E",
-   "name": "electric damping rate",
-   "href": "ref-notation.html#sym-kappaE"
-  },
-  "Jflux": {
-   "tex": "\\mathcal J_{\\rm c}^k",
-   "name": "conduction flux for charge",
-   "href": "ref-notation.html#sym-Jflux"
-  },
-  "Qflux": {
-   "tex": "F_q^k",
-   "name": "explicit charge flux",
-   "href": "ref-notation.html#sym-Qflux"
-  },
-  "Psiflux": {
-   "tex": "F_{\\Psi_E}^k",
-   "name": "cleaning flux",
-   "href": "ref-notation.html#sym-Psiflux"
-  },
   "div": {
    "tex": "D^c_k",
    "name": "discrete divergence operator",
    "href": "ref-notation.html#sym-div"
-  },
-  "face-metric": {
-   "tex": "M_f^{ki}",
-   "name": "face metric factor",
-   "href": "ref-notation.html#sym-face-metric"
   },
   "T": {
    "tex": "T^{\\mu\\nu}",
@@ -1669,11 +1598,6 @@ window.WIDGET_DATA = {
    "name": "implicit abscissa",
    "href": "ref-notation.html#sym-stage-im"
   },
-  "offset": {
-   "tex": "\\kappa_{\\rm off}",
-   "name": "output correction coefficient",
-   "href": "ref-notation.html#sym-offset"
-  },
   "speeds": {
    "tex": "\\lambda_\\pm^{(k)}",
    "name": "coordinate light speeds",
@@ -1688,6 +1612,11 @@ window.WIDGET_DATA = {
    "tex": "a_-^{(k)}",
    "name": "left fan speed magnitude",
    "href": "ref-notation.html#sym-am"
+  },
+  "hll-weights": {
+   "tex": "w_+,\\ w_-",
+   "name": "HLL flux weights",
+   "href": "ref-notation.html#sym-hll-weights"
   },
   "dx": {
    "tex": "\\Delta x^k",
@@ -1884,11 +1813,6 @@ window.WIDGET_DATA = {
    "name": "light-cone CFL number",
    "href": "ref-notation.html#sym-cfl"
   },
-  "glm-bound": {
-   "tex": "\\Lambda_{\\rm GLM}",
-   "name": "cleaning damping bound",
-   "href": "ref-notation.html#sym-glm-bound"
-  },
   "hat-flux": {
    "tex": "\\hat F^k",
    "name": "face flux",
@@ -1939,11 +1863,6 @@ window.WIDGET_DATA = {
    "name": "face value",
    "href": "ref-notation.html#sym-face-value"
   },
-  "glm-face-mask": {
-   "tex": "\\theta_f",
-   "name": "cleaning-source face weight",
-   "href": "ref-notation.html#sym-glm-face-mask"
-  },
   "average-map": {
    "tex": "\\mathcal A",
    "name": "point-to-average map",
@@ -1978,16 +1897,6 @@ window.WIDGET_DATA = {
    "tex": "\\bar S_I",
    "name": "averaged source",
    "href": "ref-notation.html#sym-source-avg"
-  },
-  "copy-sign": {
-   "tex": "s_{dc}",
-   "name": "reflection sign",
-   "href": "ref-notation.html#sym-copy-sign"
-  },
-  "reflect-set": {
-   "tex": "\\Omega(I)",
-   "name": "reflecting directions",
-   "href": "ref-notation.html#sym-reflect-set"
   }
  }
 };

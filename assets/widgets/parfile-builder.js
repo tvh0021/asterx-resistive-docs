@@ -1,4 +1,4 @@
-/* Parameter file builder: the reader picks the mode, conductivity, integrator, charge mode and
+/* Parameter file builder: the reader picks the mode, conductivity, integrator and
    order; the widget shows the lines to add to an ideal parameter file and, when the code
    refuses a combination, the tag of the message it stops with. Controls, lines and rules come
    from WIDGET_DATA.parfile (src/parfile-rules.json, checked against the generated settings

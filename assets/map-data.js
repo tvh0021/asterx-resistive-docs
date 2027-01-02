@@ -2,8 +2,8 @@
 window.MAP_DATA = {
  "pin": {
   "branch": "resistive/stable",
-  "asterx": "3f85780a",
-  "carpetx": "6f3772812"
+  "asterx": "2cffdec3",
+  "carpetx": "05b25d2e5"
  },
  "switches": [
   {
@@ -18,21 +18,6 @@ window.MAP_DATA = {
    "summary": "The master setting. With it off, AsterX is the ideal-MHD code and nothing below exists.",
    "requires": {},
    "href": "ref-parameters.html#param-AsterX-use_resistive"
-  },
-  {
-   "id": "charge",
-   "param": "AsterX::resistive_charge_mode",
-   "values": [
-    "derived",
-    "evolved"
-   ],
-   "default": "derived",
-   "label": "Charge mode",
-   "summary": "Take the charge density from the divergence of E, or evolve it with a cleaning scalar.",
-   "requires": {
-    "resistive": "yes"
-   },
-   "href": "ref-parameters.html#param-AsterX-resistive_charge_mode"
   },
   {
    "id": "hofv",
@@ -95,7 +80,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Derived from the divergence of E by default; optionally evolved with a cleaning scalar."
+   "summary": "The charge density follows from the divergence of E; no charge is evolved."
   },
   {
    "id": "hofv",
@@ -132,6 +117,21 @@ window.MAP_DATA = {
    "summary": "The conduction accumulator, the per-step failure flags and the stage index are reset."
   },
   {
+   "id": "implicit",
+   "label": "Implicit stage",
+   "group": "ODESolvers_ImplicitStep",
+   "repeats": "once per integrator stage",
+   "summary": "The stiff conduction term is solved cell by cell. The solve updates the electric field and the primitives in place."
+  },
+  {
+   "id": "recover",
+   "label": "Recovery and ghosts",
+   "group": "ODESolvers_PostStep",
+   "repeats": "a short preparation before each implicit solve after the first stage, a short follow-up after each implicit solve, and the full post-step group once after the last stage. Where the short path cannot be used the full group runs in all these places: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA",
+   "summary": "Ghost cells are exchanged, B is rebuilt from the vector potential, and primitives are recovered with E held fixed in every cell where they are not yet those of the state.",
+   "header": "around each implicit solve"
+  },
+  {
    "id": "explicit",
    "label": "Explicit stage",
    "group": "ODESolvers_RHS",
@@ -139,25 +139,10 @@ window.MAP_DATA = {
    "summary": "Fluxes, edge EMF and geometric sources give the non-stiff right-hand side."
   },
   {
-   "id": "implicit",
-   "label": "Implicit stage",
-   "group": "ODESolvers_ImplicitStep",
-   "repeats": "once per integrator stage",
-   "summary": "The stiff conduction term is solved cell by cell and the electric field is updated in place."
-  },
-  {
-   "id": "recover",
-   "label": "Primitive recovery",
-   "group": "ODESolvers_PostStep",
-   "repeats": "before and after each implicit solve and once after the last stage: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA with full preparation",
-   "summary": "Primitive variables are recovered from the conserved ones with E held fixed.",
-   "header": "around each implicit solve"
-  },
-  {
    "id": "repair",
    "label": "End-of-step repair",
    "group": "CCTK_EVOL, after the solve",
-   "summary": "Cells that failed are tried again; what still fails is reset to atmosphere, keeping E and B."
+   "summary": "Cells that failed are tried again, with the energy raised where that suffices; what still fails is reset to atmosphere, keeping E and B."
   },
   {
    "id": "analysis",
@@ -173,7 +158,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Schedules AsterX; resistive entries add the E and charge steps, the implicit solve, the tau clamp and the end-of-step repair, and order stock groups.",
+   "summary": "Schedules AsterX; resistive entries add the fluxes and sources of E, the implicit solve with its short preparation and follow-up, the tau clamp and the end-of-step repair.",
    "href": "ref-files.html#file-AsterX-schedule-ccl"
   },
   {
@@ -182,7 +167,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Defines the AsterX parameters; the resistive mode adds the main switch, conductivity, initial electric field, charge, implicit-solver, failure-limit, cap and diagnostic settings.",
+   "summary": "Defines the AsterX parameters; the resistive mode adds the main switch, conductivity, initial electric field, implicit-solver, failure-limit, cap, excision and diagnostic settings.",
    "href": "ref-files.html#file-AsterX-param-ccl"
   },
   {
@@ -191,7 +176,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Declares the AsterX variable groups and header includes; the resistive groups and headers are added, and the ideal groups are unchanged.",
+   "summary": "Declares the AsterX variable groups and header includes; the resistive groups and headers are added.",
    "href": "ref-files.html#file-AsterX-interface-ccl"
   },
   {
@@ -200,7 +185,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Drives the hydro flux calculation; ideal and resistive flux routines share one body, and the resistive case adds the field fluxes.",
+   "summary": "Starts the ideal fluxes, builds the edge field and the gauge terms for the vector potential, and checks the number of ghost zones in every run.",
    "href": "ref-files.html#file-AsterX-src-fluxes-cxx"
   },
   {
@@ -209,7 +194,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Right-hand-side driver; the resistive branch adds the E, charge and GLM RHS, sets the GLM RHS to zero in excised cells, takes plain differences where the fluxes are already face averages, and freezing zeroes the E RHS and the evolved charge RHS.",
+   "summary": "Right-hand sides of the vector potential and the gauge scalars, and the flux differences of ideal runs.",
    "href": "ref-files.html#file-AsterX-src-rhs-cxx"
   },
   {
@@ -218,7 +203,7 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Recovers primitives from conserved variables; the resistive branch uses the stored E, sets excised cells to the black-hole interior state, and does not write the conserved variables back.",
+   "summary": "Recovers the primitives in ideal runs; on NVIDIA GPUs each gas law compiles in a file of its own.",
    "href": "ref-files.html#file-AsterX-src-con2prim-cxx"
   },
   {
@@ -227,7 +212,7 @@ window.MAP_DATA = {
    "layer": "driver",
    "origin": "stock",
    "when": {},
-   "summary": "Skips empty groups, subtracts before scaling the implicit increment and selects full or light stage preparation.",
+   "summary": "Steps the evolved variables through the stages, and chooses the short or the full work around an implicit solve and logs the choice.",
    "href": "ref-files.html#file-ODESolvers-src-odesolvers_solve-cxx"
   },
   {
@@ -238,7 +223,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Light-cone wave speeds and HLLE face fluxes of the fluid, B, E, charge and GLM scalar.",
+   "summary": "Light-cone wave speeds and HLL face fluxes of the fluid, B and E.",
    "href": "src-resistive_flux-hxx.html"
   },
   {
@@ -249,19 +234,8 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Initial electric field from initial_E_type, the zeroing of point values, counters and step flags, and the fourth-order cell-average and point-value passes for the resistive fields.",
+   "summary": "Initial electric field from initial_E_type, and the zeroing of point values, counters and step flags.",
    "href": "src-resistive_init-cxx.html"
-  },
-  {
-   "id": "f_rsources",
-   "path": "AsterX/src/resistive/resistive_sources.hxx",
-   "layer": "efield",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "summary": "Explicit source terms for E and the GLM scalar, the curved-space GLM face-metric helpers, and the HLL split of the E flux.",
-   "href": "src-resistive_sources-hxx.html"
   },
   {
    "id": "f_rem",
@@ -293,7 +267,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Stage solver declarations: Newton iteration with stiffness continuation, the closed-form E update and the cell-average operator A_d.",
+   "summary": "Stage solver: Newton iteration with stiffness continuation, the closed-form E update, the solve at held pressure for failed cells, and the cell-average operator.",
    "href": "src-resistive_implicit-hxx.html"
   },
   {
@@ -304,7 +278,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Implicit stage solve for E, with the stage RHS evaluation, the step and stage resets, failed-cell flags, excised cells, and the stage bookkeeping.",
+   "summary": "Implicit stage solve for E in three kernels, with the stage source, the step and restart resets, failed and held cells, excised cells, and the stage counters.",
    "href": "src-resistive_implicit-cxx.html"
   },
   {
@@ -315,7 +289,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Fixed-E conservative-to-primitive recovery: the c2p_fixedE solver and its closed, adjusted and failed outcomes, and the black-hole interior state of excised cells; IdealGas only.",
+   "summary": "Fixed-E recovery: the c2p_fixedE solver and its closed, adjusted and failed outcomes, and the black-hole interior state of excised cells with its drift velocity; IdealGas only.",
    "href": "src-resistive_c2p-hxx.html"
   },
   {
@@ -326,19 +300,8 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "End-of-step repair: resets cells that failed or fell below the atmosphere cut, applies the magnetization caps, keeps E and B, counts the fail streak, and reports totals.",
+   "summary": "End-of-step repair: the tau clamp, the reset of cells that failed or fell below the atmosphere cut, the magnetization caps, the fail streak, and the log lines; E and B are kept.",
    "href": "src-resistive_repair-cxx.html"
-  },
-  {
-   "id": "f_rtauclamp",
-   "path": "AsterX/src/resistive/resistive_tau_clamp.cxx",
-   "layer": "recovery",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "summary": "Tau clamp ahead of the end-of-step repair: raises the energy variable of a dense cell that fails the admissibility test to the smallest value that passes it, and reports the energy added.",
-   "href": "src-resistive_tau_clamp-cxx.html"
   },
   {
    "id": "f_rcharge",
@@ -348,49 +311,29 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Charge face helpers: second- and fourth-order face values for the flux-form divergence, and the masked variant.",
+   "summary": "Charge face helpers: second- and fourth-order face values of E for the divergence, and the masked variant.",
    "href": "src-resistive_charge-hxx.html"
-  },
-  {
-   "id": "f_rchargeev",
-   "path": "AsterX/src/resistive/resistive_charge_evolved.cxx",
-   "layer": "charge",
-   "origin": "added",
-   "when": [
-    {
-     "resistive": "yes",
-     "charge": "evolved"
-    },
-    {
-     "resistive": "yes",
-     "hofv": "yes"
-    }
-   ],
-   "summary": "Evolved-charge routines: initial charge and GLM scalar, stage charge fluxes and the implicit charge update; also the charge face mask and ghost refills that every fourth-order run uses.",
-   "href": "src-resistive_charge_evolved-cxx.html"
   },
   {
    "id": "f_redge_c",
    "path": "AsterX/src/resistive/resistive_edge_emf.cxx",
-   "layer": "hofv",
+   "layer": "efield",
    "origin": "added",
    "when": {
-    "resistive": "yes",
-    "hofv": "yes"
+    "resistive": "yes"
    },
-   "summary": "Upwind constrained-transport edge EMF of the induction equation, at fourth order and, with Godunov, minmod or monocentral reconstruction, at second order; overwrites the edge values Ex, Ey and Ez.",
+   "summary": "Upwind constrained-transport edge EMF of the induction equation, at fourth order and, with Godunov, minmod or monocentral reconstruction, at second order; writes the edge values Ex, Ey and Ez.",
    "href": "src-resistive_edge_emf-cxx.html"
   },
   {
    "id": "f_rrecon",
    "path": "AsterX/src/resistive/resistive_recon1d.hxx",
-   "layer": "hofv",
+   "layer": "efield",
    "origin": "added",
    "when": {
-    "resistive": "yes",
-    "hofv": "yes"
+    "resistive": "yes"
    },
-   "summary": "One-dimensional and symmetrised two-dimensional reconstruction used by the edge EMF, on six-point stencils for the high-order scheme and four-point stencils at second order.",
+   "summary": "One-dimensional and symmetrised two-dimensional reconstruction on six-point stencils, for the faces and edges of resistive runs.",
    "href": "src-resistive_recon1d-hxx.html"
   },
   {
@@ -401,7 +344,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Parameter checks: refuses unsupported setting combinations and a process without a grid box, warns on large conductivity, prints notes at start-up on the edge EMF and the caps, and checks the CFL and GLM bounds on each level.",
+   "summary": "Parameter checks as one table of refusals, warnings and notes, the check for a process without a grid box, and the CFL number of each level.",
    "href": "src-resistive_params-cxx.html"
   },
   {
@@ -412,7 +355,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Diagnostics: electric field and Joule heating from the conduction current, the stage-index check, and the output projection and its report.",
+   "summary": "Diagnostics: electric field and Joule heating from the conduction current, and the stage-index check.",
    "href": "src-resistive_diagnostics-cxx.html"
   },
   {
@@ -434,7 +377,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Which cells of a tile a finer level covers, for the tau clamp and the end-of-step repair.",
+   "summary": "Boxes of a tile that a finer level covers, that lie beyond a refinement boundary, or that prolongation reads; the repair and the recovery after a solve use them.",
    "href": "src-covered_cells-hxx.html"
   },
   {
@@ -445,7 +388,7 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Grid helpers: the cell metric, the graded atmosphere used by repairs, and the stage counters.",
+   "summary": "Grid helpers: the cell metric, the graded atmosphere, the conserved state of a cell, and the stage counters.",
    "href": "src-resistive_grid-hxx.html"
   },
   {
@@ -462,7 +405,7 @@ window.MAP_DATA = {
   {
    "id": "f_redge_h",
    "path": "AsterX/src/resistive/resistive_edge_emf.hxx",
-   "layer": "hofv",
+   "layer": "efield",
    "origin": "added",
    "when": {
     "resistive": "yes"
@@ -471,42 +414,13 @@ window.MAP_DATA = {
    "href": "src-resistive_edge_emf-hxx.html"
   },
   {
-   "id": "f_rproj",
-   "path": "AsterX/src/resistive/resistive_projection.hxx",
-   "layer": "diag",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "summary": "Output projection: its result types and the pointwise solve that corrects the stored velocity, electric field and primitives of an IMEX32L step for output.",
-   "href": "src-resistive_projection-hxx.html"
-  },
-  {
    "id": "f_prim2con",
    "path": "AsterX/src/prim2con.cxx",
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Computes conserved variables from primitives at initial time; the resistive branch adds the electromagnetic part of the conserved variables.",
+   "summary": "Computes conserved variables from primitives at initial time; the resistive branch takes the totals of fluid and field.",
    "href": "ref-files.html#file-AsterX-src-prim2con-cxx"
-  },
-  {
-   "id": "f_source",
-   "path": "AsterX/src/source.cxx",
-   "layer": "stock",
-   "origin": "stock",
-   "when": {},
-   "summary": "Source-term driver; the resistive branch calls the stress-energy source with the electromagnetic part included, and at fourth order averages the pointwise source density over the cell.",
-   "href": "ref-files.html#file-AsterX-src-source-cxx"
-  },
-  {
-   "id": "f_tmunu",
-   "path": "AsterX/src/tmunu.cxx",
-   "layer": "stock",
-   "origin": "stock",
-   "when": {},
-   "summary": "Stress-energy driver; the resistive branch adds the electromagnetic part using E and the total stress-energy tail.",
-   "href": "ref-files.html#file-AsterX-src-tmunu-cxx"
   },
   {
    "id": "f_sync",
@@ -514,19 +428,8 @@ window.MAP_DATA = {
    "layer": "stock",
    "origin": "stock",
    "when": {},
-   "summary": "Synchronization code; the resistive branches restrict the E and charge fluxes, turn point fluxes into face averages before restriction at fourth order, apply outer boundaries to Evec, sync edge EMF ghosts, and give the shared points of the vector potential, Psi and IG one value with the fourth-order option. The ghost exchange after restriction also gives faces shared by two boxes one value.",
+   "summary": "Synchronization code; the resistive branches restrict the E fluxes, turn point fluxes into face averages before the restriction at fourth order, exchange the primitives and Evec with the outer boundaries, and give shared points of the vector potential, Psi and IG one value at fourth order.",
    "href": "ref-files.html#file-AsterX-src-sync-cxx"
-  },
-  {
-   "id": "f_ghostsync",
-   "path": "AsterX/src/hofv_ghost_sync.cxx",
-   "layer": "hofv",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "summary": "Gives a ghost cell that several boxes hold one value, in the physical ghosts and in the ghosts at a refinement boundary.",
-   "href": "ref-files.html#file-AsterX-src-hofv_ghost_sync-cxx"
   },
   {
    "id": "f_hofvamr",
@@ -547,8 +450,86 @@ window.MAP_DATA = {
    "when": {
     "resistive": "yes"
    },
-   "summary": "Rejects light IMEX preparation with an explicit integrator.",
+   "summary": "Warns when the short work is asked for with an explicit integrator.",
    "href": "ref-files.html#file-ODESolvers-src-odesolvers_paramcheck-cxx"
+  },
+  {
+   "id": "f_rfluxes",
+   "path": "AsterX/src/resistive/resistive_fluxes.cxx",
+   "layer": "efield",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Light-cone HLL fluxes of the fluid and E, with the low-order fallback and the positivity limiter; the magnetic flux is formed only where flux-CT reads it.",
+   "href": "src-resistive_fluxes-cxx.html"
+  },
+  {
+   "id": "f_rrhs",
+   "path": "AsterX/src/resistive/resistive_rhs.hxx",
+   "layer": "efield",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Helpers of the flux, edge-field and right-hand-side routines: the choice of edge EMF, loops that vectorize, reconstruction sweeps, and flux differences.",
+   "href": "src-resistive_rhs-hxx.html"
+  },
+  {
+   "id": "f_rsources",
+   "path": "AsterX/src/resistive/resistive_sources.cxx",
+   "layer": "efield",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Geometric sources of the fluid and E, the charge current, and the flux differences of the fluid and E; also zeroes the E right-hand side of a frozen run.",
+   "href": "src-resistive_sources-cxx.html"
+  },
+  {
+   "id": "f_rtmunu",
+   "path": "AsterX/src/resistive/resistive_tmunu.cxx",
+   "layer": "efield",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Adds the stress-energy of fluid and field at the vertices for the spacetime thorns.",
+   "href": "src-resistive_tmunu-cxx.html"
+  },
+  {
+   "id": "f_rcon2prim",
+   "path": "AsterX/src/resistive/resistive_con2prim.cxx",
+   "layer": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "Recovery of the primitives at the stored electric field: in all cells, or after an implicit solve only where the stored primitives do not belong to the solved field; also the exchange and outer boundaries of the primitives.",
+   "href": "src-resistive_con2prim-cxx.html"
+  },
+  {
+   "id": "f_rstate",
+   "path": "AsterX/src/resistive/resistive_state.hxx",
+   "layer": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "summary": "The state of one cell as the recovery and the implicit solve read it, and the one routine that writes recovered primitives.",
+   "href": "src-resistive_state-hxx.html"
+  },
+  {
+   "id": "f_rpv",
+   "path": "AsterX/src/resistive_point_values.cxx",
+   "layer": "hofv",
+   "origin": "added",
+   "when": {
+    "resistive": "yes",
+    "hofv": "yes"
+   },
+   "summary": "Conversion between averages and point values of cells and faces in fourth-order resistive runs, by plain passes or Chebyshev iteration, also in ghosts that no box owns.",
+   "href": "ref-files.html#file-AsterX-src-resistive_point_values-cxx"
   }
  ],
  "variables": [
@@ -815,7 +796,7 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": false,
-   "summary": "Right-hand side of the densitized electric field. The explicit right-hand side and the stiff hook write it and the integrator combines it into dEvec. Fourth-order runs also use it as scratch space while they iterate the point values.",
+   "summary": "Right-hand side of the densitized electric field. The explicit right-hand side and the explicit first stage write it, and the integrator combines it into dEvec.",
    "refs": [
     "dEvec_rhs"
    ],
@@ -840,7 +821,7 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": false,
-   "summary": "Physical electric field, read by the fluxes, the edge EMF, the stress-energy and the diagnostics. Rewritten by every recovery.",
+   "summary": "Physical electric field, read by the fluxes, the edge EMF, the stress-energy and the diagnostics. Written by every recovery and by the implicit solve.",
    "refs": [
     "Evec"
    ],
@@ -947,7 +928,7 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": false,
-   "summary": "Stage increment of dEvec from the implicit solve. Written at every stage; at fourth order it is averaged into dEvec.",
+   "summary": "Stage increment of dEvec from the implicit solve. Written at every stage; at fourth order its cell average is added to dEvec.",
    "refs": [
     "dEvec_imp_tmp"
    ],
@@ -997,7 +978,7 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": false,
-   "summary": "Cells flagged at any stage of the current step.",
+   "summary": "Stages of the current step at which the implicit solve failed in the cell, and whether the cell then took the state of the solve at held pressure.",
    "refs": [
     "resistive_step_flagged"
    ],
@@ -1022,7 +1003,7 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": true,
-   "summary": "Consecutive steps in which a cell failed the implicit solve at stage index 0 or the repair recovery.",
+   "summary": "Steps in a row in which a cell failed the repair recovery, or was left by a stage solve with an electric field that does not belong to its velocity.",
    "refs": [
     "resistive_fail_streak"
    ],
@@ -1030,7 +1011,7 @@ window.MAP_DATA = {
   },
   {
    "id": "v_counters",
-   "name": "resistive_nflag_stage, resistive_nflag_after_repair",
+   "name": "resistive_nflag_after_repair",
    "tex": "",
    "centering": "scalar",
    "placement": [],
@@ -1040,186 +1021,11 @@ window.MAP_DATA = {
     "resistive": "yes"
    },
    "checkpointed": false,
-   "summary": "Number of cells flagged at the last stage, summed over all ranks, and the count after repair, which is always zero because every cell still failing is reset.",
+   "summary": "Number of cells still flagged after the repair. Always zero, because every cell that still fails is reset.",
    "refs": [
-    "resistive_nflag_stage",
     "resistive_nflag_after_repair"
    ],
-   "href": "ref-variables.html#var-AsterX-resistive_nflag_stage"
-  },
-  {
-   "id": "v_Qcons",
-   "name": "Qcons",
-   "tex": "\\tilde q",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "Qcons",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "charge",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "checkpointed": true,
-   "summary": "Densitized charge density, evolved.",
-   "refs": [
-    "Qcons"
-   ],
-   "href": "ref-variables.html#var-AsterX-Qcons"
-  },
-  {
-   "id": "v_psiE",
-   "name": "psi_E",
-   "tex": "\\Psi_E",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "psi_E",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "charge",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "checkpointed": true,
-   "summary": "Cleaning scalar that damps and carries away errors in Gauss's law.",
-   "refs": [
-    "psi_E"
-   ],
-   "href": "ref-variables.html#var-AsterX-psi_E"
-  },
-  {
-   "id": "v_Qrhs",
-   "name": "Qcons_rhs, psi_E_rhs",
-   "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "Qcons_rhs",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    },
-    {
-     "group": "psi_E_rhs",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "charge",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "checkpointed": false,
-   "summary": "Right-hand sides of the evolved charge and of the cleaning scalar, which the integrator combines into Qcons and psi_E. Fourth-order runs also use them as scratch space while they iterate the point values.",
-   "refs": [
-    "Qcons_rhs",
-    "psi_E_rhs"
-   ],
-   "href": "ref-variables.html#var-AsterX-Qcons_rhs"
-  },
-  {
-   "id": "v_Qflux",
-   "name": "Qflux, PsiEflux, Jflux",
-   "tex": "",
-   "centering": "face",
-   "placement": [
-    {
-     "group": "Qflux_x",
-     "thorn": "AsterX",
-     "centering": "vcc",
-     "where": "face"
-    },
-    {
-     "group": "Qflux_y",
-     "thorn": "AsterX",
-     "centering": "cvc",
-     "where": "face"
-    },
-    {
-     "group": "Qflux_z",
-     "thorn": "AsterX",
-     "centering": "ccv",
-     "where": "face"
-    },
-    {
-     "group": "PsiEflux_x",
-     "thorn": "AsterX",
-     "centering": "vcc",
-     "where": "face"
-    },
-    {
-     "group": "PsiEflux_y",
-     "thorn": "AsterX",
-     "centering": "cvc",
-     "where": "face"
-    },
-    {
-     "group": "PsiEflux_z",
-     "thorn": "AsterX",
-     "centering": "ccv",
-     "where": "face"
-    },
-    {
-     "group": "Jflux_x",
-     "thorn": "AsterX",
-     "centering": "vcc",
-     "where": "face"
-    },
-    {
-     "group": "Jflux_y",
-     "thorn": "AsterX",
-     "centering": "cvc",
-     "where": "face"
-    },
-    {
-     "group": "Jflux_z",
-     "thorn": "AsterX",
-     "centering": "ccv",
-     "where": "face"
-    },
-    {
-     "group": "Jvec_cc",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "charge",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "checkpointed": false,
-   "summary": "Face fluxes of the charge, the cleaning scalar, and the implicit-stage current.",
-   "refs": [
-    "Qflux_x",
-    "Qflux_y",
-    "Qflux_z",
-    "PsiEflux_x",
-    "PsiEflux_y",
-    "PsiEflux_z",
-    "Jflux_x",
-    "Jflux_y",
-    "Jflux_z",
-    "Jvec_cc"
-   ],
-   "href": "ref-variables.html#var-AsterX-Qflux_x"
+   "href": "ref-variables.html#var-AsterX-resistive_nflag_after_repair"
   },
   {
    "id": "v_dEpv",
@@ -1248,65 +1054,6 @@ window.MAP_DATA = {
    "href": "ref-variables.html#var-AsterX-dEvec_pv"
   },
   {
-   "id": "v_consimptmp",
-   "name": "cons_imp_tmp",
-   "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "cons_imp_tmp",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "hofv",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "hofv": "yes"
-   },
-   "checkpointed": false,
-   "summary": "Scratch copy of the fluid conserved variables. Allocated when fourth order is on; no routine reads or writes it at this version.",
-   "refs": [
-    "cons_imp_tmp"
-   ],
-   "href": "ref-variables.html#var-AsterX-cons_imp_tmp"
-  },
-  {
-   "id": "v_hofvq",
-   "name": "Qcons_pv, psi_E_pv",
-   "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "Qcons_pv",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    },
-    {
-     "group": "psi_E_pv",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "hofv",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "hofv": "yes"
-   },
-   "checkpointed": true,
-   "summary": "Fourth-order point values of the charge and the cleaning scalar, used when the charge is also evolved. Storage exists in every resistive run.",
-   "refs": [
-    "Qcons_pv",
-    "psi_E_pv"
-   ],
-   "href": "ref-variables.html#var-AsterX-Qcons_pv"
-  },
-  {
    "id": "v_qfacelow",
    "name": "Qface_low_x, Qface_low_y, Qface_low_z",
    "tex": "",
@@ -1331,14 +1078,14 @@ window.MAP_DATA = {
      "where": "face"
     }
    ],
-   "layer": "hofv",
+   "layer": "charge",
    "origin": "added",
    "when": {
     "resistive": "yes",
     "hofv": "yes"
    },
    "checkpointed": false,
-   "summary": "Masks of the faces where the charge terms fall back to low order: shock faces and faces with a large jump in E. Zero unless fourth order is on.",
+   "summary": "Masks of the faces where the divergence of E falls back to low order: shock faces, and faces whose stencil leaves the box. Zero unless fourth order is on.",
    "refs": [
     "Qface_low_x",
     "Qface_low_y",
@@ -1397,120 +1144,11 @@ window.MAP_DATA = {
    "href": "ref-variables.html#var-AsterX-Ediag"
   },
   {
-   "id": "v_Ediagarr",
-   "name": "Ediag_fluxdiv, Ediag_glm",
+   "id": "v_convert",
+   "name": "resistive_convert_cells",
    "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "Ediag_fluxdiv",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    },
-    {
-     "group": "Ediag_glm",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "diag",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "checkpointed": false,
-   "summary": "Two diagnostic arrays that split the right-hand side of the E equation into its flux-divergence part and its cleaning-source part. They exist, and the explicit right-hand side fills them, only when the output projection is on.",
-   "refs": [
-    "Ediag_fluxdiv",
-    "Ediag_glm"
-   ],
-   "optional": [
-    {
-     "groups": [
-      "Ediag_fluxdiv",
-      "Ediag_glm"
-     ],
-     "needs": [
-      "AsterX::resistive_output_projection = yes"
-     ]
-    }
-   ],
-   "needs": [
-    "AsterX::resistive_output_projection = yes"
-   ],
-   "href": "ref-variables.html#var-AsterX-Ediag_fluxdiv"
-  },
-  {
-   "id": "v_proj",
-   "name": "vel_proj, Evec_proj, prims_proj",
-   "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "vel_proj",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    },
-    {
-     "group": "Evec_proj",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    },
-    {
-     "group": "prims_proj",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
-   "layer": "diag",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "checkpointed": false,
-   "summary": "Output-only projected velocity, electric field and fluid primitives, written when the output projection is on.",
-   "refs": [
-    "vel_proj",
-    "Evec_proj",
-    "prims_proj",
-    "resistive_proj_nfail"
-   ],
-   "optional": [
-    {
-     "groups": [
-      "vel_proj",
-      "Evec_proj",
-      "prims_proj",
-      "resistive_proj_nfail"
-     ],
-     "needs": [
-      "AsterX::resistive_output_projection = yes"
-     ]
-    }
-   ],
-   "needs": [
-    "AsterX::resistive_output_projection = yes"
-   ],
-   "href": "ref-variables.html#var-AsterX-vel_proj"
-  },
-  {
-   "id": "v_srcpv",
-   "name": "hofv_src_pv",
-   "tex": "",
-   "centering": "cell",
-   "placement": [
-    {
-     "group": "hofv_src_pv",
-     "thorn": "AsterX",
-     "centering": "ccc",
-     "where": "cell"
-    }
-   ],
+   "centering": "scalar",
+   "placement": [],
    "layer": "hofv",
    "origin": "added",
    "when": {
@@ -1518,11 +1156,11 @@ window.MAP_DATA = {
     "hofv": "yes"
    },
    "checkpointed": false,
-   "summary": "Pointwise geometric source densities for momentum and energy.",
+   "summary": "Whether the next recovery converts cell averages to point values first. Zero only for the first recovery after a restart.",
    "refs": [
-    "hofv_src_pv"
+    "resistive_convert_cells"
    ],
-   "href": "ref-variables.html#var-AsterX-hofv_src_pv"
+   "href": "ref-variables.html#var-AsterX-resistive_convert_cells"
   }
  ],
  "routines": [
@@ -1537,7 +1175,7 @@ window.MAP_DATA = {
    "reads": [],
    "writes": [],
    "needs": [
-    "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+    "AsterX::imex_stage_base_poststep = \"light\""
    ],
    "file": "f_imexcheck",
    "summary": "Checks that light stage preparation is used with an IMEX method.",
@@ -1545,14 +1183,14 @@ window.MAP_DATA = {
     {
      "key": "ODESolvers_CheckImexParams",
      "bin": "CCTK_PARAMCHECK",
-     "condition": "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+     "condition": "CCTK_EQUALS(imex_stage_base_poststep, \"light\")"
     }
    ],
    "bins": [
     {
      "bin": "CCTK_PARAMCHECK",
      "key": "ODESolvers_CheckImexParams",
-     "condition": "!CCTK_EQUALS(imex_stage_base_poststep, \"full\")"
+     "condition": "CCTK_EQUALS(imex_stage_base_poststep, \"light\")"
     }
    ],
    "binsAt": [],
@@ -1615,43 +1253,33 @@ window.MAP_DATA = {
    "reads": [],
    "writes": [],
    "file": "f_rparams",
-   "summary": "Checks resistive settings at parameter check, refusing unsupported combinations, warning on large conductivity, and noting the edge EMF in use and whether the caps are off.",
+   "summary": "Checks resistive settings at start-up and again in every step and refuses unsupported combinations; at start-up only, process 0 also warns on large conductivity and notes the edge EMF in use and whether the caps are off.",
    "schedule": [
     {
      "key": "AsterX_CheckResistiveParams",
-     "bin": "CCTK_PARAMCHECK",
+     "bin": "CCTK_WRAGH",
+     "condition": "use_resistive"
+    },
+    {
+     "key": "AsterX_CheckResistiveParams",
+     "bin": "CCTK_EVOL",
      "condition": "use_resistive"
     }
    ],
    "bins": [
     {
-     "bin": "CCTK_PARAMCHECK",
+     "bin": "CCTK_WRAGH",
      "key": "AsterX_CheckResistiveParams",
      "condition": "use_resistive"
     },
     {
-     "bin": "CCTK_WRAGH",
-     "key": "AsterX_CheckResistiveEOS",
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_CheckResistiveParams",
      "condition": "use_resistive"
     },
     {
      "bin": "CCTK_BASEGRID",
      "key": "AsterX_CheckResistiveRankBoxes",
-     "condition": "use_resistive"
-    },
-    {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_CheckResistiveRuntimeParams",
-     "condition": "use_resistive"
-    },
-    {
-     "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_CheckResistiveRuntimeParams",
-     "condition": "use_resistive"
-    },
-    {
-     "bin": "CCTK_POST_RECOVER_VARIABLES",
-     "key": "AsterX_CheckResistiveRuntimeParams",
      "condition": "use_resistive"
     }
    ],
@@ -1661,18 +1289,13 @@ window.MAP_DATA = {
       "resistive": "yes"
      },
      "bins": [
-      "CCTK_PARAMCHECK",
       "CCTK_WRAGH",
-      "CCTK_BASEGRID",
       "CCTK_EVOL",
-      "CCTK_POSTREGRID",
-      "CCTK_POST_RECOVER_VARIABLES"
+      "CCTK_BASEGRID"
      ]
     }
    ],
    "absorbs": [
-    "AsterX_CheckResistiveEOS",
-    "AsterX_CheckResistiveRuntimeParams",
     "AsterX_CheckResistiveRankBoxes"
    ],
    "aliases": [],
@@ -1691,11 +1314,10 @@ window.MAP_DATA = {
    "reads": [],
    "writes": [
     "v_dEpv",
-    "v_hofvq",
     "v_qfacelow"
    ],
    "file": "f_rinit",
-   "summary": "Zeroes the fourth-order point values and the charge face masks at startup, and before the fixed-E recovery in every post-step when use_ho_fv is off.",
+   "summary": "Zeroes the fourth-order point values of E and the charge face masks when use_ho_fv is off.",
    "schedule": [
     {
      "key": "AsterX_Resistive_InitPointValues",
@@ -1704,7 +1326,7 @@ window.MAP_DATA = {
     },
     {
      "key": "AsterX_Resistive_InitPointValues",
-     "bin": "AsterX_Resistive_PostStepGroup",
+     "bin": "AsterX_Resistive_PVSolve",
      "condition": "use_resistive && !(use_ho_fv)"
     }
    ],
@@ -1721,7 +1343,7 @@ window.MAP_DATA = {
     },
     {
      "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_Resistive_InitPointValuesLight",
+     "key": "AsterX_Resistive_InitPointValues",
      "condition": "use_resistive && !(use_ho_fv)"
     }
    ],
@@ -1747,9 +1369,7 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [
-    "AsterX_Resistive_InitPointValuesLight"
-   ],
+   "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_InitPointValues"
   },
@@ -1777,6 +1397,7 @@ window.MAP_DATA = {
     "v_streak",
     "v_flagged",
     "v_stage",
+    "v_convert",
     "v_counters"
    ],
    "file": "f_rinit",
@@ -1836,7 +1457,7 @@ window.MAP_DATA = {
    "writes": [
     "v_dEvec"
    ],
-   "file": "f_rinit",
+   "file": "f_rpv",
    "summary": "Sets the initial cell averages of E from its point values with the fourth-order option.",
    "schedule": [
     {
@@ -1868,56 +1489,6 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_SetCellAverage_Initial"
   },
   {
-   "id": "r_initcharge",
-   "name": "AsterX_Resistive_InitChargeGLM",
-   "stage": "startup",
-   "layer": "charge",
-   "kind": "setup",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "reads": [
-    "v_dEvec"
-   ],
-   "writes": [
-    "v_Qcons",
-    "v_psiE",
-    "v_hofvq"
-   ],
-   "file": "f_rchargeev",
-   "summary": "Sets the evolved charge to the discrete divergence of E and zeroes the GLM scalar, at the start of an evolved-charge run.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_InitChargeGLM",
-     "bin": "AsterX_InitialGroup",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_Initial",
-     "key": "AsterX_Resistive_InitChargeGLM",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "bins": [
-      "ODESolvers_Initial"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_InitChargeGLM"
-  },
-  {
    "id": "r_prim2con",
    "name": "AsterX_Prim2Con_Initial",
    "stage": "startup",
@@ -1941,8 +1512,7 @@ window.MAP_DATA = {
    "rw": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "reads": [
       "v_metric",
@@ -2002,50 +1572,6 @@ window.MAP_DATA = {
     "AsterX_Resistive_Prim2Con_Initial"
    ],
    "href": "ref-schedule.html#sched-AsterX_Prim2Con_Initial"
-  },
-  {
-   "id": "r_resetcounters",
-   "name": "AsterX_Resistive_ResetCounters",
-   "stage": "startup",
-   "layer": "recovery",
-   "kind": "setup",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "reads": [],
-   "writes": [
-    "v_counters"
-   ],
-   "file": "f_rimp_c",
-   "summary": "Zeroes the stage and repair counters after a recovery from checkpoint, so a restarted run does not abort at once.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_ResetCounters",
-     "bin": "CCTK_POST_RECOVER_VARIABLES",
-     "condition": "use_resistive"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "CCTK_POST_RECOVER_VARIABLES",
-     "key": "AsterX_Resistive_ResetCounters",
-     "condition": "use_resistive"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes"
-     },
-     "bins": [
-      "CCTK_POST_RECOVER_VARIABLES"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_ResetCounters"
   },
   {
    "id": "r_prestep",
@@ -2108,8 +1634,8 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_PreStep"
   },
   {
-   "id": "r_resetstage",
-   "name": "AsterX_Resistive_ResetStage",
+   "id": "r_resetcounters",
+   "name": "AsterX_Resistive_ResetCounters",
    "stage": "prestep",
    "layer": "stiff",
    "kind": "setup",
@@ -2119,18 +1645,20 @@ window.MAP_DATA = {
    },
    "reads": [],
    "writes": [
-    "v_stage"
+    "v_stage",
+    "v_convert",
+    "v_counters"
    ],
    "file": "f_rimp_c",
-   "summary": "Restarts the implicit-stage index at the start of each step.",
+   "summary": "Resets the stage index, the point-value conversion switch and the count of failures left after the repair at the start of every step and after a recovery from checkpoint.",
    "schedule": [
     {
-     "key": "AsterX_Resistive_ResetStage",
+     "key": "AsterX_Resistive_ResetCounters",
      "bin": "CCTK_PRESTEP",
      "condition": "use_resistive"
     },
     {
-     "key": "AsterX_Resistive_ResetStage",
+     "key": "AsterX_Resistive_ResetCounters",
      "bin": "CCTK_POST_RECOVER_VARIABLES",
      "condition": "use_resistive"
     }
@@ -2138,12 +1666,12 @@ window.MAP_DATA = {
    "bins": [
     {
      "bin": "CCTK_PRESTEP",
-     "key": "AsterX_Resistive_ResetStage",
+     "key": "AsterX_Resistive_ResetCounters",
      "condition": "use_resistive"
     },
     {
      "bin": "CCTK_POST_RECOVER_VARIABLES",
-     "key": "AsterX_Resistive_ResetStage",
+     "key": "AsterX_Resistive_MarkRestart",
      "condition": "use_resistive"
     }
    ],
@@ -2158,60 +1686,11 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [],
+   "absorbs": [
+    "AsterX_Resistive_MarkRestart"
+   ],
    "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_ResetStage"
-  },
-  {
-   "id": "r_chargeflux",
-   "name": "AsterX_Resistive_PrepareChargeFlux",
-   "stage": "explicit",
-   "layer": "charge",
-   "kind": "explicit",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "reads": [
-    "v_metric",
-    "v_Qcons",
-    "v_psiE",
-    "v_hofvq"
-   ],
-   "writes": [
-    "v_Qflux"
-   ],
-   "file": "f_rchargeev",
-   "summary": "Divides the charge and Psi_E by sqrt(gamma) into cell-centred scratch everywhere, before AsterX_Resistive_Fluxes builds their face fluxes.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_PrepareChargeFlux",
-     "bin": "AsterX_FluxGroup",
-     "condition": "!freeze_evolution && use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_Resistive_PrepareChargeFlux",
-     "condition": "!freeze_evolution && use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "bins": [
-      "ODESolvers_RHS"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_PrepareChargeFlux"
+   "href": "ref-schedule.html#sched-AsterX_Resistive_ResetCounters"
   },
   {
    "id": "r_fluxes",
@@ -2224,7 +1703,7 @@ window.MAP_DATA = {
    "changedWhen": {
     "resistive": "yes"
    },
-   "change": "Runs as AsterX_Resistive_Fluxes: adds the E fluxes, and the charge and cleaning fluxes when the charge is evolved, and uses light-cone wave speeds for fluid, B and E.",
+   "change": "Runs as AsterX_Resistive_Fluxes: adds the E fluxes and uses light-cone wave speeds for fluid, B and E.",
    "reads": [
     "v_metric",
     "v_prim",
@@ -2232,18 +1711,15 @@ window.MAP_DATA = {
     "v_bstag",
     "v_avec",
     "v_cons",
-    "v_Evec",
-    "v_Qflux"
+    "v_Evec"
    ],
    "writes": [
-    "v_Eflux",
-    "v_Qflux"
+    "v_Eflux"
    ],
    "rw": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "reads": [
       "v_metric",
@@ -2257,82 +1733,45 @@ window.MAP_DATA = {
     },
     {
      "when": {
-      "resistive": "yes",
-      "charge": "derived"
+      "resistive": "yes"
      },
      "reads": [
       "v_metric",
       "v_prim",
       "v_bvec",
-      "v_bstag",
-      "v_avec",
       "v_cons",
-      "v_Evec"
+      "v_Evec",
+      "v_bstag"
      ],
      "writes": [
       "v_Eflux"
      ]
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "reads": [
-      "v_metric",
-      "v_prim",
-      "v_bvec",
-      "v_bstag",
-      "v_avec",
-      "v_cons",
-      "v_Evec",
-      "v_Qflux"
-     ],
-     "writes": [
-      "v_Eflux",
-      "v_Qflux"
-     ]
     }
    ],
    "file": "f_fluxes",
-   "summary": "Reconstructs to faces and computes the face fluxes and face speeds; resistive runs schedule the same function as AsterX_Resistive_Fluxes, which adds the E flux and, with evolved charge, the charge and GLM fluxes.",
+   "summary": "Reconstructs to faces and computes the face fluxes and face speeds of ideal runs; resistive runs use AsterX_Resistive_Fluxes.",
    "schedule": [
     {
      "key": "AsterX_Fluxes",
      "bin": "AsterX_FluxGroup",
-     "condition": "!freeze_evolution && !use_resistive && use_ho_fv"
-    },
-    {
-     "key": "AsterX_Fluxes",
-     "bin": "AsterX_FluxGroup",
-     "condition": "!freeze_evolution && !use_resistive && !(use_ho_fv)"
+     "condition": "!freeze_evolution && !use_resistive"
     }
    ],
    "bins": [
     {
      "bin": "ODESolvers_RHS",
      "key": "AsterX_Fluxes",
-     "condition": "!freeze_evolution && !use_resistive && use_ho_fv"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_Fluxes",
-     "condition": "!freeze_evolution && !use_resistive && !(use_ho_fv)"
+     "condition": "!freeze_evolution && !use_resistive"
     },
     {
      "bin": "ODESolvers_RHS",
      "key": "AsterX_Resistive_Fluxes",
-     "condition": "!freeze_evolution && use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
+     "condition": "!freeze_evolution && use_resistive"
     },
     {
      "bin": "ODESolvers_RHS",
-     "key": "AsterX_Resistive_Fluxes",
-     "condition": "!freeze_evolution && use_resistive && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_Resistive_RestrictFluxes",
-     "condition": "!freeze_evolution && restrict_fluxes && !use_subcycling && use_resistive"
+     "key": "AsterX_RestrictFluxes",
+     "condition": "!freeze_evolution && restrict_fluxes && !use_subcycling"
     }
    ],
    "binsAt": [
@@ -2344,7 +1783,7 @@ window.MAP_DATA = {
     }
    ],
    "absorbs": [
-    "AsterX_Resistive_RestrictFluxes"
+    "AsterX_RestrictFluxes"
    ],
    "aliases": [
     "AsterX_Resistive_Fluxes"
@@ -2355,12 +1794,11 @@ window.MAP_DATA = {
    "id": "r_edgeemf",
    "name": "AsterX_Resistive_CalcEdgeEMF",
    "stage": "explicit",
-   "layer": "hofv",
+   "layer": "efield",
    "kind": "explicit",
    "origin": "added",
    "when": {
-    "resistive": "yes",
-    "hofv": "yes"
+    "resistive": "yes"
    },
    "reads": [
     "v_metric",
@@ -2372,26 +1810,25 @@ window.MAP_DATA = {
     "v_emf"
    ],
    "file": "f_redge_c",
-   "summary": "Computes the upwind constrained-transport edge EMF for the induction equation with the fourth-order option, overwriting Ex, Ey and Ez.",
+   "summary": "Computes the upwind constrained-transport edge field of the induction equation at fourth order, and at second order with Godunov, minmod or monocentral.",
    "schedule": [
     {
      "key": "AsterX_Resistive_CalcEdgeEMF",
      "bin": "AsterX_FluxGroup",
-     "condition": "!freeze_evolution && use_resistive && use_ho_fv"
+     "condition": "!freeze_evolution && use_resistive && (use_ho_fv || CCTK_EQUALS(reconstruction_method, \"Godunov\") || CCTK_EQUALS(reconstruction_method, \"minmod\") || CCTK_EQUALS(reconstruction_method, \"monocentral\"))"
     }
    ],
    "bins": [
     {
      "bin": "ODESolvers_RHS",
      "key": "AsterX_Resistive_CalcEdgeEMF",
-     "condition": "!freeze_evolution && use_resistive && use_ho_fv"
+     "condition": "!freeze_evolution && use_resistive && (use_ho_fv || CCTK_EQUALS(reconstruction_method, \"Godunov\") || CCTK_EQUALS(reconstruction_method, \"minmod\") || CCTK_EQUALS(reconstruction_method, \"monocentral\"))"
     }
    ],
    "binsAt": [
     {
      "when": {
-      "resistive": "yes",
-      "hofv": "yes"
+      "resistive": "yes"
      },
      "bins": [
       "ODESolvers_RHS"
@@ -2403,108 +1840,8 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF"
   },
   {
-   "id": "r_edgeemf2",
-   "name": "AsterX_Resistive_CalcEdgeEMF2nd",
-   "stage": "explicit",
-   "layer": "efield",
-   "kind": "explicit",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "hofv": "no"
-   },
-   "reads": [
-    "v_metric",
-    "v_Evec",
-    "v_prim",
-    "v_bstag",
-    "v_emf"
-   ],
-   "writes": [
-    "v_emf"
-   ],
-   "file": "f_redge_c",
-   "summary": "In a second-order run with Godunov, minmod or monocentral reconstruction, replaces the flux-CT edge EMF on every interior edge with the upwind constrained-transport EMF built from the evolved E.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_CalcEdgeEMF2nd",
-     "bin": "AsterX_FluxGroup",
-     "condition": "!freeze_evolution && use_resistive && !use_ho_fv && (CCTK_EQUALS(reconstruction_method, \"Godunov\") || CCTK_EQUALS(reconstruction_method, \"minmod\") || CCTK_EQUALS(reconstruction_method, \"monocentral\"))"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_Resistive_CalcEdgeEMF2nd",
-     "condition": "!freeze_evolution && use_resistive && !use_ho_fv && (CCTK_EQUALS(reconstruction_method, \"Godunov\") || CCTK_EQUALS(reconstruction_method, \"minmod\") || CCTK_EQUALS(reconstruction_method, \"monocentral\"))"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "hofv": "no"
-     },
-     "bins": [
-      "ODESolvers_RHS"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_CalcEdgeEMF2nd"
-  },
-  {
-   "id": "r_SourceDensity",
-   "name": "AsterX_SourceDensity",
-   "stage": "explicit",
-   "layer": "hofv",
-   "kind": "explicit",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "hofv": "yes"
-   },
-   "reads": [
-    "v_metric"
-   ],
-   "writes": [
-    "v_srcpv"
-   ],
-   "file": "f_source",
-   "summary": "Computes pointwise momentum and energy source densities before averaging.",
-   "schedule": [
-    {
-     "key": "AsterX_SourceDensity",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && use_ho_fv && use_resistive"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_SourceDensity",
-     "condition": "!freeze_evolution && use_ho_fv && use_resistive"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "hofv": "yes"
-     },
-     "bins": [
-      "ODESolvers_RHS"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_SourceDensity"
-  },
-  {
    "id": "r_sources",
-   "name": "AsterX_TmunuSource",
+   "name": "AsterX_SourceTerms",
    "stage": "explicit",
    "layer": "stock",
    "kind": "explicit",
@@ -2513,24 +1850,27 @@ window.MAP_DATA = {
    "changedWhen": {
     "resistive": "yes"
    },
-   "change": "Runs as AsterX_Resistive_TmunuSource: builds the total stress-energy with E as its own field.",
+   "change": "Runs as AsterX_Resistive_SourceTerms (resistive_sources.cxx): the sources use the total stress-energy with E as its own field, and the flux differences of fluid and E are added in the same loop. The stock routine is in source.cxx, which the mode leaves as it is.",
    "reads": [
     "v_metric",
     "v_prim",
     "v_bvec",
-    "v_Evec"
+    "v_Evec",
+    "v_dEvec",
+    "v_dEpv",
+    "v_qfacelow",
+    "v_Eflux"
    ],
-   "writes": [],
+   "writes": [
+    "v_dErhs"
+   ],
    "rw": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "reads": [
-      "v_metric",
-      "v_prim",
-      "v_bvec"
+      "v_metric"
      ],
      "writes": []
     },
@@ -2542,16 +1882,22 @@ window.MAP_DATA = {
       "v_metric",
       "v_prim",
       "v_bvec",
-      "v_Evec"
+      "v_Evec",
+      "v_dEvec",
+      "v_dEpv",
+      "v_qfacelow",
+      "v_Eflux"
      ],
-     "writes": []
+     "writes": [
+      "v_dErhs"
+     ]
     }
    ],
-   "file": "f_source",
-   "summary": "Computes the fluid stress-energy for the source terms of the right-hand side when resistive mode is off.",
+   "file": "f_rsources",
+   "summary": "Adds the geometric source terms to the right-hand side of the fluid variables.",
    "schedule": [
     {
-     "key": "AsterX_TmunuSource",
+     "key": "AsterX_SourceTerms",
      "bin": "AsterX_RHSGroup",
      "condition": "!freeze_evolution && !use_resistive"
     }
@@ -2559,12 +1905,12 @@ window.MAP_DATA = {
    "bins": [
     {
      "bin": "ODESolvers_RHS",
-     "key": "AsterX_TmunuSource",
+     "key": "AsterX_SourceTerms",
      "condition": "!freeze_evolution && !use_resistive"
     },
     {
      "bin": "ODESolvers_RHS",
-     "key": "AsterX_Resistive_TmunuSource",
+     "key": "AsterX_Resistive_SourceTerms",
      "condition": "!freeze_evolution && use_resistive"
     }
    ],
@@ -2578,9 +1924,9 @@ window.MAP_DATA = {
    ],
    "absorbs": [],
    "aliases": [
-    "AsterX_Resistive_TmunuSource"
+    "AsterX_Resistive_SourceTerms"
    ],
-   "href": "ref-schedule.html#sched-AsterX_TmunuSource"
+   "href": "ref-schedule.html#sched-AsterX_SourceTerms"
   },
   {
    "id": "r_rhs",
@@ -2593,185 +1939,36 @@ window.MAP_DATA = {
    "changedWhen": {
     "resistive": "yes"
    },
-   "change": "Also assembles the right-hand side of dEvec from the E fluxes and explicit sources and, with evolved charge, those of the charge and the cleaning scalar.",
+   "change": "The source routine has already added the flux differences of the fluid and of E. This routine adds only the vector potential and its gauge scalar.",
    "reads": [
     "v_metric",
-    "v_emf",
-    "v_Eflux",
-    "v_Qflux",
-    "v_dEvec",
-    "v_dEpv",
-    "v_qfacelow",
-    "v_prim",
-    "v_Qcons",
-    "v_psiE",
-    "v_hofvq"
+    "v_emf"
    ],
-   "writes": [
-    "v_dErhs",
-    "v_Qrhs",
-    "v_Ediagarr"
-   ],
-   "rw": [
-    {
-     "when": {
-      "resistive": "no",
-      "charge": "derived"
-     },
-     "reads": [
-      "v_metric",
-      "v_emf"
-     ],
-     "writes": []
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "derived"
-     },
-     "reads": [
-      "v_metric",
-      "v_Eflux",
-      "v_emf",
-      "v_dEvec",
-      "v_dEpv",
-      "v_qfacelow",
-      "v_prim"
-     ],
-     "writes": [
-      "v_dErhs",
-      "v_Ediagarr"
-     ]
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "reads": [
-      "v_metric",
-      "v_Eflux",
-      "v_Qflux",
-      "v_emf",
-      "v_dEvec",
-      "v_dEpv",
-      "v_qfacelow",
-      "v_prim",
-      "v_Qcons",
-      "v_psiE",
-      "v_hofvq"
-     ],
-     "writes": [
-      "v_dErhs",
-      "v_Qrhs",
-      "v_Ediagarr"
-     ]
-    }
-   ],
+   "writes": [],
    "file": "f_rhs",
-   "summary": "Assembles the right-hand sides from the flux divergences and edge terms; in resistive mode it also writes the explicit right-hand side of dEvec and, with evolved charge, of Qcons and psi_E.",
+   "summary": "Assembles the right-hand sides of the vector potential and the gauge scalars; in ideal runs also the flux differences of the fluid.",
    "schedule": [
     {
      "key": "AsterX_RHS",
      "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && use_ho_fv && !use_resistive"
+     "condition": "!freeze_evolution && use_ho_fv"
     },
     {
      "key": "AsterX_RHS",
      "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && !use_resistive"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && resistive_output_projection"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && !(resistive_output_projection)"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && resistive_output_projection"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && !(resistive_output_projection)"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && CCTK_Equals(resistive_charge_mode, \"evolved\") && resistive_output_projection"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && CCTK_Equals(resistive_charge_mode, \"evolved\") && !(resistive_output_projection)"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && resistive_output_projection"
-    },
-    {
-     "key": "AsterX_RHS",
-     "bin": "AsterX_RHSGroup",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && !(resistive_output_projection)"
+     "condition": "!freeze_evolution && !(use_ho_fv)"
     }
    ],
    "bins": [
     {
      "bin": "ODESolvers_RHS",
      "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && use_ho_fv && !use_resistive"
+     "condition": "!freeze_evolution && use_ho_fv"
     },
     {
      "bin": "ODESolvers_RHS",
      "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && !use_resistive"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && resistive_output_projection"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && !(resistive_output_projection)"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && resistive_output_projection"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && !(resistive_output_projection)"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && CCTK_Equals(resistive_charge_mode, \"evolved\") && resistive_output_projection"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && CCTK_Equals(resistive_charge_mode, \"evolved\") && !(resistive_output_projection)"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && resistive_output_projection"
-    },
-    {
-     "bin": "ODESolvers_RHS",
-     "key": "AsterX_RHS",
-     "condition": "!freeze_evolution && !(use_ho_fv && !use_resistive) && use_resistive && !(use_ho_fv) && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && !(resistive_output_projection)"
+     "condition": "!freeze_evolution && !(use_ho_fv)"
     }
    ],
    "binsAt": [
@@ -2785,6 +1982,44 @@ window.MAP_DATA = {
    "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_RHS"
+  },
+  {
+   "id": "r_freeze",
+   "name": "AsterX_Resistive_FreezeRHS",
+   "stage": "explicit",
+   "layer": "efield",
+   "kind": "explicit",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [],
+   "writes": [
+    "v_dErhs"
+   ],
+   "needs": [
+    "AsterX::freeze_evolution = yes"
+   ],
+   "file": "f_rsources",
+   "summary": "Sets the right-hand side of the electric field to zero when freeze_evolution is on.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_FreezeRHS",
+     "bin": "ODESolvers_RHS",
+     "condition": "freeze_evolution && use_resistive"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_RHS",
+     "key": "AsterX_Resistive_FreezeRHS",
+     "condition": "freeze_evolution && use_resistive"
+    }
+   ],
+   "binsAt": [],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_FreezeRHS"
   },
   {
    "id": "r_impeval",
@@ -2837,62 +2072,6 @@ window.MAP_DATA = {
    "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_ImplicitRHS_Eval"
-  },
-  {
-   "id": "r_stage0q",
-   "name": "AsterX_Resistive_WriteStage0RQ",
-   "stage": "implicit",
-   "layer": "charge",
-   "kind": "implicit",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "reads": [
-    "v_Qflux",
-    "v_dErhs",
-    "v_qfacelow"
-   ],
-   "writes": [
-    "v_Qrhs",
-    "v_Qflux"
-   ],
-   "file": "f_rchargeev",
-   "summary": "Writes the first-stage stiff RHS of the conserved charge from the charge flux; the GLM scalar gets none.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_WriteStage0RQ",
-     "bin": "AsterX_Resistive_ImplicitRHSGroup",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_ImplicitRHS",
-     "key": "AsterX_Resistive_SyncStage0RE",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "bins": [
-      "ODESolvers_ImplicitRHS"
-     ]
-    }
-   ],
-   "absorbs": [
-    "AsterX_Resistive_SyncStage0RE",
-    "AsterX_Resistive_RefillStage0REGhosts",
-    "AsterX_Resistive_BuildStage0RFlux",
-    "AsterX_Resistive_RestrictStage0RFlux"
-   ],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_WriteStage0RQ"
   },
   {
    "id": "r_StageDiag",
@@ -2992,8 +2171,6 @@ window.MAP_DATA = {
     "v_cons",
     "v_dEvec",
     "v_dEpv",
-    "v_prim",
-    "v_bvec",
     "v_stage",
     "v_Jbar",
     "v_flagged"
@@ -3002,87 +2179,26 @@ window.MAP_DATA = {
     "v_dEvec",
     "v_Jbar",
     "v_flagged",
-    "v_Qflux",
-    "v_imptmp"
-   ],
-   "rw": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "derived"
-     },
-     "reads": [
-      "v_metric",
-      "v_cons",
-      "v_dEvec",
-      "v_dEpv",
-      "v_prim",
-      "v_bvec",
-      "v_stage",
-      "v_Jbar",
-      "v_flagged"
-     ],
-     "writes": [
-      "v_dEvec",
-      "v_Jbar",
-      "v_flagged",
-      "v_imptmp"
-     ]
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "reads": [
-      "v_metric",
-      "v_cons",
-      "v_dEvec",
-      "v_dEpv",
-      "v_prim",
-      "v_bvec",
-      "v_stage",
-      "v_Jbar",
-      "v_flagged"
-     ],
-     "writes": [
-      "v_dEvec",
-      "v_Jbar",
-      "v_flagged",
-      "v_Qflux",
-      "v_imptmp"
-     ]
-    }
+    "v_imptmp",
+    "v_prim",
+    "v_bvec",
+    "v_Evec",
+    "v_outcome"
    ],
    "file": "f_rimp_c",
-   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment and current; with IMEX42L or ARK436L2SA a failed cell takes the field at its starting velocity, and an excised cell the field at the black-hole interior velocity.",
+   "summary": "Solves the implicit E update cell by cell, flags failed cells, and stores the stage increment; with IMEX42L or ARK436L2SA a failed cell first tries the solve at held pressure, and an excised cell takes the field at its set velocity.",
    "schedule": [
     {
      "key": "AsterX_Resistive_ImplicitStep_Solve",
      "bin": "AsterX_Resistive_ImplicitStepGroup",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "key": "AsterX_Resistive_ImplicitStep_Solve",
-     "bin": "AsterX_Resistive_ImplicitStepGroup",
-     "condition": "use_resistive && !freeze_evolution && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
+     "condition": "use_resistive && !freeze_evolution"
     }
    ],
    "bins": [
     {
      "bin": "ODESolvers_ImplicitStep",
      "key": "AsterX_Resistive_ImplicitStep_Solve",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_ImplicitStep_Solve",
-     "condition": "use_resistive && !freeze_evolution && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
-    },
-    {
-     "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_RefillImpTmpGhosts",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv"
+     "condition": "use_resistive && !freeze_evolution"
     }
    ],
    "binsAt": [
@@ -3095,9 +2211,7 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [
-    "AsterX_Resistive_RefillImpTmpGhosts"
-   ],
+   "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Solve"
   },
@@ -3114,86 +2228,25 @@ window.MAP_DATA = {
    },
    "reads": [
     "v_imptmp",
-    "v_dEvec",
-    "v_Qflux",
-    "v_metric",
-    "v_dEpv",
-    "v_prim",
-    "v_bvec"
+    "v_dEvec"
    ],
    "writes": [
-    "v_dEvec",
-    "v_Qflux"
-   ],
-   "rw": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "derived",
-      "hofv": "yes"
-     },
-     "reads": [
-      "v_imptmp",
-      "v_dEvec",
-      "v_metric",
-      "v_dEpv",
-      "v_prim",
-      "v_bvec"
-     ],
-     "writes": [
-      "v_dEvec"
-     ]
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved",
-      "hofv": "yes"
-     },
-     "reads": [
-      "v_imptmp",
-      "v_dEvec",
-      "v_Qflux",
-      "v_metric",
-      "v_dEpv",
-      "v_prim",
-      "v_bvec"
-     ],
-     "writes": [
-      "v_dEvec",
-      "v_Qflux"
-     ]
-    }
+    "v_dEvec"
    ],
    "file": "f_rimp_c",
-   "summary": "Applies the cell-average operator to the stage increment, writing E and the stage current with the fourth-order option.",
+   "summary": "Applies the cell-average operator to the stage increment and adds it to E with the fourth-order option.",
    "schedule": [
     {
      "key": "AsterX_Resistive_ImplicitStep_Write",
      "bin": "AsterX_Resistive_ImplicitStepGroup",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "key": "AsterX_Resistive_ImplicitStep_Write",
-     "bin": "AsterX_Resistive_ImplicitStepGroup",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
+     "condition": "use_resistive && !freeze_evolution && use_ho_fv"
     }
    ],
    "bins": [
     {
      "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_ImplicitStep_SolveGhosts",
+     "key": "AsterX_Resistive_SyncIncrement",
      "condition": "use_resistive && !freeze_evolution && use_ho_fv"
-    },
-    {
-     "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_ImplicitStep_Write",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_ImplicitStep_Write",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
     }
    ],
    "binsAt": [
@@ -3208,65 +2261,10 @@ window.MAP_DATA = {
     }
    ],
    "absorbs": [
-    "AsterX_Resistive_ImplicitStep_SolveGhosts"
+    "AsterX_Resistive_SyncIncrement"
    ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_ImplicitStep_Write"
-  },
-  {
-   "id": "r_impJ",
-   "name": "AsterX_Resistive_UpdateQconsImplicit",
-   "stage": "implicit",
-   "layer": "charge",
-   "kind": "implicit",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "reads": [
-    "v_Qcons",
-    "v_Qflux",
-    "v_qfacelow"
-   ],
-   "writes": [
-    "v_Qcons",
-    "v_Qflux"
-   ],
-   "file": "f_rchargeev",
-   "summary": "Updates the conserved charge at each implicit stage by subtracting the charge-flux divergence times the stage step.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_UpdateQconsImplicit",
-     "bin": "AsterX_Resistive_ImplicitStepGroup",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_ImplicitStep",
-     "key": "AsterX_Resistive_RefillImplicitJGhosts",
-     "condition": "use_resistive && !freeze_evolution && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "bins": [
-      "ODESolvers_ImplicitStep"
-     ]
-    }
-   ],
-   "absorbs": [
-    "AsterX_Resistive_RefillImplicitJGhosts",
-    "AsterX_Resistive_BuildImplicitJFlux",
-    "AsterX_Resistive_RestrictImplicitJFlux"
-   ],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_UpdateQconsImplicit"
   },
   {
    "id": "r_advance",
@@ -3283,8 +2281,7 @@ window.MAP_DATA = {
     "v_counters"
    ],
    "writes": [
-    "v_stage",
-    "v_counters"
+    "v_stage"
    ],
    "file": "f_rimp_c",
    "summary": "Prints the stage counters, stops if flagged cells remain under abort, resets the counters, and advances the stage index.",
@@ -3328,6 +2325,50 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Resistive_AdvanceStage"
   },
   {
+   "id": "r_light",
+   "name": "AsterX_LightSync",
+   "stage": "recover",
+   "layer": "stiff",
+   "kind": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [],
+   "writes": [],
+   "file": "f_sync",
+   "summary": "On the short path, synchronizes the state before an implicit solve.",
+   "schedule": [
+    {
+     "key": "AsterX_LightSync",
+     "bin": "ODESolvers_PreImplicitStep",
+     "condition": "use_resistive"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_PreImplicitStep",
+     "key": "AsterX_LightSync",
+     "condition": "use_resistive"
+    }
+   ],
+   "binsAt": [
+    {
+     "when": {
+      "resistive": "yes"
+     },
+     "bins": [
+      "ODESolvers_PreImplicitStep"
+     ]
+    }
+   ],
+   "absorbs": [
+    "AsterX_Resistive_ZeroIG"
+   ],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_LightSync"
+  },
+  {
    "id": "r_SyncPhysicaldB",
    "name": "AsterX_SyncPhysicaldB",
    "stage": "recover",
@@ -3340,13 +2381,18 @@ window.MAP_DATA = {
    },
    "reads": [],
    "writes": [],
-   "file": "f_ghostsync",
+   "file": "f_rpv",
    "summary": "Gives boxes that share a physical ghost point the same magnetic field there.",
    "schedule": [
     {
      "key": "AsterX_SyncPhysicaldB",
      "bin": "AsterX_InitialGroup",
      "condition": "use_ho_fv && use_resistive"
+    },
+    {
+     "key": "AsterX_SyncPhysicaldB",
+     "bin": "AsterX_AdjustConsPostStepGroup",
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && use_resistive"
     },
     {
      "key": "AsterX_SyncPhysicaldB",
@@ -3359,6 +2405,16 @@ window.MAP_DATA = {
      "bin": "ODESolvers_Initial",
      "key": "AsterX_SyncPhysicaldB",
      "condition": "use_ho_fv && use_resistive"
+    },
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_SyncPhysicaldB",
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && use_resistive"
+    },
+    {
+     "bin": "CCTK_POSTREGRID",
+     "key": "AsterX_SyncPhysicaldB",
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && use_resistive"
     },
     {
      "bin": "ODESolvers_PostStep",
@@ -3415,7 +2471,7 @@ window.MAP_DATA = {
     {
      "key": "AsterX_Con2Prim",
      "bin": "AsterX_AdjustConsPostStepGroup",
-     "condition": "use_deriv_shock_detector && use_ho_fv && shock_pv_fallback && !use_resistive"
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && !use_resistive"
     },
     {
      "key": "AsterX_Con2Prim",
@@ -3427,12 +2483,12 @@ window.MAP_DATA = {
     {
      "bin": "CCTK_EVOL",
      "key": "AsterX_Con2Prim",
-     "condition": "use_deriv_shock_detector && use_ho_fv && shock_pv_fallback && !use_resistive"
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && !use_resistive"
     },
     {
      "bin": "CCTK_POSTREGRID",
      "key": "AsterX_Con2Prim",
-     "condition": "use_deriv_shock_detector && use_ho_fv && shock_pv_fallback && !use_resistive"
+     "condition": "use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive) && !use_resistive"
     },
     {
      "bin": "ODESolvers_PostStep",
@@ -3443,8 +2499,7 @@ window.MAP_DATA = {
    "binsAt": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "bins": [
       "ODESolvers_PostStep"
@@ -3456,84 +2511,8 @@ window.MAP_DATA = {
    "href": "ref-schedule.html#sched-AsterX_Con2Prim"
   },
   {
-   "id": "r_syncq",
-   "name": "AsterX_Resistive_SyncCharge",
-   "stage": "recover",
-   "layer": "charge",
-   "kind": "recovery",
-   "origin": "added",
-   "when": {
-    "resistive": "yes",
-    "charge": "evolved"
-   },
-   "reads": [],
-   "writes": [],
-   "file": "f_sync",
-   "summary": "Synchronizes the charge and GLM scalar across processes at the start of the resistive post-step, and before the post-step after a regrid and after recovery.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_SyncCharge",
-     "bin": "AsterX_Resistive_PostStepGroup",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "key": "AsterX_Resistive_SyncCharge",
-     "bin": "postregrid",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "key": "AsterX_Resistive_SyncCharge",
-     "bin": "post_recover_variables",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_SyncCharge",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\") && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
-    },
-    {
-     "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_Resistive_SyncCharge",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\") && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
-    },
-    {
-     "bin": "ODESolvers_PostStep",
-     "key": "AsterX_Resistive_SyncCharge",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "postregrid",
-     "key": "AsterX_Resistive_SyncCharge",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "post_recover_variables",
-     "key": "AsterX_Resistive_SyncCharge",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved"
-     },
-     "bins": [
-      "ODESolvers_PostStep",
-      "postregrid",
-      "post_recover_variables"
-     ]
-    }
-   ],
-   "absorbs": [],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_SyncCharge"
-  },
-  {
    "id": "r_pvset",
-   "name": "AsterX_Resistive_SetPointValues",
+   "name": "AsterX_Resistive_CellPointValues",
    "stage": "recover",
    "layer": "hofv",
    "kind": "recovery",
@@ -3543,115 +2522,41 @@ window.MAP_DATA = {
     "hofv": "yes"
    },
    "reads": [
-    "v_dEvec",
-    "v_dErhs",
-    "v_Qcons",
-    "v_Qrhs",
-    "v_psiE",
-    "v_dEpv",
-    "v_hofvq"
+    "v_cons",
+    "v_dEvec"
    ],
    "writes": [
-    "v_dEpv",
-    "v_hofvq",
-    "v_dErhs",
-    "v_Qrhs"
+    "v_dEpv"
    ],
-   "rw": [
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "derived",
-      "hofv": "yes"
-     },
-     "reads": [
-      "v_dEvec",
-      "v_dErhs",
-      "v_dEpv"
-     ],
-     "writes": [
-      "v_dEpv",
-      "v_dErhs",
-      "v_hofvq"
-     ]
-    },
-    {
-     "when": {
-      "resistive": "yes",
-      "charge": "evolved",
-      "hofv": "yes"
-     },
-     "reads": [
-      "v_dEvec",
-      "v_dErhs",
-      "v_Qcons",
-      "v_Qrhs",
-      "v_psiE",
-      "v_dEpv",
-      "v_hofvq"
-     ],
-     "writes": [
-      "v_dEpv",
-      "v_hofvq",
-      "v_dErhs",
-      "v_Qrhs"
-     ]
-    }
-   ],
-   "file": "f_rinit",
-   "summary": "Runs one point-value pass for E, and for the charge and GLM scalar when evolved, subtracting theta over 24 times the Laplacian.",
+   "file": "f_rpv",
+   "summary": "Converts the cell averages of the fluid and of E to point values in fourth-order resistive runs; skipped in the first recovery after a restart unless an outer face has neither a symmetry nor a boundary condition.",
    "schedule": [
     {
-     "key": "AsterX_Resistive_SetPointValues",
-     "bin": "AsterX_PVConsSolve",
-     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "key": "AsterX_Resistive_SetPointValues",
-     "bin": "AsterX_PVConsSolve",
-     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
+     "key": "AsterX_Resistive_CellPointValues",
+     "bin": "AsterX_Resistive_PVSolve",
+     "condition": "use_resistive && use_ho_fv"
     }
    ],
    "bins": [
     {
      "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && use_deriv_shock_detector && shock_pv_fallback"
+     "key": "AsterX_Resistive_CellPointValues",
+     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\") && use_deriv_shock_detector && shock_pv_fallback"
+     "key": "AsterX_Resistive_CellPointValues",
+     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "ODESolvers_PostStep",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
+     "key": "AsterX_Resistive_CellPointValues",
+     "condition": "use_resistive && use_ho_fv"
     },
     {
      "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && use_deriv_shock_detector && shock_pv_fallback"
-    },
-    {
-     "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\")) && use_deriv_shock_detector && shock_pv_fallback"
-    },
-    {
-     "bin": "ODESolvers_PostStep",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
-    },
-    {
-     "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_Resistive_SetPVnMinus1",
-     "condition": "use_resistive && use_ho_fv && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
+     "key": "AsterX_Resistive_CellPointValues",
+     "condition": "use_resistive && use_ho_fv"
     }
    ],
    "binsAt": [
@@ -3666,17 +2571,63 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [
-    "AsterX_Resistive_SetPVnMinus1"
-   ],
+   "absorbs": [],
    "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_SetPointValues"
+   "href": "ref-schedule.html#sched-AsterX_Resistive_CellPointValues"
+  },
+  {
+   "id": "r_pvsolved",
+   "name": "AsterX_Resistive_SolvedPointValues",
+   "stage": "recover",
+   "layer": "hofv",
+   "kind": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes",
+    "hofv": "yes"
+   },
+   "reads": [
+    "v_dEvec"
+   ],
+   "writes": [
+    "v_dEpv"
+   ],
+   "file": "f_rpv",
+   "summary": "On the short path at fourth order, converts the solved E to point values.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_SolvedPointValues",
+     "bin": "ODESolvers_PostImplicitStep",
+     "condition": "use_resistive && use_ho_fv"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_PostImplicitStep",
+     "key": "AsterX_Resistive_SolvedPointValues",
+     "condition": "use_resistive && use_ho_fv"
+    }
+   ],
+   "binsAt": [
+    {
+     "when": {
+      "resistive": "yes",
+      "hofv": "yes"
+     },
+     "bins": [
+      "ODESolvers_PostImplicitStep"
+     ]
+    }
+   ],
+   "absorbs": [],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_SolvedPointValues"
   },
   {
    "id": "r_qlow",
    "name": "AsterX_Resistive_SetQfaceLow",
    "stage": "recover",
-   "layer": "hofv",
+   "layer": "charge",
    "kind": "recovery",
    "origin": "added",
    "when": {
@@ -3687,12 +2638,12 @@ window.MAP_DATA = {
    "writes": [
     "v_qfacelow"
    ],
-   "file": "f_rchargeev",
+   "file": "f_rinit",
    "summary": "Sets the low-order charge face mask on shock faces, with the fourth-order option.",
    "schedule": [
     {
      "key": "AsterX_Resistive_SetQfaceLow",
-     "bin": "AsterX_Resistive_PostStepGroup",
+     "bin": "AsterX_Resistive_PVSolve",
      "condition": "use_resistive && use_ho_fv"
     }
    ],
@@ -3700,12 +2651,12 @@ window.MAP_DATA = {
     {
      "bin": "CCTK_EVOL",
      "key": "AsterX_Resistive_SetQfaceLow",
-     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && shock_pv_fallback"
+     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "CCTK_POSTREGRID",
      "key": "AsterX_Resistive_SetQfaceLow",
-     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && shock_pv_fallback"
+     "condition": "use_resistive && use_ho_fv && use_deriv_shock_detector && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "ODESolvers_PostStep",
@@ -3714,7 +2665,7 @@ window.MAP_DATA = {
     },
     {
      "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_Resistive_SetQfaceLowLight",
+     "key": "AsterX_Resistive_SetQfaceLow",
      "condition": "use_resistive && use_ho_fv"
     }
    ],
@@ -3730,9 +2681,7 @@ window.MAP_DATA = {
      ]
     }
    ],
-   "absorbs": [
-    "AsterX_Resistive_SetQfaceLowLight"
-   ],
+   "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_SetQfaceLow"
   },
@@ -3750,6 +2699,7 @@ window.MAP_DATA = {
     "v_metric",
     "v_cons",
     "v_dEvec",
+    "v_stage",
     "v_dEpv"
    ],
    "writes": [
@@ -3758,8 +2708,8 @@ window.MAP_DATA = {
     "v_Evec",
     "v_outcome"
    ],
-   "file": "f_rc2p",
-   "summary": "Recovers primitives at the stored E (fixed-E recovery) in every post-step call of a step and after each regrid, restriction and recovery; sets excised cells to the black-hole interior state; leaves the conserved variables unchanged.",
+   "file": "f_rcon2prim",
+   "summary": "Recovers primitives at the stored E (fixed-E recovery) in the post-step group and after each regrid, restriction and recovery; sets excised cells to the black-hole interior state; leaves the conserved variables unchanged.",
    "schedule": [
     {
      "key": "AsterX_Resistive_Con2Prim",
@@ -3769,19 +2719,19 @@ window.MAP_DATA = {
    ],
    "bins": [
     {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_Sync",
-     "condition": "use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
-    },
-    {
-     "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_Resistive_Sync",
-     "condition": "use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
-    },
-    {
      "bin": "ODESolvers_PostStep",
      "key": "AsterX_Resistive_Sync",
      "condition": "use_resistive"
+    },
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_Resistive_Con2Prim",
+     "condition": "use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
+    },
+    {
+     "bin": "CCTK_POSTREGRID",
+     "key": "AsterX_Resistive_Con2Prim",
+     "condition": "use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "postregrid",
@@ -3792,16 +2742,6 @@ window.MAP_DATA = {
      "bin": "post_recover_variables",
      "key": "AsterX_Resistive_Sync",
      "condition": "use_resistive"
-    },
-    {
-     "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_LightSync",
-     "condition": "use_resistive && CCTK_Equals(resistive_charge_mode, \"evolved\")"
-    },
-    {
-     "bin": "ODESolvers_PreImplicitStep",
-     "key": "AsterX_LightSync",
-     "condition": "use_resistive && !(CCTK_Equals(resistive_charge_mode, \"evolved\"))"
     }
    ],
    "binsAt": [
@@ -3812,18 +2752,75 @@ window.MAP_DATA = {
      "bins": [
       "ODESolvers_PostStep",
       "postregrid",
-      "post_recover_variables",
-      "ODESolvers_PreImplicitStep"
+      "post_recover_variables"
      ]
     }
    ],
    "absorbs": [
     "AsterX_Resistive_Sync",
-    "AsterX_Resistive_ApplyOuterBC",
-    "AsterX_LightSync"
+    "AsterX_Resistive_ApplyOuterBC"
    ],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_Con2Prim"
+  },
+  {
+   "id": "r_c2psolved",
+   "name": "AsterX_Resistive_Con2PrimSolved",
+   "stage": "recover",
+   "layer": "recovery",
+   "kind": "recovery",
+   "origin": "added",
+   "when": {
+    "resistive": "yes"
+   },
+   "reads": [
+    "v_metric",
+    "v_cons",
+    "v_dEvec",
+    "v_dEpv",
+    "v_prim",
+    "v_bvec",
+    "v_Evec",
+    "v_outcome"
+   ],
+   "writes": [
+    "v_prim",
+    "v_bvec",
+    "v_Evec",
+    "v_outcome"
+   ],
+   "file": "f_rcon2prim",
+   "summary": "On the short path, recovers after an implicit solve only the cells whose primitives do not belong to the solved field.",
+   "schedule": [
+    {
+     "key": "AsterX_Resistive_Con2PrimSolved",
+     "bin": "ODESolvers_PostImplicitStep",
+     "condition": "use_resistive"
+    }
+   ],
+   "bins": [
+    {
+     "bin": "ODESolvers_PostImplicitStep",
+     "key": "AsterX_Resistive_SyncSolved",
+     "condition": "use_resistive"
+    }
+   ],
+   "binsAt": [
+    {
+     "when": {
+      "resistive": "yes"
+     },
+     "bins": [
+      "ODESolvers_PostImplicitStep"
+     ]
+    }
+   ],
+   "absorbs": [
+    "AsterX_Resistive_SyncSolved",
+    "AsterX_Resistive_SolvedOuterBC"
+   ],
+   "aliases": [],
+   "href": "ref-schedule.html#sched-AsterX_Resistive_Con2PrimSolved"
   },
   {
    "id": "r_tmunu",
@@ -3836,7 +2833,7 @@ window.MAP_DATA = {
    "changedWhen": {
     "resistive": "yes"
    },
-   "change": "Runs as AsterX_Resistive_Tmunu: the tensor is the sum of the fluid and electromagnetic parts, with E as its own field.",
+   "change": "Runs as AsterX_Resistive_Tmunu (resistive_tmunu.cxx): the tensor is the sum of the fluid and electromagnetic parts, with E as its own field. The stock routine is in tmunu.cxx, which the mode leaves as it is.",
    "reads": [
     "v_metric",
     "v_prim",
@@ -3847,8 +2844,7 @@ window.MAP_DATA = {
    "rw": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "reads": [
       "v_metric",
@@ -3870,7 +2866,7 @@ window.MAP_DATA = {
      "writes": []
     }
    ],
-   "file": "f_tmunu",
+   "file": "f_rtmunu",
    "summary": "Computes the fluid energy-momentum tensor for the metric when resistive mode is off.",
    "schedule": [
     {
@@ -3883,12 +2879,12 @@ window.MAP_DATA = {
     {
      "bin": "CCTK_EVOL",
      "key": "AsterX_Tmunu",
-     "condition": "!freeze_evolution && update_tmunu && !use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
+     "condition": "!freeze_evolution && update_tmunu && !use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "CCTK_POSTREGRID",
      "key": "AsterX_Tmunu",
-     "condition": "!freeze_evolution && update_tmunu && !use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
+     "condition": "!freeze_evolution && update_tmunu && !use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "initial",
@@ -3918,12 +2914,17 @@ window.MAP_DATA = {
     {
      "bin": "CCTK_EVOL",
      "key": "AsterX_Resistive_Tmunu",
-     "condition": "!freeze_evolution && update_tmunu && use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
+     "condition": "!freeze_evolution && update_tmunu && use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
     },
     {
      "bin": "CCTK_POSTREGRID",
      "key": "AsterX_Resistive_Tmunu",
-     "condition": "!freeze_evolution && update_tmunu && use_resistive && use_deriv_shock_detector && use_ho_fv && shock_pv_fallback"
+     "condition": "!freeze_evolution && update_tmunu && use_resistive && use_deriv_shock_detector && use_ho_fv && (shock_pv_fallback || use_resistive)"
+    },
+    {
+     "bin": "ODESolvers_PostImplicitStep",
+     "key": "AsterX_Resistive_Tmunu",
+     "condition": "!freeze_evolution && update_tmunu && use_resistive"
     },
     {
      "bin": "initial",
@@ -3939,8 +2940,7 @@ window.MAP_DATA = {
    "binsAt": [
     {
      "when": {
-      "resistive": "no",
-      "charge": "derived"
+      "resistive": "no"
      },
      "bins": [
       "initial",
@@ -3955,6 +2955,7 @@ window.MAP_DATA = {
       "CCTK_EVOL",
       "CCTK_POSTREGRID",
       "CCTK_POSTRESTRICT",
+      "ODESolvers_PostImplicitStep",
       "initial",
       "ODESolvers_PostStep"
      ]
@@ -3965,71 +2966,6 @@ window.MAP_DATA = {
     "AsterX_Resistive_Tmunu"
    ],
    "href": "ref-schedule.html#sched-AsterX_Tmunu"
-  },
-  {
-   "id": "r_tauclamp",
-   "name": "AsterX_Resistive_TauClamp",
-   "stage": "repair",
-   "layer": "recovery",
-   "kind": "repair",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "reads": [
-    "v_metric",
-    "v_cons",
-    "v_dEvec",
-    "v_dEpv",
-    "v_prim",
-    "v_outcome",
-    "v_flagged"
-   ],
-   "writes": [
-    "v_cons"
-   ],
-   "file": "f_rtauclamp",
-   "summary": "Before the end-of-step repair, raises the energy variable of dense cells that fail the admissibility test. Runs in every resistive run.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_TauClamp",
-     "bin": "AsterX_Resistive_TauClampGroup",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv"
-    },
-    {
-     "key": "AsterX_Resistive_TauClamp",
-     "bin": "AsterX_Resistive_TauClampGroup",
-     "condition": "use_resistive && !freeze_evolution && !(use_ho_fv)"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_TauClampSnapshot",
-     "condition": "use_resistive && !freeze_evolution && use_ho_fv"
-    },
-    {
-     "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_TauClamp",
-     "condition": "use_resistive && !freeze_evolution && !(use_ho_fv)"
-    }
-   ],
-   "binsAt": [
-    {
-     "when": {
-      "resistive": "yes"
-     },
-     "bins": [
-      "CCTK_EVOL"
-     ]
-    }
-   ],
-   "absorbs": [
-    "AsterX_Resistive_TauClampSnapshot",
-    "AsterX_Resistive_TauClampApplyHO"
-   ],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_TauClamp"
   },
   {
    "id": "r_repair",
@@ -4048,12 +2984,10 @@ window.MAP_DATA = {
     "v_dEpv",
     "v_prim",
     "v_bvec",
-    "v_Evec",
     "v_outcome",
     "v_flagged",
     "v_streak",
-    "v_stage",
-    "v_counters"
+    "v_stage"
    ],
    "writes": [
     "v_cons",
@@ -4063,12 +2997,8 @@ window.MAP_DATA = {
     "v_streak",
     "v_counters"
    ],
-   "declaredOnly": [
-    "v_dEvec",
-    "v_Evec"
-   ],
    "file": "f_rrepair",
-   "summary": "Re-runs recovery at the stored E in flagged and failed cells and resets those that still fail, or lie below the atmosphere cut, to the graded atmosphere, keeping E and B; excised cells are set to the black-hole interior state.",
+   "summary": "Raises tau of dense inadmissible cells, re-runs the recovery at the stored E in flagged and failed cells, and resets those that still fail, or lie below the atmosphere cut, to the graded atmosphere, keeping E and B; applies the caps and sets excised cells to the black-hole interior state.",
    "schedule": [
     {
      "key": "AsterX_Resistive_RepairCells",
@@ -4091,6 +3021,26 @@ window.MAP_DATA = {
      "bin": "CCTK_POSTRESTRICT",
      "key": "AsterX_Resistive_RepairCells",
      "condition": "use_resistive"
+    },
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_Resistive_RepairSync",
+     "condition": "use_resistive && !(use_ho_fv) && !freeze_evolution"
+    },
+    {
+     "bin": "CCTK_POSTREGRID",
+     "key": "AsterX_Resistive_RepairSync",
+     "condition": "use_resistive && !(use_ho_fv)"
+    },
+    {
+     "bin": "CCTK_POSTRESTRICT",
+     "key": "AsterX_Resistive_RepairSync",
+     "condition": "use_resistive && !(use_ho_fv)"
+    },
+    {
+     "bin": "CCTK_EVOL",
+     "key": "AsterX_Resistive_ClampCells",
+     "condition": "use_resistive && !freeze_evolution && !use_ho_fv"
     }
    ],
    "binsAt": [
@@ -4106,6 +3056,8 @@ window.MAP_DATA = {
     }
    ],
    "absorbs": [
+    "AsterX_Resistive_ClampCells",
+    "AsterX_Resistive_RepairSync",
     "AsterX_Resistive_RepairReport",
     "AsterX_Resistive_RepairOuterBC",
     "AsterX_Resistive_SetRepairMode"
@@ -4142,17 +3094,17 @@ window.MAP_DATA = {
    "bins": [
     {
      "bin": "CCTK_EVOL",
-     "key": "AsterX_Resistive_RepairApplyHO",
+     "key": "AsterX_Resistive_RepairSnapshot",
      "condition": "use_resistive && use_ho_fv && !freeze_evolution"
     },
     {
      "bin": "CCTK_POSTREGRID",
-     "key": "AsterX_Resistive_RepairApplyHO",
+     "key": "AsterX_Resistive_RepairSnapshot",
      "condition": "use_resistive && use_ho_fv"
     },
     {
      "bin": "CCTK_POSTRESTRICT",
-     "key": "AsterX_Resistive_RepairApplyHO",
+     "key": "AsterX_Resistive_RepairSnapshot",
      "condition": "use_resistive && use_ho_fv"
     }
    ],
@@ -4188,7 +3140,7 @@ window.MAP_DATA = {
    "reads": [],
    "writes": [],
    "file": "f_rparams",
-   "summary": "Reports the resistive CFL number per level once at the end of initialisation and after each regrid; with evolved charge, logs the cleaning damping per step after every step and refuses a level over the bound at those checks.",
+   "summary": "Reports the resistive CFL number of each level at the end of initialisation and after each regrid.",
    "schedule": [
     {
      "key": "AsterX_Resistive_CheckMeshBounds",
@@ -4279,55 +3231,6 @@ window.MAP_DATA = {
    "absorbs": [],
    "aliases": [],
    "href": "ref-schedule.html#sched-AsterX_Resistive_Diagnostics"
-  },
-  {
-   "id": "r_proj",
-   "name": "AsterX_Resistive_OutputProjection",
-   "stage": "analysis",
-   "layer": "diag",
-   "kind": "diagnostic",
-   "origin": "added",
-   "when": {
-    "resistive": "yes"
-   },
-   "reads": [
-    "v_metric",
-    "v_prim",
-    "v_bvec",
-    "v_Evec",
-    "v_Jbar",
-    "v_cons",
-    "v_outcome",
-    "v_stage"
-   ],
-   "writes": [
-    "v_proj"
-   ],
-   "needs": [
-    "AsterX::resistive_output_projection = yes"
-   ],
-   "file": "f_rdiag",
-   "summary": "Projects the output state off the stiff manifold for the diagnostic output; runs only when output projection is on.",
-   "schedule": [
-    {
-     "key": "AsterX_Resistive_OutputProjection",
-     "bin": "ODESolvers_Analysis",
-     "condition": "use_resistive && resistive_output_projection"
-    }
-   ],
-   "bins": [
-    {
-     "bin": "ODESolvers_Analysis",
-     "key": "AsterX_Resistive_OutputProjection",
-     "condition": "use_resistive && resistive_output_projection"
-    }
-   ],
-   "binsAt": [],
-   "absorbs": [
-    "AsterX_Resistive_ProjectionReport"
-   ],
-   "aliases": [],
-   "href": "ref-schedule.html#sched-AsterX_Resistive_OutputProjection"
   }
  ],
  "modifiers": [
@@ -4343,7 +3246,7 @@ window.MAP_DATA = {
   }
  ],
  "notes": [
-  "The explicit stage and the implicit stage repeat once per integrator stage: three times for IMEX32L, four for IMEX42L, six for ARK436L2SA. The recovery runs before and after each implicit solve and once after the last stage: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA with full preparation.",
+  "The explicit stage and the implicit stage repeat once per integrator stage: three times for IMEX32L, four for IMEX42L, six for ARK436L2SA. A short preparation runs before each implicit solve after the first stage and a short follow-up after each implicit solve; the full post-step group runs once, after the last stage. In runs that cannot use the short path the full group runs in all these places: seven times a step for IMEX32L and IMEX42L, eleven for ARK436L2SA.",
   "Only the conduction term is implicit. Fluxes and geometric sources are explicit.",
   "The repair never changes E or B."
  ]
